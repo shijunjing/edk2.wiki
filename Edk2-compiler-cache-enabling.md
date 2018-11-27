@@ -1,147 +1,151 @@
-====================================================
-Generating an clcache executable via PyInstaller
-===================================================
+# Windows, based on clcache: https://github.com/frerich/clcache 
+## Generating an clcache executable via PyInstaller
+
 1. Install python3.7 32bits
-
 2. git clone the clcache code from https://github.com/frerich/clcache.git
-
 3. Install the pyinstaller and clcache lib
-py -m pip install pyinstaller
-py -m pip install clcache 
+
+* py -m pip install pyinstaller
+* py -m pip install clcache 
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
-C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py
-Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
+
+     C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py
+
+     Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
 
 5. You should see the clcache_main.exe generated in in clcache\pyinstaller\dist\clcache_main\clcache_main.exe:
-C:\workspace\clcache\pyinstaller\dist\clcache_main\clcache_main.exe
+
+   C:\workspace\clcache\pyinstaller\dist\clcache_main\clcache_main.exe
 
 6. Change the clcache_main.exe name to cl.exe
-C:\workspace\clcache\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
 
-==============================================================================
-Integrate the clcache executable into edk2 Nt32 VS2015x86 build
+   C:\workspace\clcache\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
+
+
+## Integrate the clcache executable into edk2 Nt32 VS2015x86 build 
 (Only support IA32+RELEASE or X64+RELEASE build option for now, see details in limitation)
-==============================================================================
 1. Change your MSVS build toolchain IA32 cl.exe to the new cl.exe generated in above. Below is my example
---- a/BaseTools/Conf/tools_def.template
-+++ b/BaseTools/Conf/tools_def.template
-@@ -3549,15 +3549,15 @@ NOOPT_VS2015xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:RE
- *_VS2015x86_IA32_*_DLL        = DEF(VS2015x86_DLL)
+    * --- a/BaseTools/Conf/tools_def.template
+    * +++ b/BaseTools/Conf/tools_def.template
+    * @@ -3549,15 +3549,15 @@ NOOPT_VS2015xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:RE
+    *  *_VS2015x86_IA32_*_DLL        = DEF(VS2015x86_DLL)
 
- *_VS2015x86_IA32_MAKE_PATH    = DEF(VS2015x86_BIN)\nmake.exe
--*_VS2015x86_IA32_CC_PATH      = DEF(VS2015x86_BIN)\cl.exe
--*_VS2015x86_IA32_VFRPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
--*_VS2015x86_IA32_ASLCC_PATH   = DEF(VS2015x86_BIN)\cl.exe
--*_VS2015x86_IA32_ASLPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
-+*_VS2015x86_IA32_CC_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2015x86_IA32_VFRPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2015x86_IA32_ASLCC_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2015x86_IA32_ASLPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
- *_VS2015x86_IA32_SLINK_PATH   = DEF(VS2015x86_BIN)\lib.exe
- *_VS2015x86_IA32_DLINK_PATH   = DEF(VS2015x86_BIN)\link.exe
- *_VS2015x86_IA32_ASLDLINK_PATH= DEF(VS2015x86_BIN)\link.exe
--*_VS2015x86_IA32_APP_PATH     = DEF(VS2015x86_BIN)\cl.exe
--*_VS2015x86_IA32_PP_PATH      = DEF(VS2015x86_BIN)\cl.exe
-+*_VS2015x86_IA32_APP_PATH     = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2015x86_IA32_PP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
- *_VS2015x86_IA32_ASM_PATH     = DEF(VS2015x86_BIN)\ml.exe
+    *  *_VS2015x86_IA32_MAKE_PATH    = DEF(VS2015x86_BIN)\nmake.exe
+    * -*_VS2015x86_IA32_CC_PATH      = DEF(VS2015x86_BIN)\cl.exe
+    * -*_VS2015x86_IA32_VFRPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
+    * -*_VS2015x86_IA32_ASLCC_PATH   = DEF(VS2015x86_BIN)\cl.exe
+    * -*_VS2015x86_IA32_ASLPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
+    * +*_VS2015x86_IA32_CC_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2015x86_IA32_VFRPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2015x86_IA32_ASLCC_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2015x86_IA32_ASLPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    *  *_VS2015x86_IA32_SLINK_PATH   = DEF(VS2015x86_BIN)\lib.exe
+    *  *_VS2015x86_IA32_DLINK_PATH   = DEF(VS2015x86_BIN)\link.exe
+    *  *_VS2015x86_IA32_ASLDLINK_PATH= DEF(VS2015x86_BIN)\link.exe
+    * -*_VS2015x86_IA32_APP_PATH     = DEF(VS2015x86_BIN)\cl.exe
+    * -*_VS2015x86_IA32_PP_PATH      = DEF(VS2015x86_BIN)\cl.exe
+    * +*_VS2015x86_IA32_APP_PATH     = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2015x86_IA32_PP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    *  *_VS2015x86_IA32_ASM_PATH     = DEF(VS2015x86_BIN)\ml.exe
 
 2. Launch "Developer Command Prompt for VS2015" and apply the new tools_def configure:
-c:\workspace\edk2>edksetup.bat Reconfig
-c:\workspace\edk2>edksetup.bat --NT32
+    * c:\workspace\edk2>edksetup.bat Reconfig
+    * c:\workspace\edk2>edksetup.bat --NT32
 
 3. Prepend the clcache cl.exe path to the PATH environment
-c:\workspace\edk2>path=C:\workspace\clcache\pyinstaller\dist\clcache_main\;%path%
+    * c:\workspace\edk2>path=C:\workspace\clcache\pyinstaller\dist\clcache_main\;%path%
 
 4. clear statistics of the clcache cl.exe, and show the statistics result
-c:\workspace\edk2>cl -z
-Statistics reset
+    * c:\workspace\edk2>cl -z
+        * Statistics reset
 
-c:\workspace\edk2>cl -s
-clcache statistics:
-  current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
-  cache size                : 1,378,020 bytes
-  maximum cache size        : 1,073,741,824 bytes
-  cache entries             : 155
-  cache hits                : 0
-  cache misses
-    total                      : 0
-    evicted                    : 0
-    header changed             : 0
-    source changed             : 0
-  passed to real compiler
-    called w/ invalid argument : 0
-    called for preprocessing   : 0
-    called for linking         : 0
-    called for external debug  : 0
-    called w/o source          : 0
-    called w/ multiple sources : 0
-    called w/ PCH              : 0
+    * c:\workspace\edk2>cl -s
+        * clcache statistics:
+        *    current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
+        *    cache size                : 1,378,020 bytes
+        *    maximum cache size        : 1,073,741,824 bytes
+        *    cache entries             : 155
+        *    cache hits                : 0
+        *    cache misses
+        *     total                      : 0
+        *     evicted                    : 0
+        *     header changed             : 0
+        *     source changed             : 0
+        *   passed to real compiler
+        *     called w/ invalid argument : 0
+        *     called for preprocessing   : 0
+        *     called for linking         : 0
+        *     called for external debug  : 0
+        *     called w/o source          : 0
+        *     called w/ multiple sources : 0
+        *     called w/ PCH              : 0
 
 5. Build the Nt32 IA32 RELEASE platform to create the cache firstly: 
-c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
-Build total time: 00:03:04
+    * c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
+        * Build total time: 00:03:04
 
-c:\workspace\edk2>cl -s
-clcache statistics:
-  current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
-  cache size                : 90,491,148 bytes
-  maximum cache size        : 1,073,741,824 bytes
-  cache entries             : 1338
-  cache hits                : 155
-  cache misses
-    total                      : 1183
-    evicted                    : 0
-    header changed             : 0
-    source changed             : 1183
-  passed to real compiler
-    called w/ invalid argument : 0
-    called for preprocessing   : 48
-    called for linking         : 0
-    called for external debug  : 4
-    called w/o source          : 0
-    called w/ multiple sources : 0
-    called w/ PCH              : 0
+    * c:\workspace\edk2>cl -s
+        * clcache statistics:
+        *   current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
+        *   cache size                : 90,491,148 bytes
+        *   maximum cache size        : 1,073,741,824 bytes
+        *   cache entries             : 1338
+        *   cache hits                : 155
+        *   cache misses
+        *     total                      : 1183
+        *     evicted                    : 0
+        *     header changed             : 0
+        *     source changed             : 1183
+        *   passed to real compiler
+        *     called w/ invalid argument : 0
+        *     called for preprocessing   : 48
+        *     called for linking         : 0
+        *     called for external debug  : 4
+        *     called w/o source          : 0
+        *     called w/ multiple sources : 0
+        *     called w/ PCH              : 0
 
 6. Clean build the Nt32 IA32 RELEASE platform again: 
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
-Build total time: 00:02:13
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
+        * Build total time: 00:02:13
 
-c:\workspace\edk2>cl -s
-clcache statistics:
-  current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
-  cache size                : 90,491,148 bytes
-  maximum cache size        : 1,073,741,824 bytes
-  cache entries             : 1338
-  cache hits                : 1493
-  cache misses
-    total                      : 1183
-    evicted                    : 0
-    header changed             : 0
-    source changed             : 1183
-  passed to real compiler
-    called w/ invalid argument : 0
-    called for preprocessing   : 96
-    called for linking         : 0
-    called for external debug  : 8
-    called w/o source          : 0
-    called w/ multiple sources : 0
-    called w/ PCH              : 0
+    * c:\workspace\edk2>cl -s
+        * clcache statistics:
+        *   current cache dir         : Disk cache at C:\Users\sys_syscafhost\clcache
+        *   cache size                : 90,491,148 bytes
+        *   maximum cache size        : 1,073,741,824 bytes
+        *   cache entries             : 1338
+        *   cache hits                : 1493
+        *   cache misses
+        *     total                      : 1183
+        *     evicted                    : 0
+        *     header changed             : 0
+        *     source changed             : 1183
+        *   passed to real compiler
+        *     called w/ invalid argument : 0
+        *     called for preprocessing   : 96
+        *     called for linking         : 0
+        *     called for external debug  : 8
+        *     called w/o source          : 0
+        *     called w/ multiple sources : 0
+        *     called w/ PCH              : 0
 
 7. Disable the clcache and clean build Nt32 IA32 RELEASE platform again:
-c:\workspace\edk2>set CLCACHE_DISABLE=1
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 7 -y report.txt
-Build total time: 00:02:50
+    * c:\workspace\edk2>set CLCACHE_DISABLE=1
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2015x86 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 7 -y report.txt
+        * Build total time: 00:02:50
 
-Note: 
-The step 7 build is the base line, which is normal clean build actually. 
-The step 5 clcache initial build need more time than the step 7 build because of the cache create.
-The step 6 build is the accelerated build.
+### Note:
+**The step 7 build is the base line, which is normal clean build actually.**
 
-So, for the Nt32 IA32 RELEASE default clean build, the clcache can improve build performance by (00:02:50 - 00:02:13)/(00:02:50) = 21.7%
+**The step 5 clcache initial build need more time than the step 7 build because of the cache create.**
+
+**The step 6 build is the accelerated build.**
+
+**So, for the Nt32 IA32 RELEASE default clean build, the clcache can improve build performance by (00:02:50 - 00:02:13)/(00:02:50) = 21.7%**
 
 =========================================================================================
  OVMF platform build with clcache
