@@ -1,10 +1,10 @@
 WIP, will based on below distributed compilation solutions:
 ### Distcc: 
-https://github.com/distcc/distcc 
-https://www.ibm.com/developerworks/cn/linux/l-distcc/index.html 
+* https://github.com/distcc/distcc 
+* https://www.ibm.com/developerworks/cn/linux/l-distcc/index.html 
 ### Icecream: 
-https://github.com/icecc/icecream
+* https://github.com/icecc/icecream
 ### Incredibuild:
-https://cppdepend.com/blog/?p=806  
-https://www.incredibuild.com/ 
-https://blogs.msdn.microsoft.com/visualstudio/2015/11/30/improving-your-build-times-with-incredibuild-and-visual-studio-2015/
+* https://cppdepend.com/blog/?p=806  
+* https://www.incredibuild.com/ 
+* https://blogs.msdn.microsoft.com/visualstudio/2015/11/30/improving-your-build-times-with-incredibuild-and-visual-studio-2015/
