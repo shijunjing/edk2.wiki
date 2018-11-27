@@ -5,8 +5,8 @@
 2. git clone the clcache code from https://github.com/frerich/clcache.git
 3. Install the pyinstaller and clcache lib
 
-* py -m pip install pyinstaller
-* py -m pip install clcache 
+    * py -m pip install pyinstaller
+    * py -m pip install clcache 
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
 
@@ -147,102 +147,92 @@
 
 **So, for the Nt32 IA32 RELEASE default clean build, the clcache can improve build performance by (00:02:50 - 00:02:13)/(00:02:50) = 21.7%**
 
-=========================================================================================
- OVMF platform build with clcache
-=========================================================================================
+## OVMF platform build with clcache
+
 1. Enable the clcache, and do initial build to create the OVMF cache.
 2. Enable the clcache, do the clean build again:
-c:\workspace\edk2>set CLCACHE_DISABLE=
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2015x86 -a IA32 -b RELEASE -n 7 -y report.txt -p OvmfPkg\OvmfPkgIa32.dsc -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTLS_ENABLE=TRUE -DTPM2_ENABLE
-Build total time: 00:02:42
+    * c:\workspace\edk2>set CLCACHE_DISABLE=
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2015x86 -a IA32 -b RELEASE -n 7 -y report.txt -p OvmfPkg\OvmfPkgIa32.dsc -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTLS_ENABLE=TRUE -DTPM2_ENABLE
+        * Build total time: 00:02:42
 
 3. Disable the clcache, do the clean build again:
-c:\workspace\edk2>set CLCACHE_DISABLE=1
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2015x86 -a IA32 -b RELEASE -n 7 -y report.txt -p OvmfPkg\OvmfPkgIa32.dsc -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTLS_ENABLE=TRUE -DTPM2_ENABLE
-Build total time: 00:03:32
+    * c:\workspace\edk2>set CLCACHE_DISABLE=1
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2015x86 -a IA32 -b RELEASE -n 7 -y report.txt -p OvmfPkg\OvmfPkgIa32.dsc -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTLS_ENABLE=TRUE -DTPM2_ENABLE
+        * Build total time: 00:03:32
 
-So, for the OVMF platform clean build, the clcache can improve build performance by (00:03:32 - 00:02:42)/(00:03:32) = 23.5%
+**So, for the OVMF platform clean build, the clcache can improve build performance by (00:03:32 - 00:02:42)/(00:03:32) = 23.5%**
 
-==============================================================================
-Integrate the clcache executable into edk2 Nt32 VS2017 build
-(Only support IA32+RELEASE or X64+RELEASE build option for now, see details in limitation)
-==============================================================================
---- a/BaseTools/Conf/tools_def.template
-+++ b/BaseTools/Conf/tools_def.template
-@@ -3779,15 +3779,15 @@ NOOPT_VS2015x86xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT
- ##################
- # IA32 definitions
- ##################
--*_VS2017_IA32_CC_PATH      = DEF(VS2017_BIN_IA32)\cl.exe
--*_VS2017_IA32_VFRPP_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
--*_VS2017_IA32_ASLCC_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
--*_VS2017_IA32_ASLPP_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
-+*_VS2017_IA32_CC_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_IA32_VFRPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_IA32_ASLCC_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_IA32_ASLPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
- *_VS2017_IA32_SLINK_PATH   = DEF(VS2017_BIN_IA32)\lib.exe
- *_VS2017_IA32_DLINK_PATH   = DEF(VS2017_BIN_IA32)\link.exe
- *_VS2017_IA32_ASLDLINK_PATH= DEF(VS2017_BIN_IA32)\link.exe
--*_VS2017_IA32_APP_PATH     = DEF(VS2017_BIN_IA32)\cl.exe
--*_VS2017_IA32_PP_PATH      = DEF(VS2017_BIN_IA32)\cl.exe
-+*_VS2017_IA32_APP_PATH     = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_IA32_PP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
- *_VS2017_IA32_ASM_PATH     = DEF(VS2017_BIN_IA32)\ml.exe
+## Integrate the clcache executable into edk2 Nt32 VS2017 build (Only support IA32+RELEASE or X64+RELEASE build option for now, see details in limitation)
+1. Change your MSVS build toolchain cl.exe to the new cl.exe generated in above. Below is my example
+    * --- a/BaseTools/Conf/tools_def.template
+    * +++ b/BaseTools/Conf/tools_def.template
+    * @@ -3779,15 +3779,15 @@ NOOPT_VS2015x86xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT
+    *  ##################
+    *   IA32 definitions
+    *  ##################
+    * -*_VS2017_IA32_CC_PATH      = DEF(VS2017_BIN_IA32)\cl.exe
+    * -*_VS2017_IA32_VFRPP_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
+    * -*_VS2017_IA32_ASLCC_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
+    * -*_VS2017_IA32_ASLPP_PATH   = DEF(VS2017_BIN_IA32)\cl.exe
+    * +*_VS2017_IA32_CC_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_IA32_VFRPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_IA32_ASLCC_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_IA32_ASLPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    *  *_VS2017_IA32_SLINK_PATH   = DEF(VS2017_BIN_IA32)\lib.exe
+    *  *_VS2017_IA32_DLINK_PATH   = DEF(VS2017_BIN_IA32)\link.exe
+    *  *_VS2017_IA32_ASLDLINK_PATH= DEF(VS2017_BIN_IA32)\link.exe
+    * -*_VS2017_IA32_APP_PATH     = DEF(VS2017_BIN_IA32)\cl.exe
+    * -*_VS2017_IA32_PP_PATH      = DEF(VS2017_BIN_IA32)\cl.exe
+    * +*_VS2017_IA32_APP_PATH     = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_IA32_PP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    *  *_VS2017_IA32_ASM_PATH     = DEF(VS2017_BIN_IA32)\ml.exe
 
-       *_VS2017_IA32_MAKE_FLAGS  = /nologo
-@@ -3810,12 +3810,12 @@ NOOPT_VS2017_IA32_DLINK_FLAGS   = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /O
- ##################
- # X64 definitions
- ##################
--*_VS2017_X64_CC_PATH       = DEF(VS2017_BIN_X64)\cl.exe
--*_VS2017_X64_PP_PATH       = DEF(VS2017_BIN_X64)\cl.exe
--*_VS2017_X64_APP_PATH      = DEF(VS2017_BIN_X64)\cl.exe
--*_VS2017_X64_VFRPP_PATH    = DEF(VS2017_BIN_X64)\cl.exe
--*_VS2017_X64_ASLCC_PATH    = DEF(VS2017_BIN_X64)\cl.exe
--*_VS2017_X64_ASLPP_PATH    = DEF(VS2017_BIN_X64)\cl.exe
-+*_VS2017_X64_CC_PATH       = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_X64_PP_PATH       = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_X64_APP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_X64_VFRPP_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_X64_ASLCC_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-+*_VS2017_X64_ASLPP_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
- *_VS2017_X64_ASM_PATH      = DEF(VS2017_BIN_X64)\ml64.exe
- *_VS2017_X64_SLINK_PATH    = DEF(VS2017_BIN_X64)\lib.exe
- *_VS2017_X64_DLINK_PATH    = DEF(VS2017_BIN_X64)\link.exe
+    *        *_VS2017_IA32_MAKE_FLAGS  = /nologo
+    * @@ -3810,12 +3810,12 @@ NOOPT_VS2017_IA32_DLINK_FLAGS   = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /O
+    *  ##################
+    *   X64 definitions
+    *  ##################
+    * -*_VS2017_X64_CC_PATH       = DEF(VS2017_BIN_X64)\cl.exe
+    * -*_VS2017_X64_PP_PATH       = DEF(VS2017_BIN_X64)\cl.exe
+    * -*_VS2017_X64_APP_PATH      = DEF(VS2017_BIN_X64)\cl.exe
+    * -*_VS2017_X64_VFRPP_PATH    = DEF(VS2017_BIN_X64)\cl.exe
+    * -*_VS2017_X64_ASLCC_PATH    = DEF(VS2017_BIN_X64)\cl.exe
+    * -*_VS2017_X64_ASLPP_PATH    = DEF(VS2017_BIN_X64)\cl.exe
+    * +*_VS2017_X64_CC_PATH       = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_X64_PP_PATH       = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_X64_APP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_X64_VFRPP_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_X64_ASLCC_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    * +*_VS2017_X64_ASLPP_PATH    = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
+    *  *_VS2017_X64_ASM_PATH      = DEF(VS2017_BIN_X64)\ml64.exe
+    *  *_VS2017_X64_SLINK_PATH    = DEF(VS2017_BIN_X64)\lib.exe
+    *  *_VS2017_X64_DLINK_PATH    = DEF(VS2017_BIN_X64)\link.exe
 
-Launch "x64 Native Tools Command Prompt for VS2017" and 
-c:\workspace\edk2>path=C:\workspace\clcache\pyinstaller\dist\clcache_main\;%path%
-c:\workspace\edk2>edksetup.bat Reconfig
-c:\workspace\edk2>edksetup.bat --NT32
+2. Launch "x64 Native Tools Command Prompt for VS2017" and build as below 
+    * c:\workspace\edk2>path=C:\workspace\clcache\pyinstaller\dist\clcache_main\;%path%
+    * c:\workspace\edk2>edksetup.bat Reconfig
+    * c:\workspace\edk2>edksetup.bat --NT32
+    * c:\workspace\edk2>set CLCACHE_CL=c:\Program Files (x86)\Microsoft Visual Studio\2017\Professional\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64\cl.exe
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2017 -p Nt32Pkg\Nt32Pkg.dsc -a X64 -b RELEASE -n 0 -y report.txt
+    * c:\workspace\edk2>set CLCACHE_CL=c:\Program Files (x86)\Microsoft Visual Studio\2017\Professional\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x86\cl.exe
+    * c:\workspace\edk2>rmdir /s /q Build
+    * c:\workspace\edk2>build -t VS2017 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
 
-c:\workspace\edk2>set CLCACHE_CL=c:\Program Files (x86)\Microsoft Visual Studio\2017\Professional\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64\cl.exe
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2017 -p Nt32Pkg\Nt32Pkg.dsc -a X64 -b RELEASE -n 0 -y report.txt
-
-c:\workspace\edk2>set CLCACHE_CL=c:\Program Files (x86)\Microsoft Visual Studio\2017\Professional\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x86\cl.exe
-c:\workspace\edk2>rmdir /s /q Build
-c:\workspace\edk2>build -t VS2017 -p Nt32Pkg\Nt32Pkg.dsc -a IA32 -b RELEASE -n 0 -y report.txt
-
-================================================================================================
- Current clcache limitations for edk2 build
-================================================================================================
+## Current clcache limitations for edk2 build
 1. clcache assume only one arch cl.exe compiler is used in build, e.g. either x64\cl.exe or x86\cl.exe.
 But edk2 might use both arch cl.exe. e.g OvmfPkgIa32X64.dsc platform. 
 We need the BaseTools help to let clcache use the correct arch cl.exe through clcache's CLCACHE_CL configure
 
-2. clcache does not support generate PDB. Blow is the required command line rules. 
-You can see these rules in the clcache readme. For now, we cannot support DEBUG and NOOPT build targets.
-    The /link switch must not be present
-    The /c switch must be present
-    The /Zi switch must not be present (/Z7 is okay though)
-    https://msdn.microsoft.com/en-us/library/958x11bc.aspx
+2. clcache does not support generate PDB. Blow is the required command line rules. You can see these rules in the clcache readme. For now, we cannot support DEBUG and NOOPT build targets.
+*     The /link switch must not be present
+*     The /c switch must be present
+*     The /Zi switch must not be present (/Z7 is okay though)
+*     https://msdn.microsoft.com/en-us/library/958x11bc.aspx
 
-================================================================================================
- Future possible work
-================================================================================================
+## Future possible work
 1. Customize BaseTools to let clcache use the correct arch cl.exe for different
 arch module build through clcache's CLCACHE_CL configure.
 2. Customize clcache to support /Zi build option
