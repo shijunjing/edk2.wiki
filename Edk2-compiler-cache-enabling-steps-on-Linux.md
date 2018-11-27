@@ -30,7 +30,7 @@
 * $ ln -s /usr/local/bin/ar ar
 
 
-3. Build edk2
+3. Set edk2 build bin path to ccache build folder. Below is my example:
 * export CLANG38_BIN=~/wksp_efi/ccache/ccache-3.5/
 * export GCC5_BIN=~/wksp_efi/ccache/ccache-3.5/
 * export GCC49_BIN=~/wksp_efi/ccache/ccache-3.5/
