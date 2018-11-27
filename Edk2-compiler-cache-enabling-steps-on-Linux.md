@@ -30,11 +30,12 @@
 * $ ln -s /usr/local/bin/ar ar
 
 
-3. Set edk2 build bin path to ccache build folder. Below is my example:
+3. Set edk2 build bin path to ccache build folder. Below is my example. Then build edk2 as normal.
 * export CLANG38_BIN=~/wksp_efi/ccache/ccache-3.5/
 * export GCC5_BIN=~/wksp_efi/ccache/ccache-3.5/
 * export GCC49_BIN=~/wksp_efi/ccache/ccache-3.5/
 
+## Build performance data (Build 5 times for every platform, first is ccache disabled, others are ccache enabled.)
 ### CLANG38+DEBUG
 * export CCACHE_DISABLE=1   // disable ccache
 * rm Build -r
@@ -106,7 +107,8 @@
 * real    0m55.083s
 * user    2m10.031s
 * sys     0m15.622s
-==================================================================
+
+### CLANG38+NOOPT 
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5
@@ -141,7 +143,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5
 real    0m31.718s
 user    0m39.512s
 sys     0m13.362s
-==================================================================
+
+### GCC5+DEBUG
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b DEBUG -n 5
@@ -177,7 +180,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b DEBUG -n 5
 real    1m41.136s
 user    5m4.463s
 sys     0m20.925s
-==================================================================
+
+### GCC5+RELEASE
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b RELEASE -n 5
@@ -212,7 +216,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b RELEASE -n 5
 real    1m33.035s
 user    4m25.023s
 sys     0m21.752s
-==================================================================
+
+### GCC5+NOOPT
 export CCACHE_DISABLE=1
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 5
@@ -247,7 +252,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 5
 real    0m31.636s
 user    0m37.591s
 sys     0m11.718s
-==================================================================
+
+### GCC49+DEBUG
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC49 -a IA32 -a X64 -b DEBUG -n 5
@@ -282,7 +288,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC49 -a IA32 -a X64 -b DEBUG -n 5
 real    0m33.084s
 user    0m37.719s
 sys     0m12.602s
-==================================================================
+
+### GCC49+RELEASE
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC49 -a IA32 -a X64 -b RELEASE -n 5
@@ -318,7 +325,8 @@ time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC49 -a IA32 -a X64 -b RELEASE -n 5
 real    0m32.632s
 user    0m36.281s
 sys     0m11.774s
-==================================================================
+
+### GCC49+NOOPT
 export CCACHE_DISABLE=1   // disable ccache
 rm Build -r
 time build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC49 -a IA32 -a X64 -b NOOPT -n 5
