@@ -28,6 +28,7 @@
 * $ ln -s /usr/local/bin/objcopy objcopy (check your local path, if you don't have it. You might need ln -s /usr/bin/objcopy objcopy)
 * $ ln -s /usr/local/bin/gcc-ar  gcc-ar
 * $ ln -s /usr/local/bin/ar ar
+* $ ln -s /usr/local/bin/llvm-ar llvm-ar
 
 
 3. Set edk2 build bin path to ccache build folder. Below is my example. Then build edk2 as normal.
