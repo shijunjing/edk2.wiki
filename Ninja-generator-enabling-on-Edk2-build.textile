@@ -6,3 +6,5 @@ Will use it like below:
 
 & Build -G Ninjia [other edk2 build options...]
 & Ninja
+
+Status: Being working in progress...
