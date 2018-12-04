@@ -1,4 +1,5 @@
 # Windows, based on clcache: https://github.com/frerich/clcache. 20+% build performance improved directly.
+Fit for both individual and CI (continue integration) build usage scenario
 ## Generating an clcache executable via PyInstaller
 
 1. Install python3.7 32bits
