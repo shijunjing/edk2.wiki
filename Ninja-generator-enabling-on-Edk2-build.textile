@@ -1,4 +1,4 @@
-It is very known that Ninja is faster than Make/NMake, many famous open source C/C++ projects (Chrome, LLVM, etc.) support build through Ninja.
+It is very known that Ninja is faster than Make/NMake, especial for incremental build, many famous open source C/C++ projects (Chrome, LLVM, etc.) support build through Ninja.
 
 Add Ninja ("https://ninja-build.org/":https://ninja-build.org/) build support in Edk2 current build infrastructure.
 Basically, you can see this work as a edk2 parser new extension, which is to generate .ninja files for Uefi firmware platform actually. 
