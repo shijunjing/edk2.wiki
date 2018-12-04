@@ -1,0 +1,5 @@
+Add Ninja build support in Edk2 current BaseTools infrastructure, which is to generate .ninja build files for Uefi firmware actually.
+Will use it like below:
+
+& Build -G Ninjia [other edk2 build options...]
+& Ninja

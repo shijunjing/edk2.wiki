@@ -1,4 +1,0 @@
-Add Ninja support in Edk2 current BaseTools infrastructure. Will use it like below:
-
-& Build -G Ninjia [other edk2 build options...]
-& Ninja
