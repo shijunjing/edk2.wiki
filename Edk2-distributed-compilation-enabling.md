@@ -11,3 +11,6 @@
 * https://cppdepend.com/blog/?p=806  
 * https://www.incredibuild.com/ 
 * https://blogs.msdn.microsoft.com/visualstudio/2015/11/30/improving-your-build-times-with-incredibuild-and-visual-studio-2015/
+
+
+Status: Being working in progress…
