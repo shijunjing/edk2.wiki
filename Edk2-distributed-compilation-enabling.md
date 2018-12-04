@@ -1,4 +1,4 @@
-## Distributed compilation is very fit for CI (continue integration) usage scenario
+## Distributed compilation is very fit for CI (continue integration) build usage scenario
 Being investigating below distributed compilation solutions:
 ### Distcc: 
 * https://github.com/distcc/distcc 
