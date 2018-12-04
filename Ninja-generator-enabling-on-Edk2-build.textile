@@ -1,4 +1,4 @@
-Add Ninja ("https://ninja-build.org/":https://ninja-build.org/) back-end support in Edk2 current build infrastructure.
+Add Ninja ("https://ninja-build.org/":https://ninja-build.org/) build support in Edk2 current build infrastructure.
 Basically, you can see this work as a edk2 parser new extension, which is to generate .ninja files for Uefi firmware platform actually. 
 * No change to edk2 current meta files, like INF, DSC, DEC, FDF. 
 * Transparent to current edk2 user.
