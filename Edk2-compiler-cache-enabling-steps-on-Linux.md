@@ -1,4 +1,5 @@
 # GCC and CLANG support, based on ccache: https://ccache.samba.org/. Build performance can be improved 60+% and even more!
+Fit for both individual and CI (continue integration) build usage scenario
 ## Useful links
 * https://ccache.samba.org/
 * https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
