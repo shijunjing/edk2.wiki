@@ -1,6 +1,8 @@
 Add Ninja back-end support in Edk2 current build infrastructure.
 Basically, you can see this work as a edk2 parser new extension, which is to generate .ninja files for Uefi firmware platform actually. 
-No change to edk2 current meta files, like INF, DSC, DEC, FDF. Transparent to current edk2 user.
+* No change to edk2 current meta files, like INF, DSC, DEC, FDF. 
+* Transparent to current edk2 user.
+* No impact to current Make and Nmake functionality
 
 Will use it like below:
 
