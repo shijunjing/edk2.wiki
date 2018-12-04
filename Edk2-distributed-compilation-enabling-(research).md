@@ -1,4 +1,7 @@
-will based on below distributed compilation solutions:
+Useful links:
+* http://www.bitsnbites.eu/faster-c-builds/
+
+Being investigating below distributed compilation solutions:
 ### Distcc: 
 * https://github.com/distcc/distcc 
 * https://www.ibm.com/developerworks/cn/linux/l-distcc/index.html 
