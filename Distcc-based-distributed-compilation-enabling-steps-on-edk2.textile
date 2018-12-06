@@ -18,6 +18,6 @@ $ source edksetup.sh
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 
 Edk2 Build tool bugs:
-1. Current edk2 build is not real multi-thread build across modules, which is a big problem to fully make use of distributed compilation. In my testing, lots of files cannot be well dispatched by distcc. The distcc is designed to distribute compilation paralleled by "-j n", but current edk2 build option "-N n" != "-j n", and limited the parallel internally, too bad!
+1. Current edk2 build is only multi-thread on modules, not on files. The parallel granularity is too coarse. This is a big compatible problem to fully make use of existing tool of distributed compilation, which is usually designed for files distribution. In my testing, lots of files cannot be well dispatched by distcc. The distcc is designed to distribute files compilation paralleled by "-j n", but current edk2 module parallel option "-N n" != files parallel option "-j n", and limited the parallel internally, too bad!
 
 
