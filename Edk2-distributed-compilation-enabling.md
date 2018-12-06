@@ -15,4 +15,5 @@ Being investigating below distributed compilation solutions:
 ## Other useful links:
 * http://www.bitsnbites.eu/faster-c-builds/
 
-Status: Being working in progress…
+Status: Being working in progress: 
+https://github.com/shijunjing/edk2/wiki/Distcc-based-distributed-compilation-enabling-steps-on-edk2
