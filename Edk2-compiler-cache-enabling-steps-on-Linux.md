@@ -12,6 +12,7 @@ Fit for both individual and CI (continue integration) build usage scenario
 * $ wget ccache-3.5 source https://www.samba.org/ftp/ccache/ccache-3.5.tar.bz2
 * $ tar -xf ccache-3.5.tar.bz2
 * $ cd ccache-3.5
+* $ sudo apt-get install autoconf gperf asciidoc
 * $ ./autogen.sh
 * $ ./configure
 * $ make
