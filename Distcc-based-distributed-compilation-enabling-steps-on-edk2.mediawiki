@@ -1,0 +1,18 @@
+
+$ cd distcc_ln/
+
+$ ln -s /usr/bin/distcc clang
+$ ln -s /usr/bin/distcc clang++
+$ ln -s /usr/bin/distcc gcc
+$ ln -s /usr/bin/distcc g++
+$ ln -s /usr/bin/ar ar
+$ ln -s /usr/bin/gcc-ar gcc-ar
+$ ln -s /usr/bin/llvm-ar llvm-ar
+$ ln -s /usr/bin/objcopy objcopy
+
+$ export CLANG38_BIN=~/wksp_efi/distcc/distcc_ln/
+$ export GCC5_BIN=~/wksp_efi/distcc/distcc_ln/
+$ export GCC49_BIN=~/wksp_efi/distcc/distcc_ln/
+
+$ source edksetup.sh
+$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTLS_ENABLE=TRUE -DTPM2_ENABLE modules
