@@ -17,7 +17,7 @@ $ export GCC49_BIN=~/wksp_efi/distcc/distcc_ln/
 $ source edksetup.sh
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 
-Edk2 Build tool bugs:
-1. Current edk2 build is only multi-thread on modules level, not on files level. The current parallel granularity is too coarse. This is a big problem to make use of existing tool of distributed compilation, which are usually designed for files level distribution. In my testing, lots of files cannot be well dispatched by distcc. The distcc is designed to distribute files compilation paralleled by "-j n", but current edk2 module parallel option "-N n" != files parallel option "-j n", and limited the build as single thread in module internal, too bad!
+* Current edk2 build blocking bugs:
+Current edk2 build is only multi-thread on modules level, not on files level. The current parallel granularity is too coarse. This is a big problem to make use of existing tool of distributed compilation, which are usually designed for files level distribution. In my testing, lots of files cannot be well dispatched by distcc. The distcc is designed to distribute files compilation paralleled by "-j n", but current edk2 module parallel option "-N n" != files parallel option "-j n", and limited the build as single thread in module internal, too bad!
 
 
