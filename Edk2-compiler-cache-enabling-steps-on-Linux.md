@@ -1,15 +1,15 @@
 # GCC and CLANG support, based on ccache: https://ccache.samba.org/. Build performance can be improved 60+% and even more!
 Fit for both individual and CI (continue integration) build usage scenario
 ## Useful links
+* https://software.intel.com/en-us/articles/accelerating-compilation-part-1-ccache
 * https://ccache.samba.org/
 * https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
-* https://software.intel.com/en-us/articles/accelerating-compilation-part-1-ccache
 ### Other Academic solution
 * USENIX ATC'17 Best paper: https://www.usenix.org/conference/atc17/technical-sessions/presentation/dietrich
 
 ## Build ccache
 1. Download source and build latest ccache-3.5:
-* $ wgets ccache-3.5 source https://www.samba.org/ftp/ccache/ccache-3.5.tar.bz2
+* $ wget ccache-3.5 source https://www.samba.org/ftp/ccache/ccache-3.5.tar.bz2
 * $ tar -xf ccache-3.5.tar.bz2
 * $ cd ccache-3.5
 * $ ./autogen.sh
