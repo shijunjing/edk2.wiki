@@ -60,7 +60,7 @@ $ export CLANG38_BIN=~/wksp_efi/distcc/distcc_ln/
 $ export GCC5_BIN=~/wksp_efi/distcc/distcc_ln/
 $ export GCC49_BIN=~/wksp_efi/distcc/distcc_ln/
 
-4. Open the GTK monitor for distcc
+4. Open the GTK monitor for distcc in another terminal
 $ distccmon-gnome
 
 5. Build edk2 OVMF
