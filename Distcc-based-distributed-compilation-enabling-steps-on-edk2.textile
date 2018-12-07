@@ -95,9 +95,9 @@ $ time make -j 24
 real    13m44.680s (824.68s)
 user    33m6.457s
 sys     3m1.510s
-Below is the distccmon-gnome view when build LLVM with distcc enabled
+Below is the distccmon-gnome view when build LLVM with distcc enabled. You can see the compilers are invoked in parallel in most time. This is very good.
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_llvm_build.jpg!
 
 So, distcc normal model can accelerate the LLVM build time by (2710.414 - 824.68)/2710.414 = 73.3% !!
-I do believe distcc can also accelerate edk2 build at least 50%.
+I do believe distcc can also accelerate edk2 build at least 50%. We need to make it happen!
 
