@@ -36,6 +36,7 @@ Dec 06 16:52:48 ub2-uefi-b02 distcc[3492]:    ...done.
 Dec 06 16:52:48 ub2-uefi-b02 systemd[1]: Started LSB: simple distributed compiler server.
 
 2. In the client machine, append the host mahcines in the /etc/distcc/hosts file as below:
+(I use total 4 Ubuntu 18.04 VMs here)
 $ sudo vim /etc/distcc/hosts
 # Add a list of hostnames in one line, seperated by spaces, here.
 +zeroconf
