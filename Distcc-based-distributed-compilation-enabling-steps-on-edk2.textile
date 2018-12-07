@@ -99,5 +99,6 @@ Below is the distccmon-gnome view when build LLVM with distcc enabled. You can s
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_llvm_build.jpg!
 
 And result: distcc normal model can accelerate the LLVM build time by (2710.414 - 824.68)/2710.414 = 69.5% !!
+
 I do believe distcc can accelerate edk2 build by more than 50% (especially combining the compiler cache technique, e.g. ccache, "https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux":https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux). We need to make it happen!
 
