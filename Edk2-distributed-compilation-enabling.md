@@ -6,6 +6,9 @@ Being investigating below distributed compilation solutions:
 * https://www.linuxjournal.com/article/9814
 * https://www.ibm.com/developerworks/aix/library/au-dist_comp/au-dist_comp-pdf.pdf
 * https://www.ibm.com/developerworks/cn/linux/l-distcc/index.html 
+
+Status: Being working in progress: 
+https://github.com/shijunjing/edk2/wiki/Distcc-based-distributed-compilation-enabling-steps-on-edk2
 ### Icecream: 
 * https://github.com/icecc/icecream
 ### Incredibuild:
@@ -15,5 +18,4 @@ Being investigating below distributed compilation solutions:
 ## Other useful links:
 * http://www.bitsnbites.eu/faster-c-builds/
 
-Status: Being working in progress: 
-https://github.com/shijunjing/edk2/wiki/Distcc-based-distributed-compilation-enabling-steps-on-edk2
+
