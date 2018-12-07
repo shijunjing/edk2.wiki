@@ -77,6 +77,6 @@ This is a small module scope ovmf build with distcc enabled.
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 50
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_edk2_build%20-p%20OvmfPkgIa32X64.dsc%20-t%20GCC5%20-a%20IA32%20-a%20X64%20-b%20NOOPT%20-n%2050.jpg(distcc build with build -p OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 50)!
 
-This is a bigger module scope ovmf build with distcc enabled.
+This is a bigger module scope ovmf build with distcc enabled. And it looks worse.
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 50 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_edk2_build%20-p%20OvmfPkgIa32X64.dsc%20-t%20CLANG38%20-a%20IA32%20-a%20X64%20-b%20NOOPT%20-n%2050%20-DDEBUG_ON_SERIAL_PORT%20-DSMM_REQUIRE%3DTRUE%20-DSECURE_BOOT_ENABLE%3DTRUE%20-DNETWORK_IP6_ENABLE%3DTRUE%20-DHTTP_BOOT_ENABLE%3DTRUE%20-DTPM2_ENABLE.jpg(distcc build with build -p OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 50 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE)!
