@@ -1,5 +1,51 @@
+Terminology: 
+Your localhost is the machine to run the edk2 build, and I call it client machine. 
+Other machines in the network which accept the distcc jobs are the work servers, and I call them server machines.
+Host machines = client machine + server machines.
 
-$ cd distcc_ln/
+0. Install distcc
+$ sudo apt-get install distcc distccmon-gnome
+
+1. Update the /etc/default/distcc configures in all host machines (both client and servers) as below. Then check distcc service status:
+$ sudo vim /etc/default/distcc
+STARTDISTCC="true"
+ALLOWEDNETS="127.0.0.1 10.239.219.0/24" # add your network segment here. Only local network segment make sense.
+LISTENER=""
+
+$ sudo service distcc restart
+$ sudo service distcc status
+ distcc.service - LSB: simple distributed compiler server
+   Loaded: loaded (/etc/init.d/distcc; generated)
+   Active: active (running) since Thu 2018-12-06 16:52:48 CST; 16h ago
+     Docs: man:systemd-sysv-generator(8)
+  Process: 3486 ExecStop=/etc/init.d/distcc stop (code=exited, status=0/SUCCESS)
+  Process: 3492 ExecStart=/etc/init.d/distcc start (code=exited, status=0/SUCCESS)
+    Tasks: 7 (limit: 4915)
+   CGroup: /system.slice/distcc.service
+           |- 3500 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           |-11518 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           |-11657 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           |-11783 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           |-11863 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           |-11983 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+           `-12079 /usr/bin/distccd --pid-file=/var/run/distccd.pid --log-file=/var/log/distccd.log --daemon --allow 127
+
+Dec 06 16:52:48 ub2-uefi-b02 systemd[1]: Starting LSB: simple distributed compiler server...
+Dec 06 16:52:48 ub2-uefi-b02 distcc[3492]:  * Starting Distributed Compiler Daemon: distccd
+Dec 06 16:52:48 ub2-uefi-b02 distcc[3492]:    ...done.
+Dec 06 16:52:48 ub2-uefi-b02 systemd[1]: Started LSB: simple distributed compiler server.
+
+2. In the client machine, append the host mahcines in the /etc/distcc/hosts file as below:
+$ sudo vim /etc/distcc/hosts
+# Add a list of hostnames in one line, seperated by spaces, here.
++zeroconf
+localhost
+10.239.219.159
+10.239.219.160
+10.239.219.211
+
+3. Create the soft links for edk2 build bins, and map the compilers to distcc
+$ mkdir distcc_ln/ && cd distcc_ln/
 
 $ ln -s /usr/bin/distcc clang
 $ ln -s /usr/bin/distcc clang++
@@ -14,6 +60,10 @@ $ export CLANG38_BIN=~/wksp_efi/distcc/distcc_ln/
 $ export GCC5_BIN=~/wksp_efi/distcc/distcc_ln/
 $ export GCC49_BIN=~/wksp_efi/distcc/distcc_ln/
 
+4. Open the GTK monitor for distcc
+$ distccmon-gnome
+
+5. Build edk2 OVMF
 $ source edksetup.sh
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 
