@@ -63,7 +63,7 @@ $ export GCC49_BIN=~/wksp_efi/distcc/distcc_ln/
 4. Open the GTK monitor for distcc in another terminal
 $ distccmon-gnome
 
-5. Build edk2 OVMF
+5. Build edk2 OVMF and check the distccmon-gnome window
 $ source edksetup.sh
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 
