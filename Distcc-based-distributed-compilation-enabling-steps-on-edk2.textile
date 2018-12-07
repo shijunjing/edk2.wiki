@@ -73,11 +73,11 @@ Current edk2 build multi-thread bugs which block distributed compilation perform
 * Current edk2 build is only multi-thread on modules level, not on files level. The current parallel granularity is too coarse. This is a big problem to make use of existing tool of distributed compilation, which are usually designed for files level distribution. In my testing, most of C files cannot be dispatched by distcc. The distcc is designed to distribute files compilation paralleled by "-j n", but current edk2 module parallel option "-N n" != files parallel option "-j n", and limited the build as single thread in module internal.
 * Besides above single thread bug in module internal, I found the module level multiple process Scheduler is very slow. I suspect there are also some bugs in the module level multiple process Scheduler. In my testing (see below the distccmon-gnome views which monitor the compiler invoking history on different machines, all my VMs are same and have 4 cores), the modules are not fully paralleled to build, and it seems only beginning several scheduler iterations can really launch paralleled modules. There are many time.sleep(0.01) in the code to slow down everything. I need more time to debug.
 
-This is a small module scope ovmf build with distcc enabled. You can see the compiler is not invoked in parallel in most time. Very bad!
+This is a small module scope ovmf build with distcc enabled. You can see the compiler is not invoked in parallel in most time. Looks very bad.
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 50
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_edk2_build%20-p%20OvmfPkgIa32X64.dsc%20-t%20GCC5%20-a%20IA32%20-a%20X64%20-b%20NOOPT%20-n%2050.jpg(distcc build with build -p OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 50)!
 
-This is a bigger module scope ovmf build with distcc enabled. And it looks worse.
+This is a bigger module scope ovmf build with distcc enabled. And it looks worse!
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 50 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_edk2_build%20-p%20OvmfPkgIa32X64.dsc%20-t%20CLANG38%20-a%20IA32%20-a%20X64%20-b%20NOOPT%20-n%2050%20-DDEBUG_ON_SERIAL_PORT%20-DSMM_REQUIRE%3DTRUE%20-DSECURE_BOOT_ENABLE%3DTRUE%20-DNETWORK_IP6_ENABLE%3DTRUE%20-DHTTP_BOOT_ENABLE%3DTRUE%20-DTPM2_ENABLE.jpg(distcc build with build -p OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 50 -DDEBUG_ON_SERIAL_PORT -DSMM_REQUIRE=TRUE -DSECURE_BOOT_ENABLE=TRUE -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE -DTPM2_ENABLE)!
 
