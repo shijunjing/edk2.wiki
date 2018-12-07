@@ -4,7 +4,7 @@ Other machines in the network which accept the distcc jobs are the work servers,
 Host machines = client machine + server machines.
 
 0. Install distcc
-$ sudo apt-get install distcc distccmon-gnome
+$ sudo apt-get install distcc distccmon-gnome distcc-pump
 
 1. Update the /etc/default/distcc configures in all host machines (both client and servers) as below. Then check distcc service status:
 $ sudo vim /etc/default/distcc
