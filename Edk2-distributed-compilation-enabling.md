@@ -7,6 +7,7 @@ Being investigating below distributed compilation solutions:
 * https://www.linuxjournal.com/article/9814
 * https://www.ibm.com/developerworks/aix/library/au-dist_comp/au-dist_comp-pdf.pdf
 * https://www.ibm.com/developerworks/cn/linux/l-distcc/index.html 
+* https://software.intel.com/en-us/articles/profiling-python-with-intel-vtune-amplifier-a-covariance-demonstration
 
 **Enabling status**
 * https://github.com/shijunjing/edk2/wiki/Distcc-based-distributed-compilation-enabling-steps-on-edk2
