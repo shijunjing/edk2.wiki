@@ -71,7 +71,7 @@ $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 50 -
 
 Current edk2 build multi-thread bugs which block distributed compilation performance:
 * Current edk2 build is only multi-thread on modules level, not on files level. The current parallel granularity is too coarse. This is not good to fully make use of existing tool of distributed compilation, which are usually designed for files level distribution. In my testing, most of C files cannot be dispatched by distcc. The distcc is designed to distribute files compilation paralleled by "-j n", but current edk2 module parallel option "-N n" != files parallel option "-j n", and limited the build as single thread in module internal.
-* Besides above single thread bug in module internal, I found the module level multiple process Scheduler is very slow. I suspect there are also some bugs in the module level multiple process Scheduler. In my testing (see below the distccmon-gnome views which monitor the compiler invoking history on different machines, all my VMs are same and have 4 cores), the modules are not fully paralleled to build, and it seems only beginning several scheduler iterations can really launch paralleled modules. There are many time.sleep(0.01) in the code to slow down everything. I need more time to debug.
+* Besides above single thread bug in module internal, I found the module level multiple process Scheduler is very slow. I suspect there are also some bugs in the module level multiple process Scheduler. In my testing (see below the distccmon-gnome views which monitor the compiler invoking and running history on different machines, all my VMs are same and have 4 cores), the modules are not fully paralleled to build, and it seems only beginning several scheduler iterations can really launch paralleled modules. There are many time.sleep(0.01) in the code to slow down everything. I need more time to debug.
 
 This is a small module scope ovmf build with distcc enabled. You can see the compiler is not invoked in parallel in most time. Looks very bad.
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 50
@@ -95,7 +95,7 @@ $ time make -j 24
 real    13m44.680s (824.68s)
 user    33m6.457s
 sys     3m1.510s
-Below is the distccmon-gnome view when build LLVM with distcc enabled. You can see the compilers are invoked in parallel in most time. This is very good.
+Below is the distccmon-gnome view when build LLVM with distcc enabled. You can see the compilers are invoked and run in parallel in most time. This is very good.
 !https://github.com/shijunjing/edk2/blob/distcc/distcc_llvm_build.jpg!
 
 And result: distcc normal model can accelerate the LLVM build time by (2710.414 - 824.68)/2710.414 = 69.5% !!
