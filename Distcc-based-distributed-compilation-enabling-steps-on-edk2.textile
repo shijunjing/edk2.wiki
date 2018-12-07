@@ -1,5 +1,5 @@
 Terminology: 
-Mylocalhost is the machine to run the edk2 build, and I call it client machine. 
+My localhost is the machine to run the edk2 build, and I call it client machine. 
 Other machines in the network which accept the distcc jobs are the work servers, and I call them server machines.
 Host machines = client machine + server machines.
 
