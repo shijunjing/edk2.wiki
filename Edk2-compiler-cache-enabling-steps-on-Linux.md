@@ -1,4 +1,4 @@
-# GCC and CLANG support, based on ccache: https://ccache.samba.org/. Build performance can be improved 60+% and even more!
+# GCC and CLANG support, based on ccache: https://ccache.samba.org/. Clean build performance can be improved 60+% and even more!
 Fit for both individual and CI (continue integration) build usage scenario
 ## Useful links
 * https://software.intel.com/en-us/articles/accelerating-compilation-part-1-ccache
