@@ -227,11 +227,11 @@ Fit for both individual and CI (continue integration) build usage scenario
 But edk2 might use both arch cl.exe. e.g OvmfPkgIa32X64.dsc platform. 
 We need the BaseTools help to let clcache use the correct arch cl.exe through clcache's CLCACHE_CL configure
 
-2. clcache does not support generate PDB. Blow is the required command line rules. You can see these rules in the clcache readme. For now, we cannot support DEBUG and NOOPT build targets.
+2. clcache does not support generate PDB. Blow is the required command line rules(see clcache README). You can see these rules in the clcache readme. For now, we cannot support DEBUG and NOOPT build targets.
 *     The /link switch must not be present
 *     The /c switch must be present
 *     The /Zi switch must not be present (/Z7 is okay though)
-*     https://msdn.microsoft.com/en-us/library/958x11bc.aspx
+https://msdn.microsoft.com/en-us/library/958x11bc.aspx
 
 ## Future possible work
 1. Customize BaseTools to let clcache use the correct arch cl.exe for different
