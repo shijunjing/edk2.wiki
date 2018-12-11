@@ -38,6 +38,10 @@ Fit for both individual and CI (continue integration) build usage scenario
 * export GCC5_BIN=~/wksp_efi/ccache/ccache-3.5/
 * export GCC49_BIN=~/wksp_efi/ccache/ccache-3.5/
 
+## Frequently asked questions
+### Does ccache support Compiling In Different Directories and share the same cache for the different directories?
+Yes. You can specify a "base directory" by setting the CCACHE_BASEDIR variable to an absolute path to the directory. ccache will then rewrite absolute paths that are under the base directory (i.e., paths that have the base directory as a prefix) to relative paths when constructing the hash. More details see the "Compiling In Different Directories" section in https://linux.die.net/man/1/ccache 
+
 ## Build performance data (Build 5 times for every platform, first is ccache disabled, others are ccache enabled.)
 ### CLANG38+NOOPT 
 * export CCACHE_DISABLE=1   // disable ccache
