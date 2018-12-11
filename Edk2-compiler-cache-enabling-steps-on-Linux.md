@@ -48,7 +48,7 @@ Yes. A group of developers can increase the cache hit rate by sharing a cache di
 * Make sure everyone sets the CCACHE_UMASK environment variable to 002. This ensures that cached files are accessible to everyone in the group.
 * Make sure that all users have write permission in the entire cache directory (and that you trust all users of the shared cache).
 * Make sure that the setgid bit is set on all directories in the cache. This tells the filesystem to inherit group ownership for new directories. The command "find $CCACHE_DIR -type d | xargs chmod g+s" might be useful for this.
-### Does ccache support to build different cache folder for different project?
+### Does ccache support to set different cache folder for different project?
 Yes. The CCACHE_DIR environment variable specifies where ccache will keep its cached compiler output. The default is $HOME/.ccache.
 ### Does ccache support to set different maximum size of the files stored in the cache?
 Yes. Set option -M, --max-size=SIZE is to set the maximum size of the files stored in the cache. You can specify a value in gigabytes, megabytes or kilobytes by appending a G, M or K to the value.
