@@ -41,6 +41,14 @@ Fit for both individual and CI (continue integration) build usage scenario
 ## Frequently asked questions
 ### Does ccache support Compiling In Different Directories and share the same cache for the different directories?
 Yes. You can specify a "base directory" by setting the CCACHE_BASEDIR variable to an absolute path to the directory. ccache will then rewrite absolute paths that are under the base directory (i.e., paths that have the base directory as a prefix) to relative paths when constructing the hash. More details see the "Compiling In Different Directories" section in https://linux.die.net/man/1/ccache 
+### Can a group of developers share the cache directory to each other?
+Yes. A group of developers can increase the cache hit rate by sharing a cache directory. To share a cache without unpleasant side effects, the following conditions should to be met:
+* Use the same CCACHE_DIR environment variable setting.
+* Unset the CCACHE_HARDLINK environment variable.
+* Make sure everyone sets the CCACHE_UMASK environment variable to 002. This ensures that cached files are accessible to everyone in the group.
+* Make sure that all users have write permission in the entire cache directory (and that you trust all users of the shared cache).
+* Make sure that the setgid bit is set on all directories in the cache. This tells the filesystem to inherit group ownership for new directories. The command "find $CCACHE_DIR -type d | xargs chmod g+s" might be useful for this.
+More details see the "Sharing A Cache" section in https://linux.die.net/man/1/ccache 
 
 ## Build performance data (Build 5 times for every platform, first is ccache disabled, others are ccache enabled.)
 ### CLANG38+NOOPT 
