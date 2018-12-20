@@ -1,0 +1,11 @@
+Get the infcheck_llvm70.tgz firstly, then build as below steps. Below use the NetworkPkg as example, you can change it to your interested Pkg.
+$ git clone https://github.com/shijunjing/edk2.git edk2-fork
+$ git checkout infcheck
+$ tar -xvf infcheck_llvm70.tgz
+$ export CLANGTOOL38_BIN=~/wksp_efi/infcheck_llvm70/bin/
+$ rm Conf/tools_def.txt
+$ rm Conf/target.txt
+$ rm Conf/build_rule.txt
+$ make -C BaseTools/ clean
+$ make -C BaseTools/
+$ build -p NetworkPkg/NetworkPkg.dsc -t CLANGTOOL38  -a X64 -b NOOPT -n 5  -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE  modules
