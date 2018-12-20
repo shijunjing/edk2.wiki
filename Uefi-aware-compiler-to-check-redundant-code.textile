@@ -1,4 +1,4 @@
-Get the infcheck_llvm70.tgz firstly, then build as below steps. Below use the NetworkPkg as example, you can change it to your interested Pkg.
+Get the infcheck_llvm70.tgz from Shi Steven firstly, then build as below steps. Below use the NetworkPkg as example, you can change it to your interested Pkg.
 $ git clone https://github.com/shijunjing/edk2.git edk2-fork
 $ git checkout infcheck
 $ tar -xvf infcheck_llvm70.tgz
