@@ -13,3 +13,24 @@ $ rm Conf/build_rule.txt
 $ make -C BaseTools/ clean
 $ make -C BaseTools/
 $ build -p NetworkPkg/NetworkPkg.dsc -t CLANGTOOL38  -a X64 -b NOOPT -n 5  -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE  modules
+
+The check report is in Pkg build arch folder. E.g. For NetworkPkg, its report is Build/NetworkPkg/NOOPT_CLANGTOOL38/X64/inflog.txt. And its content is like below:
+
+Unused global variable in file: NetworkPkg/Dhcp6Dxe/Dhcp6Impl.c
+malldhcpserversaddress, line 25
+
+Unused global variable in file: NetworkPkg/Application/IpsecConfig/IpSecConfig.c
+mstringipsechelptokenid, line 31
+
+Unused global variable in file: NetworkPkg/Application/VConfig/VConfig.c
+mstringvconfighelptokenid, line 32
+
+Unused global variable in file: NetworkPkg/IScsiDxe/IScsiConfig.c
+mnumberofiscsidevices, line 19
+miscsidevicelistupdated, line 18
+
+
+
+Have submitted above redundant issues in below tracker:
+Redundant definitions in NetworkPkg
+"https://bugzilla.tianocore.org/show_bug.cgi?id=1413":https://bugzilla.tianocore.org/show_bug.cgi?id=1413 
