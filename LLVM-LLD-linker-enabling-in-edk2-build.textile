@@ -40,3 +40,14 @@ $ cd binutils-2.31build
 $ ../binutils-2.31/configure --enable-gold --enable-plugins --disable-werror --prefix=/usr
 $ make -j 4
 $ sudo make install
+
+
+Status:
+The lld 7 doesn't support to discard the .dynamic sections, which is required by /edk2/BaseTools/Scripts/GccBase.lds, and have below link failure:
+ld.lld: error: discarding .dynsym section is not allowed
+ld.lld: error: discarding .dynstr section is not allowed
+ld.lld: error: discarding .dynamic section is not allowed
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+
+But latest lld trunk looks happen to support it in this month, see below code review. Need to try lld latest version in trunk.
+"https://reviews.llvm.org/D55211":https://reviews.llvm.org/D55211
