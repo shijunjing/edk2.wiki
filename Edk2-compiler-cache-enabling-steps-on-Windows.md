@@ -18,8 +18,8 @@ Fit for both individual and CI (continue integration) build usage scenario
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
     * C:\workspace\clcache\pyinstaller>py -m pip install C:\workspace\clcache\
-    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py    (fast)
-    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile  (slow)
+    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py    (one folder, fast)
+    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile  (one file, slow)
 
 * Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
 * Note: The --onefile argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the Caveats wiki page ([Caveats wiki page ](https://github.com/frerich/clcache/wiki/Caveats#slow-performance-when-using-a-clcache-executable-built-via-pyinstaller)) for some further discussion
