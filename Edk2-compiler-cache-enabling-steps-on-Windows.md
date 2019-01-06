@@ -8,7 +8,8 @@ Fit for both individual and CI (continue integration) build usage scenario
    Python 3.7.1 (v3.7.1:260ec2c36a, Oct 20 2018, 14:05:16) [MSC v.1915 32 bit (Intel)] on win32
    Type "help", "copyright", "credits" or "license" for more information.
    >>>
-   set python3.7 in your default path >path=C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32;C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32\Scripts;%path%
+   set python3.7 in your default path 
+   * >path=C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32;C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32\Scripts;%path%
 
 2. git clone the clcache code from https://github.com/frerich/clcache.git
 3. Install the pyinstaller and clcache lib
@@ -16,8 +17,8 @@ Fit for both individual and CI (continue integration) build usage scenario
     * py -m pip install pyinstaller
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
-     C:\workspace\clcache\pyinstaller>py -m pip install C:\workspace\clcache\
-     C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile
+    * C:\workspace\clcache\pyinstaller>py -m pip install C:\workspace\clcache\
+    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile
 
      Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
 
