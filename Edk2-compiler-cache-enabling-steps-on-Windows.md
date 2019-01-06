@@ -14,10 +14,9 @@ Fit for both individual and CI (continue integration) build usage scenario
 3. Install the pyinstaller and clcache lib
 
     * py -m pip install pyinstaller
-    * py -m pip install clcache 
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
-
+     C:\workspace\clcache\pyinstaller>py -m pip install C:\workspace\clcache\
      C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile
 
      Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
