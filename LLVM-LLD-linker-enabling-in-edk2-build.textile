@@ -4,16 +4,12 @@ I'm working on the build performance improvement, and I can use compiler cache m
 
 1. Build release version LLVM/Clang with lld
 $ git clone  https://github.com/llvm-project/llvm.git
-$ git checkout release_70
 $ cd ~/llvm/tools/
 $ git clone https://github.com/llvm-mirror/clang.git
-$ git checkout release_70
 $ cd ~/llvm/tools
 $ git clone https://github.com/llvm-mirror/lld.git
-$ git checkout release_70
 $ cd ~/llvm/projects/
 $ git clone https://github.com/llvm-mirror/compiler-rt.git
-$ git checkout release_70
 $ cd ~
 $ wget https://ftp.gnu.org/gnu/binutils/binutils-2.31.tar.gz
 $ tar -xvf binutils-2.31.tar.gz
