@@ -50,3 +50,4 @@ But latest lld trunk looks happen to support it in this month, see below code re
 
 Enabling branch:
 "https://github.com/shijunjing/edk2/tree/lld":https://github.com/shijunjing/edk2/tree/lld
+"https://github.com/lgao4/edk2.git":https://github.com/lgao4/edk2.git branch clang7win
