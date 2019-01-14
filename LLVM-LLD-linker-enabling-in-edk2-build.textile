@@ -51,3 +51,7 @@ But latest lld trunk looks happen to support it in this month, see below code re
 Enabling branch:
 "https://github.com/shijunjing/edk2/tree/lld":https://github.com/shijunjing/edk2/tree/lld
 "https://github.com/lgao4/edk2.git":https://github.com/lgao4/edk2.git branch clang7win
+
+There are two options to enable the lld in windows:
+1. Windows CLANG.exe + LLD COFF sublinker lld-link.exe, which is CLANG7WIN tool chain in branch clang7win
+2. Windows CLANG.exe + LLD COFF sublinker ld.lld.exe, which is CLANG38 tool chain in branch clang7win
