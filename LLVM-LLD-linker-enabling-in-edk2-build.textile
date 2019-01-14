@@ -45,7 +45,7 @@ ld.lld: error: discarding .dynstr section is not allowed
 ld.lld: error: discarding .dynamic section is not allowed
 clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
 
-But latest lld trunk looks happen to support it in this month, see below code review. Need to try lld latest version in trunk.
+But latest lld trunk happen to support it in this month, see below code review. Have verified the lld latest version in trunk can solve the .dynamic sections discard problem.
 "https://reviews.llvm.org/D55211":https://reviews.llvm.org/D55211
 
 Enabling branch:
