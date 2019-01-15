@@ -17,20 +17,21 @@ Fit for both individual and CI (continue integration) build usage scenario
     * py -m pip install pyinstaller
 
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
-    * C:\workspace\clcache\pyinstaller>py -m pip install C:\workspace\clcache\
-    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py    (one folder, fast)
-    * C:\workspace\clcache\pyinstaller>py -m PyInstaller clcache_main.py --onefile  (one file, slow)
+    * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip uninstall clcache
+    * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip install d:\Project\Edk2Git\workspace\clcache-fork\
+    * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m PyInstaller clcache_main.py    (one folder, fast)
+    * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m PyInstaller clcache_main.py --onefile  (one file, slow)
 
 * Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
 * Note: The --onefile argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the Caveats wiki page ([Caveats wiki page ](https://github.com/frerich/clcache/wiki/Caveats#slow-performance-when-using-a-clcache-executable-built-via-pyinstaller)) for some further discussion
 
 5. You should see the clcache_main.exe generated in in clcache\pyinstaller\dist\clcache_main\clcache_main.exe:
 
-   C:\workspace\clcache\pyinstaller\dist\clcache_main\clcache_main.exe
+   D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller\dist\clcache_main\clcache_main.exe
 
 6. Change the clcache_main.exe name to cl.exe
 
-   C:\workspace\clcache\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
+   D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
 
 
 ## Integrate the clcache executable into edk2 Nt32 VS2015x86 build 
