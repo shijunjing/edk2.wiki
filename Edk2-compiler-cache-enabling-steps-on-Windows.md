@@ -11,7 +11,7 @@ Fit for both individual and CI (continue integration) build usage scenario
    set python3.7 in your default path 
    * >path=C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32;C:\Users\jshi19\AppData\Local\Programs\Python\Python37-32\Scripts;%path%
 
-2. git clone the clcache code from https://github.com/frerich/clcache.git and checkout edk2 branch: >git checkout edk2
+2. git clone the clcache code from https://github.com/shijunjing/clcache.git and checkout edk2 branch: >git checkout edk2
 3. Install the pyinstaller and clcache lib
 
     * py -m pip install pyinstaller
