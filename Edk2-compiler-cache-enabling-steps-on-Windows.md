@@ -19,6 +19,7 @@ Fit for both individual and CI (continue integration) build usage scenario
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip uninstall clcache
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip install d:\Project\Edk2Git\workspace\clcache-fork\
+    * remove __pycache__, build and dist folders in D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller if have
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m PyInstaller clcache_main.py    (one folder, fast)
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m PyInstaller clcache_main.py --onefile  (one file, slow)
 
