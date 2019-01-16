@@ -24,7 +24,6 @@ Fit for both individual and CI (continue integration) build usage scenario
 
 * Note that on Windows at least the module name is case-sensitive (uppercase 'P' and 'I').
 * Note: The --onefile argument to PyInstaller will make it generate a single monolithic executable file which is very convenient, but also slows things down. See the Caveats wiki page ([Caveats wiki page ](https://github.com/frerich/clcache/wiki/Caveats#slow-performance-when-using-a-clcache-executable-built-via-pyinstaller)) for some further discussion
-* Only the py -m PyInstaller clcache_main.py step is necessary for clcache deployment in CI
 
 5. You should see the clcache_main.exe generated in in clcache\pyinstaller\dist\clcache_main\clcache_main.exe:
 
@@ -34,7 +33,23 @@ Fit for both individual and CI (continue integration) build usage scenario
 
    D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
 
+7. Change the cl.exe to cl.ori.exe in below VS2015 installation folders:
+   C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin
+   C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64
 
+8. copy all files in the D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller\dist\clcache_main to above VS2015 two folders.
+
+9. Add two CLCACHE_CL.ini in above VS2015 two folders, with real compiler cl.ori.exe path. 
+
+   C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\CLCACHE_CL.ini
+   [CL_PATH]
+   cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\cl.ori.exe
+
+   C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64\CLCACHE_CL.ini
+   [CL_PATH]
+   cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\x86_amd64\cl.ori.exe
+
+10. set CLCACHE_DIR=C:\CLCACHE_DIR to change clcache folder path. Details see below issue:
 [https://github.com/frerich/clcache/issues/342](https://github.com/frerich/clcache/issues/342)
 
 ## Integrate the clcache executable into edk2 Nt32 VS2015x86 build 
