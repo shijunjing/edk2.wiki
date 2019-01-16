@@ -53,31 +53,39 @@ Fit for both individual and CI (continue integration) build usage scenario
 10. set CLCACHE_DIR=C:\CLCACHE_DIR to change clcache folder path. Details see below issue:
 [https://github.com/frerich/clcache/issues/342](https://github.com/frerich/clcache/issues/342)
 
-## Integrate the clcache executable into edk2 Nt32 VS2015x86 build 
-(Only support IA32+RELEASE or X64+RELEASE build option for now, see details in limitation)
-1. Change your MSVS build toolchain IA32 cl.exe to the new cl.exe generated in above. Below is my example
-    * --- a/BaseTools/Conf/tools_def.template
-    * +++ b/BaseTools/Conf/tools_def.template
-    * @@ -3549,15 +3549,15 @@ NOOPT_VS2015xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:RE
-    *  *_VS2015x86_IA32_*_DLL        = DEF(VS2015x86_DLL)
+# Build edk2
+1. Update edk2 VS2015x86 toolchain to replance the /Zi with /Z7 debug flag. Detail see [https://github.com/frerich/clcache/issues/30](https://github.com/frerich/clcache/issues/30)
 
-    *  *_VS2015x86_IA32_MAKE_PATH    = DEF(VS2015x86_BIN)\nmake.exe
-    * -*_VS2015x86_IA32_CC_PATH      = DEF(VS2015x86_BIN)\cl.exe
-    * -*_VS2015x86_IA32_VFRPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
-    * -*_VS2015x86_IA32_ASLCC_PATH   = DEF(VS2015x86_BIN)\cl.exe
-    * -*_VS2015x86_IA32_ASLPP_PATH   = DEF(VS2015x86_BIN)\cl.exe
-    * +*_VS2015x86_IA32_CC_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    * +*_VS2015x86_IA32_VFRPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    * +*_VS2015x86_IA32_ASLCC_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    * +*_VS2015x86_IA32_ASLPP_PATH   = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    *  *_VS2015x86_IA32_SLINK_PATH   = DEF(VS2015x86_BIN)\lib.exe
-    *  *_VS2015x86_IA32_DLINK_PATH   = DEF(VS2015x86_BIN)\link.exe
-    *  *_VS2015x86_IA32_ASLDLINK_PATH= DEF(VS2015x86_BIN)\link.exe
-    * -*_VS2015x86_IA32_APP_PATH     = DEF(VS2015x86_BIN)\cl.exe
-    * -*_VS2015x86_IA32_PP_PATH      = DEF(VS2015x86_BIN)\cl.exe
-    * +*_VS2015x86_IA32_APP_PATH     = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    * +*_VS2015x86_IA32_PP_PATH      = C:\workspace\clcache\pyinstaller\dist\clcache_main\cl.exe
-    *  *_VS2015x86_IA32_ASM_PATH     = DEF(VS2015x86_BIN)\ml.exe
+* diff --git a/BaseTools/Conf/tools_def.template b/BaseTools/Conf/tools_def.template
+* index 2bd0982872..3c25bfc5b2 100755
+* --- a/BaseTools/Conf/tools_def.template
+* +++ b/BaseTools/Conf/tools_def.template
+* @@ -3525,13 +3525,13 @@ NOOPT_VS2015xASL_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:RE
+
+* -  DEBUG_VS2015x86_IA32_CC_FLAGS    = /nologo /arch:IA32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /GL /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Zi /Gm /Gw
+* +  DEBUG_VS2015x86_IA32_CC_FLAGS    = /nologo /arch:IA32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /GL /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Z7 /Gw^M
+
+* -NOOPT_VS2015x86_IA32_CC_FLAGS      = /nologo /arch:IA32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Zi /Gm /Od
+* +NOOPT_VS2015x86_IA32_CC_FLAGS      = /nologo /arch:IA32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Z7 /Od^M
+
+* -  DEBUG_VS2015x86_IA32_ASM_FLAGS   = /nologo /c /WX /W3 /Cx /coff /Zd /Zi
+* +  DEBUG_VS2015x86_IA32_ASM_FLAGS   = /nologo /c /WX /W3 /Cx /coff /Zd /Z7^M
+
+* -NOOPT_VS2015x86_IA32_ASM_FLAGS     = /nologo /c /WX /W3 /Cx /coff /Zd /Zi
+* +NOOPT_VS2015x86_IA32_ASM_FLAGS     = /nologo /c /WX /W3 /Cx /coff /Zd /Z7^M
+
+
+* -  DEBUG_VS2015x86_X64_CC_FLAGS     = /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2s /GL /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Zi /Gm /Gw
+* +  DEBUG_VS2015x86_X64_CC_FLAGS     = /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2s /GL /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Z7 /Gw^M
+
+* -NOOPT_VS2015x86_X64_CC_FLAGS       = /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Zi /Gm /Od
+* +NOOPT_VS2015x86_X64_CC_FLAGS       = /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Z7 /Od^M
+
+* -  DEBUG_VS2015x86_X64_ASM_FLAGS    = /nologo /c /WX /W3 /Cx /Zd /Zi
+* +  DEBUG_VS2015x86_X64_ASM_FLAGS    = /nologo /c /WX /W3 /Cx /Zd /Z7^M
+
+* -NOOPT_VS2015x86_X64_ASM_FLAGS      = /nologo /c /WX /W3 /Cx /Zd /Zi
+* +NOOPT_VS2015x86_X64_ASM_FLAGS      = /nologo /c /WX /W3 /Cx /Zd /Z7^M
 
 2. Launch "Developer Command Prompt for VS2015" and apply the new tools_def configure:
     * c:\workspace\edk2>edksetup.bat Reconfig
@@ -254,16 +262,14 @@ Fit for both individual and CI (continue integration) build usage scenario
 ## Current clcache limitations for edk2 build
 1. clcache assume only one arch cl.exe compiler is used in build, e.g. either x64\cl.exe or x86\cl.exe.
 But edk2 might use both arch cl.exe. e.g OvmfPkgIa32X64.dsc platform. 
-We need the BaseTools help to let clcache use the correct arch cl.exe through clcache's CLCACHE_CL configure
+Have customized the clcache to support a configure file in the same folder of clcache executable binary to specify the real cl path. 
 
 2. clcache does not support generate PDB. Blow is the required command line rules(see clcache README). You can see these rules in the clcache readme. For now, we cannot support DEBUG and NOOPT build targets.
 *     The /link switch must not be present
 *     The /c switch must be present
 *     The /Zi switch must not be present (/Z7 is okay though)
 https://msdn.microsoft.com/en-us/library/958x11bc.aspx
+Will update the edk2 build file tools_def.template to replace the /Zi with /Z7. See the step 1 in Build edk2.
 
 ## Future possible work
-1. Customize BaseTools to let clcache use the correct arch cl.exe for different
-arch module build through clcache's CLCACHE_CL configure.
-2. Customize clcache to support /Zi build option
-3. Look for distcc like tool for windows and combine clcache+ windows version distcc
+1. Look for distcc like tool for windows and combine clcache+ windows version distcc
