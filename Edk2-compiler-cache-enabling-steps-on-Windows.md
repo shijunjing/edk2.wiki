@@ -35,6 +35,8 @@ Fit for both individual and CI (continue integration) build usage scenario
    D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller\dist\clcache_main>move clcache_main.exe cl.exe
 
 
+[https://github.com/frerich/clcache/issues/342](https://github.com/frerich/clcache/issues/342)
+
 ## Integrate the clcache executable into edk2 Nt32 VS2015x86 build 
 (Only support IA32+RELEASE or X64+RELEASE build option for now, see details in limitation)
 1. Change your MSVS build toolchain IA32 cl.exe to the new cl.exe generated in above. Below is my example
