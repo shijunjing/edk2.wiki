@@ -42,12 +42,12 @@ Fit for both individual and CI (continue integration) build usage scenario
 9. Add two CLCACHE_CL.ini in above VS2015 two folders, with real compiler cl.ori.exe path. 
 
    C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\CLCACHE_CL.ini
-   [CL_PATH]
-   cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\cl.ori.exe
+*    [CL_PATH]
+*    cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\cl.ori.exe
 
    C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\x86_amd64\CLCACHE_CL.ini
-   [CL_PATH]
-   cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\x86_amd64\cl.ori.exe
+*    [CL_PATH]
+*    cl_path =C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\x86_amd64\cl.ori.exe
 
 10. set CLCACHE_DIR=C:\CLCACHE_DIR to change clcache folder path. Details see below issue:
 [https://github.com/frerich/clcache/issues/342](https://github.com/frerich/clcache/issues/342)
