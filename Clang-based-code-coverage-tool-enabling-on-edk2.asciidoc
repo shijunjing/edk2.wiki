@@ -1,3 +1,11 @@
 Try to enable a compiler instrumentation based code coverage tool for edk2 DXE phase
 
 Useful link: http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/
+
+~/wksp_efi/edk2-fork$ git checkout clang_code_coverage
+~/wksp_efi/edk2-fork$ build -t CLANGCOV38 -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b NOOPT -m  MdeModulePkg/Application/HelloWorld/HelloWorld.inf
+~/wksp_efi/edk2-fork$ build -t CLANG38 -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b NOOPT
+~/wksp_efi/edk2-fork$ cd Build/rootfs/
+~/wksp_efi/edk2-fork/Build/rootfs$ cp ../Ovmf3264/NOOPT_CLANGCOV38/X64/HelloWorld.efi ./HelloWorld_cov.efi
+~/wksp_efi/edk2-fork/Build/rootfs$ cp ../Ovmf3264/NOOPT_CLANG38/X64/HelloWorld.efi .
+~/wksp_efi/edk2-fork/Build/rootfs$ qemu-system-x86_64 -nographic -global isa-debugcon.iobase=0x402 -debugcon file:serial.log -pflash ../Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -hda fat:. -net none
