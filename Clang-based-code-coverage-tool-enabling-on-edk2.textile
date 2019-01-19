@@ -24,5 +24,6 @@ ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xa9): undefined reference t
 ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xae): undefined reference to `llvm_gcda_summary_info'
 ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xb3): undefined reference to `llvm_gcda_end_file'
 
-To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. For the .gcno and .gcda file formats, see below links.
-https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
+To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
+For the .gcno and .gcda file formats, see below links.
+"https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html":https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
