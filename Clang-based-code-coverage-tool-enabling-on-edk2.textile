@@ -27,3 +27,6 @@ ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xb3): undefined reference t
 To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
 For the .gcno and .gcda file formats, see below links.
 "https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html":https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
+
+Useful link:
+"http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/":http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/
