@@ -15,11 +15,13 @@ jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANGCOV38 -p OvmfPkg/OvmfPkg
 currently, finish the clang Gcov/Lcov profile instrumentation in build and blank instrumentation Libs. Need to debug the Uefi version instrumentation API Libs (e.g. __llvm_gcov_init, llvm_gcda_emit_function, etc.). These APIs are defined in D:\Project\LLVM\llvm\projects\compiler-rt\lib\profile\GCDAProfiling.c. 
 
 The show stopper issue is the below code invoke the llvm_gcov_init(fn_ptr wfn, fn_ptr ffn), but the passed in wfn and ffn functions pointer values are not correct. Don't know what's wrong and why the instrumented __llvm_gcov_init cannot pass in correct wfn and ffn.
+<pre><code>
 
   for (int i = 0; i < size; i++){
     (*__init_array_start [i]) (0, 0, 0);
   }
 
+</code></pre>
 To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
 For the .gcno and .gcda file formats, see below links.
 "https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html":https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
