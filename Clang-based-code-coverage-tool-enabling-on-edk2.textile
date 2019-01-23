@@ -9,20 +9,16 @@ Target usage demo:
 ~/wksp_efi/edk2-fork/Build/rootfs$ cp ../Ovmf3264/NOOPT_CLANG38/X64/HelloWorld.efi .
 ~/wksp_efi/edk2-fork/Build/rootfs$ qemu-system-x86_64 -nographic -global isa-debugcon.iobase=0x402 -debugcon file:serial.log -pflash ../Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -hda fat:. -net none
 
-currently, finish the clang Gcov/Lcov profile instrumentation in build compiling. Need to implement the Uefi version instrumentation API Libs (e.g. __llvm_gcov_init, llvm_gcda_emit_function, etc.). These APIs are defined in D:\Project\LLVM\llvm\projects\compiler-rt\lib\profile\GCDAProfiling.c. And below are current linking failure because these APIs lib are missing.
+or directly build all modules:
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANGCOV38 -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b NOOPT
 
-/home/jshi19/wksp_efi/edk2-fork/Build/Ovmf3264/NOOPT_CLANGCOV38/X64/MdePkg/Library/UefiDevicePathLibDevicePathProtocol/UefiDevicePathLibDevicePathProtocol/OUTPUT/UefiDevicePathLibDevicePathProtocol.lib(UefiDevicePathLib.obj): In function `__llvm_gcov_init':
-UefiDevicePathLib.c:(.text.__llvm_gcov_init+0x10): undefined reference to `llvm_gcov_init'
-/home/jshi19/wksp_efi/edk2-fork/Build/Ovmf3264/NOOPT_CLANGCOV38/X64/MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint/OUTPUT/UefiApplicationEntryPoint.lib(ApplicationEntryPoint.obj): In function `__llvm_gcov_writeout':
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x15): undefined reference to `llvm_gcda_start_file'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x3a): undefined reference to `llvm_gcda_emit_function'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x4b): undefined reference to `llvm_gcda_emit_arcs'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x69): undefined reference to `llvm_gcda_emit_function'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x7a): undefined reference to `llvm_gcda_emit_arcs'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0x98): undefined reference to `llvm_gcda_emit_function'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xa9): undefined reference to `llvm_gcda_emit_arcs'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xae): undefined reference to `llvm_gcda_summary_info'
-ApplicationEntryPoint.c:(.text.__llvm_gcov_writeout+0xb3): undefined reference to `llvm_gcda_end_file'
+currently, finish the clang Gcov/Lcov profile instrumentation in build and blank instrumentation Libs. Need to debug the Uefi version instrumentation API Libs (e.g. __llvm_gcov_init, llvm_gcda_emit_function, etc.). These APIs are defined in D:\Project\LLVM\llvm\projects\compiler-rt\lib\profile\GCDAProfiling.c. 
+
+The show stopper issue is the below code invoke the llvm_gcov_init(fn_ptr wfn, fn_ptr ffn), but the passed in wfn and ffn functions pointer values are not correct. Don't know what's wrong and why the instrumented __llvm_gcov_init cannot pass in correct wfn and ffn.
+
+  for (int i = 0; i < size; i++){
+    (*__init_array_start [i]) (0, 0, 0);
+  }
 
 To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
 For the .gcno and .gcda file formats, see below links.
