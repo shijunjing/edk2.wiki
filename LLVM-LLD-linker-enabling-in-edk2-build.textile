@@ -57,5 +57,12 @@ There are two options to enable the lld in windows:
 2. Windows CLANG.exe + LLD COFF sublinker ld.lld.exe, which is CLANG38 tool chain in branch clang7win
 
 Build and debug commands:
+Windows:
 D:\Project\Edk2Git\workspace\lgao4\edk2>build -p OvmfPkg\OvmfPkgX64.dsc -a X64 -t CLANG38 -b DEBUG
 D:\Project\Edk2Git\workspace\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfX64\DEBUG_CLANG38\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
+
+Linux:
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG38_BIN=~/llvm/releaseinstall/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgX64.dsc -a X64 -t CLANG38 -b DEBUG
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ cp Build/OvmfX64/DEBUG_CLANG38/X64/UsbBusDxe.efi Build/rootfs/
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ qemu-system-x86_64 -pflash ~/wksp_efi/edk2-fork/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402 -nographic -net none -hda fat:Build/rootfs/
