@@ -55,3 +55,7 @@ Enabling branch:
 There are two options to enable the lld in windows:
 1. Windows CLANG.exe + LLD COFF sublinker lld-link.exe, which is CLANG7WIN tool chain in branch clang7win
 2. Windows CLANG.exe + LLD COFF sublinker ld.lld.exe, which is CLANG38 tool chain in branch clang7win
+
+Build and debug commands:
+D:\Project\Edk2Git\workspace\lgao4\edk2>build -p OvmfPkg\OvmfPkgX64.dsc -a X64 -t CLANG38 -b DEBUG
+D:\Project\Edk2Git\workspace\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfX64\DEBUG_CLANG38\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
