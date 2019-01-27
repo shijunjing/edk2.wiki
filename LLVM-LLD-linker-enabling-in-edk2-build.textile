@@ -294,7 +294,7 @@ Hex dump of section '.data':
 
 Caution! the offset 0x5040 value is 0, which looks wrong!!! It should contain the offset of TestFunction1, which is 0x3130 ?
 
-The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" section. If I change the -Wl,-pie to -fpie in *_CLANG38_X64_DLINK_FLAGS, the R_X86_64_64 vales appear! And the OvmfPkgX64 NOOPT target works and can boot to shell! But for DEBUG target, the lld will emit a R_X86_64_32S relocation item which is not supported by current Elf64convert. See R_X86_64_32S comments between lines 1199 ~ 1220 in edk2\BaseTools\Source\C\GenFw\Elf64Convert.c
+The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" section. If I change the -Wl,-pie to -fpie in *_CLANG38_X64_DLINK_FLAGS, the R_X86_64_64 vales appear in ".data" section, and the OvmfPkgX64 NOOPT target works and can boot to shell! But for DEBUG target, the lld will emit a R_X86_64_32S relocation item which is not supported by current Elf64convert. See R_X86_64_32S comments between lines 1199 ~ 1220 in edk2\BaseTools\Source\C\GenFw\Elf64Convert.c
 
-
+OK, next work should be to investigate why the lld don't write the R_X86_64_64 values in ".data" section if -Wl,-pie option is used.
 
