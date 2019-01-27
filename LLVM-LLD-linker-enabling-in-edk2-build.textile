@@ -199,7 +199,7 @@ Relocation section '.rela.text' at offset 0xc8b0 contains 147 entries:
 000000000347  002c00000002 R_X86_64_PC32     00000000000016ba .LC1 - 4
 00000000034e  002d00000002 R_X86_64_PC32     00000000000016dd .LC2 - 4
 
-4. More investigations
+4. More investigations in 20190126
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll | grep mTestFunctionList
 00000000319f  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 0000000031c0  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
@@ -237,7 +237,10 @@ TestFunction1 (
     3142:       cc                      int3
 
 OK, it is correct!
+Current problem is "GenFw" not correctly convert the R_X86_64_64 0x5040 relocation in PE/COFF, need continue to investigate.
 
+
+other useful command:
 We can check the '.data' content like this:
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
 There are 16 section headers, starting at offset 0x5ee80:
