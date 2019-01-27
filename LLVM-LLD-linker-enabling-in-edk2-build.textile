@@ -292,7 +292,7 @@ Hex dump of section '.data':
   0x00005070 00000000 00000000 00000000 00000000 ................
   0x00005080 00000000 00000000 00000000 00000000 ................
 
-Note: the offset 0x5040 value is 0, which looks wrong! It should contain the offset of TestFunction1, which is 0x3130 ?
+Caution! the offset 0x5040 value is 0, which looks wrong!!! It should contain the offset of TestFunction1, which is 0x3130 ?
 
 
 
