@@ -205,9 +205,7 @@ jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao
 0000000031c0  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 0000000031f5  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 
-The mTestFunctionList three relocations look correct, and they all point to the relocation whose offset is 0x5040 through the symbol item 0x00d9 which is Num 217.
-
-You can check the symbol Num 217:
+The mTestFunctionList three relocations look correct, and they all point to the relocation whose offset is 0x5040 through the symbol item 0x00d9 which is Num 217. You can check the symbol Num 217, readelf find the 0x5040 offset value through the Num 217 in symbol table.
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -s /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
    217: 0000000000005040    16 OBJECT  LOCAL  HIDDEN     2 mTestFunctionList
 
@@ -219,7 +217,28 @@ And you can see the TestFunction1 symbol as the Num 0xd6/214
    214: 0000000000003130    17 FUNC    LOCAL  HIDDEN     1 TestFunction1
    215: 0000000000003150    17 FUNC    LOCAL  HIDDEN     1 TestFunction2
 
-OK, the TestFunction1 has the offset 0x5040 relocation in '.rela.data' which should point to the offset 0x3130 address in '.data'. We can check the '.data' content like this:
+OK, the TestFunction1 is a function which has the offset 0x3130 in the object file. You can check the TestFunction1 real offset like this:
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ objdump -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
+CHAR16 *
+TestFunction1 (
+  IN EFI_HANDLE                Handle
+  )
+{
+    3130:       55                      push   %rbp
+    3131:       48 89 e5                mov    %rsp,%rbp
+    3134:       50                      push   %rax
+    3135:       31 c0                   xor    %eax,%eax
+    3137:       48 89 7d f8             mov    %rdi,-0x8(%rbp)
+  return NULL;
+    313b:       48 83 c4 08             add    $0x8,%rsp
+    313f:       5d                      pop    %rbp
+    3140:       c3                      retq
+    3141:       cc                      int3
+    3142:       cc                      int3
+
+OK, it is correct!
+
+We can check the '.data' content like this:
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
 There are 16 section headers, starting at offset 0x5ee80:
 Section Headers:
