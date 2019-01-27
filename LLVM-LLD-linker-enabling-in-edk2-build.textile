@@ -199,4 +199,61 @@ Relocation section '.rela.text' at offset 0xc8b0 contains 147 entries:
 000000000347  002c00000002 R_X86_64_PC32     00000000000016ba .LC1 - 4
 00000000034e  002d00000002 R_X86_64_PC32     00000000000016dd .LC2 - 4
 
+4. More investigations
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll | grep mTestFunctionList
+00000000319f  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
+0000000031c0  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
+0000000031f5  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
+
+The mTestFunctionList three relocations look correct, and they all point to the relocation whose offset is 0x5040 through the symbol item 0x00d9 which is Num 217.
+
+You can check the symbol Num 217:
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -s /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
+   217: 0000000000005040    16 OBJECT  LOCAL  HIDDEN     2 mTestFunctionList
+
+And the offset 0x5040 relocation is TestFunction1:
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
+000000005040  00d600000001 R_X86_64_64       0000000000003130 TestFunction1 + 0
+000000005048  00d700000001 R_X86_64_64       0000000000003150 TestFunction2 + 0
+And you can see the TestFunction1 symbol as the Num 0xd6/214
+   214: 0000000000003130    17 FUNC    LOCAL  HIDDEN     1 TestFunction1
+   215: 0000000000003150    17 FUNC    LOCAL  HIDDEN     1 TestFunction2
+
+OK, the TestFunction1 has the offset 0x5040 relocation in '.rela.data' which should point to the offset 0x3130 address in '.data'. We can check the '.data' content like this:
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
+There are 16 section headers, starting at offset 0x5ee80:
+Section Headers:
+  [Nr] Name              Type             Address           Offset
+       Size              EntSize          Flags  Link  Info  Align
+  [ 0]                   NULL             0000000000000000  00000000
+       0000000000000000  0000000000000000           0     0     0
+  [ 1] .text             PROGBITS         0000000000000240  000001c0
+       0000000000004c88  0000000000000000 WAXMS       0     0     64
+  [ 2] .data             PROGBITS         0000000000004f00  00004e80
+       0000000000000190  0000000000000000  WA       0     0     64
+readelf: Warning: [ 3]: Link field (0) should index a symtab section.
+  [ 3] .rela             RELA             0000000000000000  00005010
+       00000000000003d8  0000000000000018           0     0     8
+  [ 4] .debug_str        PROGBITS         0000000000000000  000053e8
+       00000000000194c4  0000000000000001  MS       0     0     1
+... ...
+
+From the section info we know the '.data' section Num is 2. OK, then
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -x2 /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
+Hex dump of section '.data':
+ NOTE: This section has relocations against it, but these have NOT been applied to this dump.
+  0x00004f00 00000000 00000000 00000000 00000000 ................
+  0x00004f10 00000000 00000000 00000000 00000000 ................
+  0x00004f20 00000000 00000000 00000000 00000000 ................
+  0x00004f30 00000000 00000000 00000000 00000000 ................
+  0x00004f40 00000000 00000000 00000000 00000000 ................
+  0x00004f50 00000000 00000000 00000000 00000000 ................
+  0x00004f60 00000000 00000000 00000000 00000000 ................
+  0x00004f70 00000000 00000000 00000000 00000000 ................
+  0x00004f80 00000000 00000000 00000000 00000000 ................
+  0x00004f90 00000000 00000000 00000000 00000000 ................
+
+
+
+
 
