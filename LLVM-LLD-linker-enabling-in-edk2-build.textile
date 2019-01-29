@@ -297,3 +297,51 @@ The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" 
 
 OK, next work should be to investigate why the lld don't write the R_X86_64_64 values in ".data" section if -Wl,-pie option is used.
 
+Status in 20190129:
+Good news. I’ve enabled the ld.lld in windows and the Clang38 toolchain can work in windows now! 
+All edk2 OvmfPkgX64, OvmfPkgIa32X64 and OvmfPkgIa32 platforms can pass build in window and successfully boot Qemu now. 
+Need to add --apply-dynamic-relocs to force ld.lld write relocation. Below is the enabling patch.
+Details see below mail discussion: "http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html":http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
+
+From e1bf50c14d2175579c962d793623dd24cd3d919e Mon Sep 17 00:00:00 2001
+From: "Shi, Steven" <steven.shi@intel.com>
+Date: Tue, 29 Jan 2019 14:36:47 +0800
+Subject: [PATCH] Set --apply-dynamic-relocs to force ld.lld write relocation
+ addend
+
+One difference between ld.lld and ld.bfd is that ld.lld defaults to
+--no-apply-dynamic-relocs (do not write the relocation addend) and
+ld.bfd defaults to --apply-dynamic-relocs (write the relocation addend).
+Without --apply-dynamic-relocs, the lld will write wrong 0 symbol value
+in .data section if enable -pie. Details see below mail discussion:
+http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
+---
+ BaseTools/Conf/tools_def.template | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/BaseTools/Conf/tools_def.template b/BaseTools/Conf/tools_def.template
+index 017e476b96..db8854b592 100755
+--- a/BaseTools/Conf/tools_def.template
++++ b/BaseTools/Conf/tools_def.template
+@@ -5367,15 +5367,15 @@ NOOPT_CLANG38_IA32_DLINK2_FLAGS     = DEF(GCC5_IA32_DLINK2_FLAGS) -O0 -fuse-ld=l
+ *_CLANG38_X64_VFRPP_FLAGS          = DEF(GCC_VFRPP_FLAGS) DEF(CLANG38_X64_TARGET)
+ 
+ DEBUG_CLANG38_X64_CC_FLAGS         = DEF(CLANG38_ALL_CC_FLAGS) -m64 "-DEFIAPI=__attribute__((ms_abi))" -mno-red-zone -mcmodel=small -fpie -Oz -flto DEF(CLANG38_X64_TARGET) -g
+-DEBUG_CLANG38_X64_DLINK_FLAGS      = DEF(GCC5_IA32_X64_DLINK_FLAGS) -flto -Wl,-O3 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small
++DEBUG_CLANG38_X64_DLINK_FLAGS      = DEF(GCC5_IA32_X64_DLINK_FLAGS) -flto -Wl,-O3 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small -Wl,--apply-dynamic-relocs
+ DEBUG_CLANG38_X64_DLINK2_FLAGS     = DEF(GCC5_X64_DLINK2_FLAGS) -O3 -fuse-ld=lld
+ 
+ RELEASE_CLANG38_X64_CC_FLAGS       = DEF(CLANG38_ALL_CC_FLAGS) -m64 "-DEFIAPI=__attribute__((ms_abi))" -mno-red-zone -mcmodel=small -fpie -Oz -flto DEF(CLANG38_X64_TARGET)
+-RELEASE_CLANG38_X64_DLINK_FLAGS    = DEF(GCC5_IA32_X64_DLINK_FLAGS) -flto -Wl,-O3 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small
++RELEASE_CLANG38_X64_DLINK_FLAGS    = DEF(GCC5_IA32_X64_DLINK_FLAGS) -flto -Wl,-O3 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small -Wl,--apply-dynamic-relocs
+ RELEASE_CLANG38_X64_DLINK2_FLAGS   = DEF(GCC5_X64_DLINK2_FLAGS) -O3 -fuse-ld=lld
+ 
+ NOOPT_CLANG38_X64_CC_FLAGS         = DEF(CLANG38_ALL_CC_FLAGS) -m64 "-DEFIAPI=__attribute__((ms_abi))" -mno-red-zone -mcmodel=small -fpie -O0 DEF(CLANG38_X64_TARGET) -g
+-NOOPT_CLANG38_X64_DLINK_FLAGS      = DEF(GCC5_IA32_X64_DLINK_FLAGS) -Wl,-O0 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small
++NOOPT_CLANG38_X64_DLINK_FLAGS      = DEF(GCC5_IA32_X64_DLINK_FLAGS) -Wl,-O0 -Wl,-melf_x86_64 -Wl,--oformat,elf64-x86-64 -Wl,-pie -mcmodel=small -Wl,--apply-dynamic-relocs
+ NOOPT_CLANG38_X64_DLINK2_FLAGS     = DEF(GCC5_X64_DLINK2_FLAGS) -O0 -fuse-ld=lld
+ 
+ ##################
+-- 
+2.17.1
+
