@@ -58,6 +58,7 @@ There are two options to enable the lld in windows:
 
 Build and debug commands to reproduce the crash in Linux:
 Windows:
+D:\Project\Edk2Git\workspace\lgao4\edk2>set CLANG38_BIN=D:\Project\LLVM\LLVM_Rel_20190121\bin\
 D:\Project\Edk2Git\workspace\lgao4\edk2>build -p OvmfPkg\OvmfPkgX64.dsc -a X64 -t CLANG38 -b DEBUG
 D:\Project\Edk2Git\workspace\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfX64\DEBUG_CLANG38\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
 
