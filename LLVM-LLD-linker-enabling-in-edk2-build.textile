@@ -200,7 +200,8 @@ Relocation section '.rela.text' at offset 0xc8b0 contains 147 entries:
 000000000347  002c00000002 R_X86_64_PC32     00000000000016ba .LC1 - 4
 00000000034e  002d00000002 R_X86_64_PC32     00000000000016dd .LC2 - 4
 
-4. More investigations in 20190126
+* Investigations on 20190126
+
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll | grep mTestFunctionList
 00000000319f  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 0000000031c0  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
@@ -297,8 +298,9 @@ The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" 
 
 OK, next work should be to investigate why the lld don't write the R_X86_64_64 values in ".data" section if -Wl,-pie option is used.
 
-Status in 20190129:
-Good news. I’ve enabled the ld.lld in windows and the Clang38 toolchain can work in windows now! 
+* Status in 20190129:
+
+Good news. I’ve enabled the ld.lld and the Clang38 toolchain can work in both linux windows now! 
 All edk2 OvmfPkgX64, OvmfPkgIa32X64 and OvmfPkgIa32 platforms can pass build in window and successfully boot Qemu now. 
 Need to add --apply-dynamic-relocs to force ld.lld write relocation. Below is the enabling patch.
 Details see below mail discussion: "http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html":http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
