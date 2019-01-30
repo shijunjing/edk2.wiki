@@ -64,7 +64,7 @@ https://github.com/frerich/clcache/issues/342[https://github.com/frerich/clcache
 
 11. Update edk2 VS2015x86 toolchain to replance the /Zi with /Z7 debug flag. 
 * Note: Detail see https://github.com/frerich/clcache/issues/30[https://github.com/frerich/clcache/issues/30]. 
-Please be aware that this change has no any impact to edk2 module level PDB file generation, and we still can get the PDB debug file for a xxx.efi. The /Z7 only impact intermediate obj files level PDB files, which is usually one PDB file (vc140.pdb) per obj folder.
+Please be aware that this change has no any impact to edk2 module level PDB file generation, and we still can get the PDB debug file for a .efi module. The /Z7 only impact intermediate obj files level PDB files, which is usually one PDB file (vc140.pdb) per obj folder.
 I will formally send the patch to edk2 upstream later. And we should don't need this patch after the patch is accept in the future.
 
 * diff --git a/BaseTools/Conf/tools_def.template b/BaseTools/Conf/tools_def.template
