@@ -20,5 +20,7 @@
 7. In the "Process", "Process Tree", "Duration(s)" and "Command Line" column, you can see how the different build command or tools are invoked and how fast or slow they are:
 ![https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA3.jpg](https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA3.jpg)
 
+Below is a example for llvm linker invoked by windows clang.exe in the process tree and running duration:
+![https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA4.jpg](https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA4.jpg)
 
 * # Vtune
