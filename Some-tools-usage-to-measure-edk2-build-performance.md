@@ -24,3 +24,5 @@ Below is a example for llvm linker invoked by windows clang.exe in the process t
 ![https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA4.jpg](https://github.com/shijunjing/WikiDoc/blob/master/WindowsADK/WPA4.jpg)
 
 * # Vtune
+Vtune can also profiles the system-level process/threads. You need configure Vtune as "Local Host" and "Profile System":
+![https://github.com/shijunjing/WikiDoc/blob/master/Vtune/vtune1.jpg](https://github.com/shijunjing/WikiDoc/blob/master/Vtune/vtune1.jpg)
