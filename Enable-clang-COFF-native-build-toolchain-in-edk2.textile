@@ -13,3 +13,10 @@ https://clang.llvm.org/docs/MSVCCompatibility.html
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 cd ~/wksp_efi/edk2
 ~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -b DEBUG -a IA32 -a X64 -t CLANG38
+~/wksp_efi/edk2$ cp ~/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/UsbBusDxe.efi Build/rootfs/
+~/wksp_efi/edk2$ qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd  -machine q35 -serial mon:stdio -display none --net none -hda fat:Build/rootfs/
+boot into uefi shell
+Shell> reconnect -r
+Shell> map -r
+fs0:
+FS0:\> load UsbBusDxe.efi
