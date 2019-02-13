@@ -7,3 +7,9 @@ See the background detail here: http://lists.llvm.org/pipermail/llvm-dev/2019-Ja
 
 Clang-CL is the driver program for clang that attempts to be compatible with MSVC’s cl.exe.
 https://clang.llvm.org/docs/MSVCCompatibility.html
+
+* 20190213
+~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN=~/llvm/releaseinstall/bin/
+~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
+cd ~/wksp_efi/edk2
+~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -b DEBUG -a IA32 -a X64 -t CLANG38
