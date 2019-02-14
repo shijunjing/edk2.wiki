@@ -53,10 +53,11 @@ This problem is solved by add /TC in ASLPP flag as below to force treat all sour
 2. Meet another problem that the clang-cl preprocess output is different from MSVC, and VfrCompile cannot support it.
 
 The clang-cl and MSVC prepreocess difference:
-msvc:     #line 1 "d:\\project\\edk2git\\workspace\\edk2\\Build\\Ovmf3264\\DEBUG_VS2015x86\\X64\\MdeModulePkg\\Library\\BootMaintenanceManagerUiLib\\BootMaintenanceManagerUiLib\\DEBUG\\BootMaintenanceManagerUiLibStrDefs.h"
-clang-cl: # 1 "/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootMaintenanceManagerUiLib/BootMaintenanceManagerUiLib/DEBUG/BootMaintenanceManagerUiLibStrDefs.h" 1
+msvc:     #line 1 "d:\\project\\edk2git\\workspace\\edk2\\MdeModulePkg\\Library\\BootManagerUiLib\\BootManagerVfr.Vfr"
+clang-cl: # 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
+clang-cl: # 1 "<built-in>" 1
 
-You can see the clang-cl has one more number "1" at the end of the # string. And VfrCompile doesn't support it and report error as below:
+You can see there are two differences. The first is the #line and #. The second is clang-cl has one more number "1" at the end of some # strings. And VfrCompile doesn't support it and report error as below:
 "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /nologo /E /TC /DVFRCOMPILE /FIBootManagerUiLibStrDefs.h -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib -I/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/DEBUG -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64 -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Include /home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr > /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerVfr.i
 "VfrCompile" -l -n --string-db /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerUiLibStrDefs.hpk --output-directory /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/DEBUG/. /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerVfr.i
 unrecognized input 'invalid token'
@@ -71,3 +72,8 @@ unrecognized input 'invalid token'
 unrecognized input 'invalid token'
 unrecognized input 'invalid token'
 unrecognized input 'invalid token'
+
+If change the above two clang-cl strings as below, the VfrCompile pass build.
+clang-cl: #line 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
+clang-cl: #line 1 "<built-in>"
+
