@@ -20,3 +20,24 @@ Shell> reconnect -r
 Shell> map -r
 fs0:
 FS0:\> load UsbBusDxe.efi
+* 20190214
+Meet a problem that the clang-cl see the ssdt.i file as "previously preprocessed input", and always skip its prepossess. This causes the output file, ssdt.iii, be a empty file.
+
+~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m OvmfPkg/AcpiTables/AcpiTables.inf
+Building ... /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables/AcpiTables.inf [X64]
+Trim --asl-file -o /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.i -i /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/inc.lst /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables/Ssdt.asl
+"/home/jshi19/llvm/releaseinstall/bin/clang-cl" /nologo /E /C /FIAutoGen.h -I/home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables -I/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/DEBUG -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64 -I/home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg -I/home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Include /I/home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.i > /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iii
+clang-8: warning: /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.i: previously preprocessed input [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-C' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-include AutoGen.h' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/DEBUG' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/MdePkg' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include' [-Wunused-command-line-argument]
+Trim --source-code -l -o /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iiii /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iii
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Include' [-Wunused-command-line-argument]
+clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables' [-Wunused-command-line-argument]
+"iasl"  -p/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.aml /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iiii
+Error    6126 -  Input file does not appear to be an ASL or data table source file
