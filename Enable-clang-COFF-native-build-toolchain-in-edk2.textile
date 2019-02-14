@@ -40,4 +40,8 @@ clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/
 clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Include' [-Wunused-command-line-argument]
 clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables' [-Wunused-command-line-argument]
 "iasl"  -p/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.aml /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iiii
+
 Error    6126 -  Input file does not appear to be an ASL or data table source file
+
+This problem is solved by add /TC in ASLPP flag as below to force treat all source files as C 
+*_CLANGCL8_*_ASLPP_FLAGS            = /nologo /E /C /TC /FIAutoGen.h
