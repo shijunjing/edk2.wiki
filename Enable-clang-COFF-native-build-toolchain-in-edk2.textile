@@ -9,6 +9,7 @@ Clang-CL is the driver program for clang that attempts to be compatible with MSV
 https://clang.llvm.org/docs/MSVCCompatibility.html
 
 * 20190213
+
 ~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN= ~/llvm/releaseinstall/bin/
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 cd ~/wksp_efi/edk2
@@ -20,8 +21,10 @@ Shell> reconnect -r
 Shell> map -r
 fs0:
 FS0:\> load UsbBusDxe.efi
+
 * 20190214
-Meet a problem that the clang-cl see the ssdt.i file as "previously preprocessed input", and always skip its prepossess. This causes the output file, ssdt.iii, be a empty file.
+
+1. Meet a problem that the clang-cl see the ssdt.i file as "previously preprocessed input", and always skip its prepossess. This causes the output file, ssdt.iii, be a empty file.
 
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m OvmfPkg/AcpiTables/AcpiTables.inf
 Building ... /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables/AcpiTables.inf [X64]
@@ -45,3 +48,5 @@ Error    6126 -  Input file does not appear to be an ASL or data table source fi
 
 This problem is solved by add /TC in ASLPP flag as below to force treat all source files as C 
 *_CLANGCL8_*_ASLPP_FLAGS            = /nologo /E /C /TC /FIAutoGen.h
+
+2. 
