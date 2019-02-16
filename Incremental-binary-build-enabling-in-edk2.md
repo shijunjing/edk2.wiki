@@ -12,7 +12,7 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * build --help
 * --hash  Enable hash-based caching during build process.
 
-The overall reason is current edk2 build system only support too coarse-grained dependencies in both script design and algorithm, which is very hard to efficiently apply the build cache.
+The overall reason is current edk2 build system only support too coarse-grained dependencies model in both script design and algorithm, which is very hard to efficiently apply the build cache.
 
 ### Problem statements:
 Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the efficient and sound:
