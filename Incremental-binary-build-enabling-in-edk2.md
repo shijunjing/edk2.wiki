@@ -3,7 +3,7 @@ Incremental binary build is a extension work of the compiler cache enabling. And
 * [https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows](https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows)
 
 ### What's the incremental binary build
-After a change to a firmware source or configuration file, only part of a build script needs re-execution while other parts can be reused from cache in a previous run.
+In a clean build, for a change to a firmware source or configuration file, only part of a build script needs re-execution while other parts can be reused and produced from cache in a previous run.
 
 ### History
 We tried to enable the incremental binary build in edk2, but failed to get expected efficiency.
