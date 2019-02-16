@@ -22,7 +22,7 @@ Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2]
 4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level
 
 
-The enabling design and algorithm is inspired by below papers:
+My enabling design and algorithm is inspired by below papers:
 
 * [1] A sound and optimal incremental build system with dynamic dependencies - OOPSLA’15
 [https://dl.acm.org/citation.cfm?id=2814316](https://dl.acm.org/citation.cfm?id=2814316)
