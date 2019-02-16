@@ -5,7 +5,7 @@ Incremental binary build is a extension work of the compiler cache enabling. For
 
 
 
-The enabling implementation and algorithm is inspired by below papers:
+The enabling design and algorithm is inspired by below papers:
 
 * A sound and optimal incremental build system with dynamic dependencies - OOPSLA’15
 [https://dl.acm.org/citation.cfm?id=2814316](https://dl.acm.org/citation.cfm?id=2814316)
