@@ -15,12 +15,13 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 The overall reason is current edk2 build system only support too coarse-grained dependencies model in both script design and algorithm, which is very hard to efficiently apply the build cache.
 
 ### Problem statements:
-Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the efficient and sound:
-1. No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least. Worse still, Edk2 doesn't design any dependency model actually. 
-2. No Dynamic Dependencies support. Edk2 rely on Make that all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. Neagu outlines the deficiencies of Make in greater detail in his article: What is wrong with make [http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make](http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make)
-3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info
-4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level
+Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
+1. No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least. Worse still, Edk2 doesn't design and maintain any dependency model internally. [1]
+2. No Dynamic Dependencies support. Edk2 is bases on Make system actually that all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. Neagu outlines the deficiencies of Make in greater detail in his article: What is wrong with make [http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make](http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make) [1]
+3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]
+4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
 
+BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild fails to compile the C file again.
 
 My enabling design and algorithm is inspired by below papers:
 
