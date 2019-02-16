@@ -24,11 +24,14 @@ A good build system should allow all dependencies of a build rule to be dynamica
 
 BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
 
-* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry build system. We don't need to fix all the limitations at once.
+* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once.
 
 
-My enabling design and algorithm is inspired by below papers:
+My enabling design and algorithm is inspired by the papers[1][2]:
 
+
+
+### Reference Papers:
 * [1] A sound and optimal incremental build system with dynamic dependencies - OOPSLA’15
 [https://dl.acm.org/citation.cfm?id=2814316](https://dl.acm.org/citation.cfm?id=2814316)
 * [2] Scalable Incremental Building with Dynamic Task Dependencies - ASE'18
