@@ -1,4 +1,4 @@
-Incremental binary build is a extension work of the compiler cache enabling. And the incremental binary build is also a kind of build cache based method. For the compiler cache enabling work, see below links:
+Incremental binary build is a extension work of the compiler cache enabling, and apply more build cache beyond the compiling step. The incremental binary build overall is also a kind of build cache based method. For the compiler cache enabling work, see below links:
 * [https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux](https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux)
 * [https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows](https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows)
 
@@ -19,12 +19,12 @@ Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2]
 1. No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least. Worse still, Edk2 doesn't design and maintain any dependency model internally. [1]
 2. No Dynamic Dependencies support. Edk2 is bases on Make system actually that all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. Neagu outlines the deficiencies of Make in greater detail in his article: What is wrong with make [http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make](http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make).
 A good build system should allow all dependencies of a build rule to be dynamically discovered and support advanced dependency mechanisms that further reduce the over approximation of dependency declarations. [1]
-3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]
+3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]. Current parsing phase is nearly 1/3 of overall build time(parsing, making and GenFds). 
 4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
 
 BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
 
-* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once.
+* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once, e.g. limitation 2 is a optional if we are ok for over approximation of dependencies.
 
 ### Design
 My enabling design and algorithm is inspired by the papers[1][2]:
