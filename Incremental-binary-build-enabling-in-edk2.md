@@ -2,9 +2,18 @@ Incremental binary build is a extension work of the compiler cache enabling. And
 * [https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux](https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Linux)
 * [https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows](https://github.com/shijunjing/edk2/wiki/Edk2-compiler-cache-enabling-steps-on-Windows)
 
-Problem statement:
+### What's the incremental binary build
+After a change to a firmware source or configuration file, only part of a build script needs re-execution while other parts can be reused from cache in a previous run.
 
+### History
+We tried to enable the incremental binary build in edk2, but failed to get expected efficiency.
 
+### Problem statements:
+Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the efficient and sound:
+1. No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least.
+2. No Dynamic Dependencies support.
+3. 
+4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level
 
 
 The enabling design and algorithm is inspired by below papers:
