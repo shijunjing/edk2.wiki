@@ -26,7 +26,7 @@ BTW, current Edk2 incremental build is not sound either, because the head files 
 
 * Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once.
 
-
+### Design
 My enabling design and algorithm is inspired by the papers[1][2]:
 
 
