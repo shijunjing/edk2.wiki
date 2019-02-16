@@ -22,7 +22,10 @@ A good build system should allow all dependencies of a build rule to be dynamica
 3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]
 4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
 
-BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild fails to compile the C file again.
+BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
+
+* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry build system. We don't need to fix all the limitations at once.
+
 
 My enabling design and algorithm is inspired by below papers:
 
