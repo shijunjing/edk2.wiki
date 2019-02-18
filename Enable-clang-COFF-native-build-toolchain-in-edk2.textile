@@ -109,6 +109,9 @@ lld-link: error: undefined symbol: _AsmReadEflags
 >>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Library/PeimEntryPoint/PeimEntryPoint.c:52
 >>>               lto.tmp:(__ModuleEntryPoint)
 
+* 20190218
+
+1. The CpuMpPei module build failure with clang-cl
 This issue looks a common issue for all 32bit module build, even the UsbBusDxe module on IA32:
 $ build -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 lld-link: error: undefined symbol: _IoWriteFifo8
