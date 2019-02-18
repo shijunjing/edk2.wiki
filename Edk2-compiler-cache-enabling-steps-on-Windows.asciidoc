@@ -181,9 +181,10 @@ RELEASE clean build:
 *     The /Zi switch must not be present (/Z7 is okay though)
 
 https://msdn.microsoft.com/en-us/library/958x11bc.aspx
+
 Will send patch to update the edk2 build file tools_def.template to replace the /Zi with /Z7. See the step 11 in the clache enabling part.
 
-* We have solved this /Zi limitation: Have sent the patch to replace the /Zi to /Z7 in MSVC build option, detail see: https://lists.01.org/pipermail/edk2-devel/2019-January/035964.html 
+(update) We have solved this /Zi limitation: Have sent the patch to replace the /Zi to /Z7 in MSVC build option, detail see: https://lists.01.org/pipermail/edk2-devel/2019-January/035964.html 
 
 ## Future possible work
 1. Look for distcc like tool for windows and combine clcache+ windows version distcc
