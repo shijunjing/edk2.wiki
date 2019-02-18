@@ -141,3 +141,33 @@ edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe
  0001:000001d3       IoWriteFifo32              0000000000000493     BaseIoLibIntrinsicSev:IoFifoSev.obj
 
 OK, so it is a problem of 32bits nasm functions cannot be linked by lld-link. But the 64bits nasm functions works well with lld-link. It is weird. 
+
+Below is a simplified example to reproduce the problem. There are two source code files: main.c and foo.nasm
+~/llvm/wrongcode/lld-link$ cat foo.nasm
+    SECTION .text
+global Foo
+Foo:
+    push esi
+    push edi
+    pop edi
+    pop esi
+    ret
+
+~/llvm/wrongcode/lld-link$ cat main.c
+void
+Foo (void);
+int main()
+{
+  Foo();
+  return 0;
+}
+
+32bits build:
+* ~/llvm/wrongcode/lld-link$ nasm foo.nasm -Ox -f win32 -g -o foo.obj
+* ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/clang-cl main.c  /nologo -m32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /EHs-c- /GR- /GF /Gy /Zi /Gw
+* ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/lld-link main.obj foo.obj /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:main /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG
+lld-link: error: undefined symbol: _Foo
+>>> referenced by /home/jshi19/llvm/wrongcode/lld-link/main.c:6
+>>>               main.obj:(_main)
+
+64bits build:
