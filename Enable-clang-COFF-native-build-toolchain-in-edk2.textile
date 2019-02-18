@@ -177,3 +177,18 @@ lld-link: error: undefined symbol: _Foo
 
 Have written to the lld-link owner for the suggestion:
 "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html
+
+Suggestion from the community ("http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html) that my preprocessor not set right target. After double check my clangcl38 option, I find I missed below two important TARGET option.
+
+DEFINE CLANGCL8_IA32_TARGET          = --target=i686-pc-win32-coff
+DEFINE CLANGCL8_X64_TARGET           = --target=x86_64-pc-win32-coff
+
+And I update the PP, VFRPP, APP, ASLCC, ASLPP and CC with the correct Arch TARGET macro. Below is some IA32 example:
+* *_CLANGCL8_IA32_PP_FLAGS            = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /FIAutoGen.h -m32
+* *_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
+* *_CLANGCL8_IA32_APP_FLAGS           = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC
+* *_CLANGCL8_IA32_ASLCC_FLAGS         = DEF(CLANGCL8_IA32_TARGET) DEF(MSFT_ASLCC_FLAGS)
+* *_CLANGCL8_IA32_ASLPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /C /TC /FIAutoGen.h
+* DEBUG_CLANGCL8_IA32_CC_FLAGS        = DEF(CLANGCL8_IA32_TARGET) /nologo -m32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Zi /Gw -Wno-error=unused-parameter -Wno-error=sign-compare -Wno-error=missing-field-initializers -flto
+
+After the above update, the undefined symbol linker error disappear. But I meet a new problem: the linker crash!
