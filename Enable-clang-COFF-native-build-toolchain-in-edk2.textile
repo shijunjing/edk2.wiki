@@ -120,7 +120,7 @@ lld-link: error: undefined symbol: _IoWriteFifo8
 >>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Library/PlatformDebugLibIoPort/DebugLib.c:128
 >>>               lto.tmp:(_DebugAssert)
 
-All the undefined symbols are the nasm assembly functions. E.g. the function
+All the undefined symbols are the nasm assembly functions. E.g. the missing functions:
 IoReadFifo8: edk2\MdePkg\Library\BaseIoLibIntrinsic\Ia32\IoFifoSev.nasm
 InternalMemSetMem: edk2\MdePkg\Library\BaseMemoryLibRepStr\Ia32\SetMem.nasm
 
