@@ -192,3 +192,35 @@ And I update the PP, VFRPP, APP, ASLCC, ASLPP and CC with the correct Arch TARGE
 * DEBUG_CLANGCL8_IA32_CC_FLAGS        = DEF(CLANGCL8_IA32_TARGET) /nologo -m32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Zi /Gw -Wno-error=unused-parameter -Wno-error=sign-compare -Wno-error=missing-field-initializers -flto
 
 After the above update, the undefined symbol linker error disappear. But I meet a new problem: the linker crash!
+
+2. The lld-link crash when linking the 32bits module
+
+~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
+"/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /lldmap /DEBUG   @/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/OUTPUT/static_library_files.lst
+lld-link: /home/jshi19/llvm/llvm/lib/DebugInfo/CodeView/MergingTypeTableBuilder.cpp:98: llvm::codeview::TypeIndex llvm::codeview::MergingTypeTableBuilder::insertRecordAs(llvm::hash_code, llvm::ArrayRef<unsigned char>&): Assertion `Record.size() % 4 == 0 && "Record is not aligned to 4 bytes!"' failed.
+Stack dump:
+0.      Program arguments: /home/jshi19/llvm/releaseinstall/bin/lld-link /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /lldmap /DEBUG @/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/OUTPUT/static_library_files.lst
+ #0 0x00005583481d246a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x26946a)
+ #1 0x00005583481d02e4 llvm::sys::RunSignalHandlers() (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2672e4)
+ #2 0x00005583481d0422 SignalHandler(int) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x267422)
+ #3 0x00007f961a4ac890 __restore_rt (/lib/x86_64-linux-gnu/libpthread.so.0+0x12890)
+ #4 0x00007f9618fa0e97 gsignal /build/glibc-OTsEL5/glibc-2.27/signal/../sysdeps/unix/sysv/linux/raise.c:51:0
+ #5 0x00007f9618fa2801 abort /build/glibc-OTsEL5/glibc-2.27/stdlib/abort.c:81:0
+ #6 0x00007f9618f9239a __assert_fail_base /build/glibc-OTsEL5/glibc-2.27/assert/assert.c:89:0
+ #7 0x00007f9618f92412 (/lib/x86_64-linux-gnu/libc.so.6+0x30412)
+ #8 0x000055834987c30f llvm::codeview::MergingTypeTableBuilder::insertRecordAs(llvm::hash_code, llvm::ArrayRef<unsigned char>&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x191330f)
+ #9 0x000055834989dfc2 llvm::Error llvm::codeview::forEachCodeViewRecord<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind>, (anonymous namespace)::TypeStreamMerger::remapAllTypes(llvm::VarStreamArray<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind>, llvm::VarStreamArrayExtractor<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> > > const&)::'lambda'(llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> const&)>(llvm::ArrayRef<unsigned char>, (anonymous namespace)::TypeStreamMerger::remapAllTypes(llvm::VarStreamArray<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind>, llvm::VarStreamArrayExtractor<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> > > const&)::'lambda'(llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> const&)) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x1934fc2)
+#10 0x000055834989ee8a (anonymous namespace)::TypeStreamMerger::doit(llvm::VarStreamArray<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind>, llvm::VarStreamArrayExtractor<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> > > const&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x1935e8a)
+#11 0x000055834989f54c llvm::codeview::mergeTypeAndIdRecords(llvm::codeview::MergingTypeTableBuilder&, llvm::codeview::MergingTypeTableBuilder&, llvm::SmallVectorImpl<llvm::codeview::TypeIndex>&, llvm::VarStreamArray<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind>, llvm::VarStreamArrayExtractor<llvm::codeview::CVRecord<llvm::codeview::TypeLeafKind> > > const&, llvm::Optional<unsigned int>&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x193654c)
+#12 0x0000558348281d36 (anonymous namespace)::PDBLinker::mergeDebugT(lld::coff::ObjFile*, (anonymous namespace)::CVIndexMap*) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x318d36)
+#13 0x000055834827f8c3 (anonymous namespace)::PDBLinker::addObjFile(lld::coff::ObjFile*, (anonymous namespace)::CVIndexMap*) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x3168c3)
+#14 0x0000558348284442 lld::coff::createPDB(lld::coff::SymbolTable*, llvm::ArrayRef<lld::coff::OutputSection*>, llvm::ArrayRef<unsigned char>, llvm::codeview::DebugInfo*) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x31b442)
+#15 0x0000558348258442 lld::coff::writeResult() (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2ef442)
+#16 0x0000558348218487 lld::coff::LinkerDriver::link(llvm::ArrayRef<char const*>) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2af487)
+#17 0x000055834821b888 lld::coff::link(llvm::ArrayRef<char const*>, bool, llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2b2888)
+#18 0x00005583481597b0 main (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x1f07b0)
+#19 0x00007f9618f83b97 __libc_start_main /build/glibc-OTsEL5/glibc-2.27/csu/../csu/libc-start.c:344:0
+#20 0x00005583481b88fa _start (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x24f8fa)
+Aborted (core dumped)
+GNUmakefile:385: recipe for target '/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll' failed
+make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll] Error 134
