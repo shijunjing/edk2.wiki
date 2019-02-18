@@ -171,3 +171,7 @@ lld-link: error: undefined symbol: _Foo
 >>>               main.obj:(_main)
 
 64bits build:
+~/llvm/wrongcode/lld-link$ nasm foo.nasm -Ox -f win64 -g -o foo.obj 
+~/llvm/releaseinstall/bin/clang-cl main.c /nologo /c /WX /GS- -m64 /W4 /Gs32768 /D UNICODE /O1b2s /Gy /EHs-c- /GR- /GF /Zi /Gw
+~/llvm/releaseinstall/bin/lld-link main.obj foo.obj /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /Machine:X64 /DLL /ENTRY:main /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DEBUG:GHASH
+main.dll linking successful!
