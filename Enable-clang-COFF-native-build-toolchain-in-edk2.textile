@@ -77,3 +77,24 @@ If change the above two clang-cl strings as below, the VfrCompile pass build.
 clang-cl: #line 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
 clang-cl: #line 1 "<built-in>"
 
+* 20190214
+1. Vfrcompiler  cannot recognize the comment format of clang-cl preprocess output.
+Talked with Vfrcomipler owner, the Vfrcompiler parse the token through edk2\BaseTools\Source\C\VfrCompile\Pccts\antlr tool. Did some quick try to change the antlr tool (e.g. antlr.g), but still failed to let Vfrcompiler recognize the comment format of clang-cl preprocess. 
+Add a work around in dsc and fdf as below to skip the three Vfr modules build.
+
++#  FileExplorerLib|MdeModulePkg/Library/FileExplorerLib/FileExplorerLib.inf
+
++#  MdeModulePkg/Application/UiApp/UiApp.inf {
++#    <LibraryClasses>
++#      NULL|MdeModulePkg/Library/DeviceManagerUiLib/DeviceManagerUiLib.inf
++#      NULL|MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib.inf
++#      NULL|MdeModulePkg/Library/BootMaintenanceManagerUiLib/BootMaintenanceManagerUiLib.inf
++#!ifdef $(CSM_ENABLE)
++#      NULL|IntelFrameworkModulePkg/Library/LegacyBootManagerLib/LegacyBootManagerLib.inf
++#      NULL|IntelFrameworkModulePkg/Library/LegacyBootMaintUiLib/LegacyBootMaintUiLib.inf
++#!endif
++#  }
+
++#  MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
+
+
