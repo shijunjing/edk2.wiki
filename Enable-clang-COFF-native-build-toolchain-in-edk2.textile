@@ -77,7 +77,7 @@ If change the above two clang-cl strings as below, the VfrCompile pass build.
 clang-cl: #line 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
 clang-cl: #line 1 "<built-in>"
 
-* 20190214
+* 20190215
 1. Vfrcompiler  cannot recognize the comment format of clang-cl preprocess output.
 Talked with Vfrcomipler owner, the Vfrcompiler parse the token through edk2\BaseTools\Source\C\VfrCompile\Pccts\antlr tool. Did some quick try to change the antlr tool (e.g. antlr.g), but still failed to let Vfrcompiler recognize the comment format of clang-cl preprocess. 
 Add a work around in dsc and fdf as below to skip the three Vfr modules build.
@@ -97,4 +97,13 @@ Add a work around in dsc and fdf as below to skip the three Vfr modules build.
 
 +#  MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
 
-
+2. lld-link report many undefined symbol when build CpuMpPei module.
+$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m UefiCpuPkg/CpuMpPei/CpuMpPei.inf
+"/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/IA32/UefiCpuPkg/CpuMpPei/CpuMpPei/DEBUG/CpuMpPei.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/IA32/UefiCpuPkg/CpuMpPei/CpuMpPei/OUTPUT/static_library_files.lst
+lld-link: error: undefined symbol: _AsmReadEflags
+>>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Library/PeimEntryPoint/PeimEntryPoint.c:52
+>>>               lto.tmp:(__ModuleEntryPoint)
+>>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Library/PeimEntryPoint/PeimEntryPoint.c:52
+>>>               lto.tmp:(__ModuleEntryPoint)
+>>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Library/PeimEntryPoint/PeimEntryPoint.c:52
+>>>               lto.tmp:(__ModuleEntryPoint)
