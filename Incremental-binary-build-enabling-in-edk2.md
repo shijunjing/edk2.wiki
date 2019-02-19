@@ -47,8 +47,8 @@ A good build system should allow all dependencies of a build rule to be dynamica
 [https://arxiv.org/pdf/1901.07142.pdf](https://arxiv.org/pdf/1901.07142.pdf)
 * [4] CloudBuild: Microsoft’s Distributed and Caching Build Service - ICSE'16
 [https://dl.acm.org/citation.cfm?id=2889222](https://dl.acm.org/citation.cfm?id=2889222)
-* [5] https://docs.bazel.build/versions/master/bazel-overview.html
-* [6] https://en.wikipedia.org/wiki/Bazel_(software)
+* [5] Bazel Overview: https://docs.bazel.build/versions/master/bazel-overview.html
+* [6] Bazel wiki: https://en.wikipedia.org/wiki/Bazel_(software)
 
 ### Useful implementation info:
 * Topological sorting
