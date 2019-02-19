@@ -93,9 +93,11 @@ CAUTION: Don't change the /Zi flag in DEBUG_VS2015x86_IA32_ASM_FLAGS and NOOPT_V
 
 2. clear statistics of the clcache cl.exe, and show the statistics result to check the CLCACHE_DIR is correctly configured
     c:\steven\edk2>"C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\x86_amd64\cl.exe" -z
+
     Statistics reset
 
     c:\steven\edk2>"C:\Program Files (x86)\Microsoft Visual Studio 14.0\Vc\bin\x86_amd64\cl.exe" -s
+
     clcache statistics:
       current cache dir         : Disk cache at C:\CLCACHE_DIR
       cache size                : 463,132,812 bytes
