@@ -18,27 +18,38 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 
 
 ### Problem statements:
-Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
-1. Biggest problem: No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least (usually is Directed Acyclic Graph (DAG) based). Worse still, Edk2 doesn't design and use any dependency graph model internally, but fully depends on the Make (MS NMake or GCC Make) to solve the dependency and provide a simple form of incremental building. Neagu outlines the deficiencies of Make in greater detail in his article: What is wrong with make [http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make](http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make). No dependency graph model, no easy way to proactively trace dependency, track changes and know what build work has previously been done. 
+Compared with state-of-art incremental build techniques in academia and industry, e.g. pluto[1] hybrid[2] Bazel[5,6], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
+1. Biggest problem: No fine-grained Dependency Graph (DG) native support to track the build targets dependency internally. No dependency graph model, then no easy way to decide what is need to rebuild in fine-grained level if a source artifact is changed. People often think it should be easy and strait-forward to use the build cache. But before to check cache hitting or missing, you need to know what are the complete dependencies of the cached target. Current edk2 doesn't maintain any DG info internally, which is very cache unfriendly and also cause the next "Top-down" problem in parsing phase.
 * See a dependency graph model example：the Google Bazel build system graph model（named action graph）intro [https://docs.bazel.build/versions/master/bazel-overview.html#what-is-the-action-graph](https://docs.bazel.build/versions/master/bazel-overview.html#what-is-the-action-graph)
+
+So, we not only need the DG, but also need fine-grained DG. The more fine-grained, the more cache hit.
+
+2. Only Top-down algorithm in build parsing phase, and no bottom up algorithm. Top-down parsing is always to start at the root to parse the needed build action and don't need to know what
+which is always start at the parsing all platform dependency info... [2]. Current parsing phase is nearly 1/3 of overall build time(parsing, making and GenFds). 
+
 2. Approximation problem because of no Dynamic Dependencies support. Since Edk2 is bases on Make system, so all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. 
 A good build system should allow all dependencies of a build rule to be dynamically discovered and support advanced dependency mechanisms that further reduce the over approximation of dependency declarations. [1]
-3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]. Current parsing phase is nearly 1/3 of overall build time(parsing, making and GenFds). 
-4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
-5. No dependency query support
 
 BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
 
+3. 
+
+4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
+5. No dependency query support
+
+
+
 * Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once, e.g. limitation 2 is a optional if we are ok for over approximation of dependencies.
 
-### Design
-My enabling design and algorithm is inspired by the papers[1][2]:
+### Design Goal
+1. Fine-grained Dependency Graph (DG) native support (file level)
+2. Build target dependency query support
+3. Bottom-up build model based on DG (against current Top-down)
+4. Multiple-layered build cache (model + file levels)
 
-Topological sorting
-[https://en.wikipedia.org/wiki/Topological_sorting](https://en.wikipedia.org/wiki/Topological_sorting)
 
-Python Directed acyclic graph implementation example
-[https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html](https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html)
+
+
 
 ### Reference Papers and Build Tools:
 * [1] A sound and optimal incremental build system with dynamic dependencies - OOPSLA’15
@@ -51,3 +62,9 @@ Python Directed acyclic graph implementation example
 [https://dl.acm.org/citation.cfm?id=2889222](https://dl.acm.org/citation.cfm?id=2889222)
 * [5] https://docs.bazel.build/versions/master/bazel-overview.html
 * [6] https://en.wikipedia.org/wiki/Bazel_(software)
+
+### Useful implementation info:
+* Topological sorting
+[https://en.wikipedia.org/wiki/Topological_sorting](https://en.wikipedia.org/wiki/Topological_sorting)
+* Python Directed acyclic graph implementation example
+[https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html](https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html)
