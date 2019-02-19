@@ -6,18 +6,17 @@ Incremental binary build is a extension work of the compiler cache enabling, and
 In a clean build, after a change to a firmware source or configuration file, the build system identifies and executes only those build operations whose result has been invalidated by the change, while other parts can be reused and produced from the cache of a previous run.
 
 ### History
-We tried to enable the incremental binary build in edk2, but failed to get expected efficiency.
-E.g. current edk2 build command has option to enable the hash-based caching in process as blow, which is to skip unchanged build part. But the build time duration is nearly same after enable it, because too many cache missing.
+Edk2 tried to support the incremental binary build in before, but failed to get expected efficiency.
+E.g. current edk2 build command has option to enable the hash-based caching in process as blow, which is to skip unchanged build part. But the build time duration is nearly same after enable it. 
 
 * build --help
 * --hash  Enable hash-based caching during build process.
 
-### The overall major reasons: 
+### The failure major reasons: 
 1. Not support to start build at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
-2. No multiple-layered dependency model to implement the fine-grained build cache. Too many cache missing.
+2. Too many cache missing in monolithic level. No multiple-layered dependency model to support the fine-grained build cache. 
 
-
-### Detail problem statements:
+### Problem statements:
 Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
 1. Biggest problem: No Multiple-Layered Dependency Graph (DG) support. A fine-grained dependencies model usually need 2 layered DG at least (usually is Directed Acyclic Graph (DAG) based). Worse still, Edk2 doesn't design and use any dependency graph model internally, but fully depends on the Make (MS NMake or GCC Make) to solve the dependency and provide a simple form of incremental building. Neagu outlines the deficiencies of Make in greater detail in his article: What is wrong with make [http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make](http://freshmeat.sourceforge.net/articles/what-is-wrong-with-make). No dependency graph model, no easy way to proactively trace dependency, track changes and know what build work has previously been done. 
 * See a dependency graph model example：the Google Bazel build system graph model（named action graph）intro [https://docs.bazel.build/versions/master/bazel-overview.html#what-is-the-action-graph](https://docs.bazel.build/versions/master/bazel-overview.html#what-is-the-action-graph)
@@ -39,7 +38,7 @@ Topological sorting
 Python Directed acyclic graph implementation example
 [https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html](https://ipython.org/ipython-doc/3/parallel/dag_dependencies.html)
 
-### Reference Papers:
+### Reference Papers and Build Systems:
 * [1] A sound and optimal incremental build system with dynamic dependencies - OOPSLA’15
 [https://dl.acm.org/citation.cfm?id=2814316](https://dl.acm.org/citation.cfm?id=2814316)
 * [2] Scalable Incremental Building with Dynamic Task Dependencies - ASE'18
@@ -48,3 +47,5 @@ Python Directed acyclic graph implementation example
 [https://arxiv.org/pdf/1901.07142.pdf](https://arxiv.org/pdf/1901.07142.pdf)
 * [4] CloudBuild: Microsoft’s Distributed and Caching Build Service - ICSE'16
 [https://dl.acm.org/citation.cfm?id=2889222](https://dl.acm.org/citation.cfm?id=2889222)
+* [5] https://docs.bazel.build/versions/master/bazel-overview.html
+* [6] https://en.wikipedia.org/wiki/Bazel_(software)
