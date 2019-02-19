@@ -12,8 +12,10 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * build --help
 * --hash  Enable hash-based caching during build process.
 
-The overall reason is current edk2 build system fully depends on the Make (MS NMake or GCC Make) and only support too coarse-grained dependencies process in both script design and algorithm, which is very hard to efficiently apply the build cache. 
-* Please be aware that Make based problem are common problems for many industry projects.
+The overall two major reasons: 
+1. Not support to start at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
+2. No multiple-layered dependency model to implement the fine-grained build cache. Too many cache missing.
+
 
 ### Problem statements:
 Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
