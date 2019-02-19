@@ -12,11 +12,6 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * build --help
 * --hash  Enable hash-based caching during build process.
 
-### The failure major reasons: 
-1. 
-2. Too many cache missing in monolithic level. No multiple-layered dependency model to support the fine-grained build cache. 
-
-
 ### Problem statements:
 Compared with state-of-art incremental build techniques in academia and industry, e.g. pluto[1] hybrid[2] Bazel[5,6], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
 1. Biggest problem: No fine-grained Dependency Graph (DG) native support to track the build targets dependency internally. No dependency graph model, then no easy way to decide what is need to rebuild in fine-grained level if a source artifact is changed. People often think it should be easy and strait-forward to use the build cache. But before to check cache hitting or missing, you need to know what are the complete dependencies of the cached target. Current edk2 doesn't maintain any DG info internally, which is very cache unfriendly and also cause the next "Top-down" problem in parsing phase.
