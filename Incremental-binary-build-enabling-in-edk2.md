@@ -13,7 +13,7 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * --hash  Enable hash-based caching during build process.
 
 The overall two major reasons: 
-1. Not support to start at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
+1. Not support to start build at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
 2. No multiple-layered dependency model to implement the fine-grained build cache. Too many cache missing.
 
 
