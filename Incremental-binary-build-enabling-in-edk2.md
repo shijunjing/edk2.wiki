@@ -13,7 +13,7 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * --hash  Enable hash-based caching during build process.
 
 ### The failure major reasons: 
-1. Not support to track start build at the changed part(Bottom-up), but always begin at the root to parse all(Top-down).
+1. 
 2. Too many cache missing in monolithic level. No multiple-layered dependency model to support the fine-grained build cache. 
 
 
@@ -24,31 +24,23 @@ Compared with state-of-art incremental build techniques in academia and industry
 
 So, we not only need the DG, but also need fine-grained DG. The more fine-grained, the more cache hit.
 
-2. Only Top-down algorithm in build parsing phase, and no bottom up algorithm. Top-down parsing is always to start at the root to parse the needed build action and don't need to know what
-which is always start at the parsing all platform dependency info... [2]. Current parsing phase is nearly 1/3 of overall build time(parsing, making and GenFds). 
+2. Only Top-down in build parsing phase, and no Bottom-up algorithm. Top-down parsing is always to start at the root to parse all platform info first, then decide the needed incremental build action for new changed part. But unfortunately, parsing the all platform info need spend nearly 1/3 of overall build time. The Bottom-up parsing is to start at changed file(think about the result of "git status"), and only parse the new changed part and its consequence. OK, it is clear that the Bottom-up parsing need to know the platform Dependency Graph in advance. The current edk2 Top-down parsing approach is actually force to build the complete platform DG in every time build, even there is nothing changed.
 
-2. Approximation problem because of no Dynamic Dependencies support. Since Edk2 is bases on Make system, so all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. 
+3. No dynamic Dependencies support. Since Edk2 is bases on Make system, so all file and build dependencies must be declared statically as part of a build rule. As consequence, build rules often have to approximate their dependencies, as a missing dependency makes the build script unsound: A rule fails to execute despite a change to a file that is actually needed. On the other hand, an over approximation of dependencies limits incremental rebuilding: A rule executes because a file changed that is actually not needed. 
 A good build system should allow all dependencies of a build rule to be dynamically discovered and support advanced dependency mechanisms that further reduce the over approximation of dependency declarations. [1]
 
 BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
 
-3. 
-
-4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
-5. No dependency query support
+4. Monolithic platform build scripts (dsc, fdf, dec). We cannot directly use these monolithic scripts as the build cache inputs. Because they are too coarse-gained and will cause too many cache missing. We need break down them to pieces according to the DG granularity in build tool internally.
 
 
+* Please Note: We don't need to fix all the limitations at once, e.g. limitation 3 is a optional if we are ok for over approximation of dependencies.
 
-* Please Note: above limitations are the gaps with the academic state-of-art build techniques, not the real industry project build system. We don't need to fix all the limitations at once, e.g. limitation 2 is a optional if we are ok for over approximation of dependencies.
-
-### Design Goal
+### Design Goals
 1. Fine-grained Dependency Graph (DG) native support (file level)
 2. Build target dependency query support
 3. Bottom-up build model based on DG (against current Top-down)
 4. Multiple-layered build cache (model + file levels)
-
-
-
 
 
 ### Reference Papers and Build Tools:
