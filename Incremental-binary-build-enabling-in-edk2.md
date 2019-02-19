@@ -13,8 +13,9 @@ E.g. current edk2 build command has option to enable the hash-based caching in p
 * --hash  Enable hash-based caching during build process.
 
 ### The failure major reasons: 
-1. Not support to start build at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
+1. Not support to track start build at the changed part(Buttom-up), but always begin at the root to parse all(Top-down).
 2. Too many cache missing in monolithic level. No multiple-layered dependency model to support the fine-grained build cache. 
+
 
 ### Problem statements:
 Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2], the edk2 build has below problems to limit the incremental build efficiency as well as build cache efficiency:
@@ -24,6 +25,7 @@ Compared with state-of-art incremental build techniques, e.g. pluto[1] hybrid[2]
 A good build system should allow all dependencies of a build rule to be dynamically discovered and support advanced dependency mechanisms that further reduce the over approximation of dependency declarations. [1]
 3. Only Top-down algorithm in parsing phase, and no bottom up algorithm. which is always start at the parsing all platform dependency info... [2]. Current parsing phase is nearly 1/3 of overall build time(parsing, making and GenFds). 
 4. Monolithic platform build scripts (dsc, fdf, dec), which is coarse-gained and need break down to module level...
+5. No dependency query support
 
 BTW, current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file.
 
