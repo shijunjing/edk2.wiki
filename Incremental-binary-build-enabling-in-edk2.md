@@ -29,7 +29,7 @@ A good build system should allow all dependencies of a build rule to be dynamica
 4. Monolithic platform build scripts (dsc, fdf, dec). We cannot directly use these monolithic scripts as the build cache inputs. Because they are too coarse-gained and will cause too many cache missing. We need break down them to pieces according to the DG granularity in build tool internally.
 
 
-* Please Note: We don't need to fix all the limitations at once, e.g. limitation 3 is a optional if we are ok for over approximation of dependencies.
+* Please Note: We don't need to fix all the limitations at once, e.g. limitation 3 is a optional if we are ok for some over approximation of dependencies.
 
 ### Design Goals
 1. Fine-grained Dependency Graph (DG) native support (file level)
