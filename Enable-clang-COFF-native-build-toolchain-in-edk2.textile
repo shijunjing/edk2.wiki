@@ -232,3 +232,24 @@ Liming suggest to use /EP instead of /P in the *_VFRPP_FLAGS as below to disable
 BaseTools/Conf/tools_def.template
 -*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
 +*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /EP /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
+
+* 20190225
+1. Build the SnpDxe module cause the lld-link crash as below. But if remove the /O1b2s in CC_FLAGS, build pass. It looks like a lld-link linker bug.
+
+
+~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Universal/Network/SnpDxe/SnpDxe.inf
+"/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /Machine:X64 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /lldmap /DEBUG:GHASH   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/static_library_files.lst
+Stack dump:
+0.      Program arguments: /home/jshi19/llvm/releaseinstall/bin/lld-link /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /Machine:X64 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /lldmap /DEBUG:GHASH @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/static_library_files.lst
+ #0 0x00005561c887746a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x26946a)
+ #1 0x00005561c88752e4 llvm::sys::RunSignalHandlers() (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2672e4)
+ #2 0x00005561c8875422 SignalHandler(int) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x267422)
+ #3 0x00007f703ef2a890 __restore_rt (/lib/x86_64-linux-gnu/libpthread.so.0+0x12890)
+ #4 0x00005561c88dc9b5 lld::coff::markLive(llvm::ArrayRef<lld::coff::Chunk*>) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2ce9b5)
+ #5 0x00005561c88c0151 lld::coff::LinkerDriver::link(llvm::ArrayRef<char const*>) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2b2151)
+ #6 0x00005561c88c0888 lld::coff::link(llvm::ArrayRef<char const*>, bool, llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2b2888)
+ #7 0x00005561c87fe7b0 main (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x1f07b0)
+ #8 0x00007f703da01b97 __libc_start_main /build/glibc-OTsEL5/glibc-2.27/csu/../csu/libc-start.c:344:0
+ #9 0x00005561c885d8fa _start (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x24f8fa)
+Segmentation fault (core dumped)
+make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll] Error 139
