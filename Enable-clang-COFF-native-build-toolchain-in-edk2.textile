@@ -224,3 +224,11 @@ Stack dump:
 Aborted (core dumped)
 GNUmakefile:385: recipe for target '/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll' failed
 make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll] Error 134
+
+* 20190222
+1. Fix the issue that Vfrcompiler cannot recognize the comment format of clang-cl preprocess output.
+Liming suggest to use /EP instead of /P in the *_VFRPP_FLAGS as below to disable the linemarker comments output in the prepreocess result. The linemarker comment format is different in clang-cl and MSVC. Because Edk2 VfrCompile don't need these linemarker comment. So we can just disable the linemarker comment for all. 
+
+BaseTools/Conf/tools_def.template
+-*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
++*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /EP /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
