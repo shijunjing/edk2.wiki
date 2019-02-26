@@ -253,3 +253,51 @@ Stack dump:
  #9 0x00005561c885d8fa _start (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x24f8fa)
 Segmentation fault (core dumped)
 make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll] Error 139
+
+* 20190226
+1. For the issue of lld-link crash when build SnpDxe module, I suspect it is a lld-link bug, and I'm trying to narrow down the SnpDxe code, and figure out a simpler and reproducible code snippet.
+
+change file content as below:
+* /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/object_files.lst:
+
+/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/MemoryIntrinsics.obj
+
+* /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib:
+
+/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/SnpDxe.lib
+
+* /home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Universal/Network/SnpDxe/Start.c:
+
+typedef struct {
+  struct _MAP_LIST {
+    unsigned long long    VirtualAddress;
+    void                  *MapCookie;
+  } MapList[100];
+
+} _SNP_DRIVER;
+
+
+int
+_SnpUndi32Start (
+  _SNP_DRIVER  *Snp
+  )
+{
+  int       Index;
+
+  for (Index = 0; Index < 100; Index++) {
+    Snp->MapList[Index].VirtualAddress = 0;
+    Snp->MapList[Index].MapCookie      = 0;
+  }
+
+  return 0;
+}
+
+Then run build command after ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Universal/Network/SnpDxe/SnpDxe.inf
+
+rm /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib
+"/home/jshi19/llvm/releaseinstall/bin/llvm-lib" /NOLOGO /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/object_files.lst
+"/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fo/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/./Start.obj /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Z7 -Wno-error=unused-parameter -Wno-error=sign-compare -Wno-error=missing-field-initializers -Wno-tautological-pointer-compare -Wno-microsoft-enum-forward-reference -gcodeview --target=x86_64-pc-win32-coff -m64 /O1b2s /Gw -flto /D DISABLE_NEW_DEPRECATED_INTERFACES -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Universal/Network/SnpDxe -I/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64 -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Include /home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Universal/Network/SnpDxe/Start.c
+"/home/jshi19/llvm/releaseinstall/bin/llvm-lib" /NOLOGO /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/SnpDxe.lib @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/object_files.lst
+"/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /DLL /ENTRY:_SnpUndi32Start /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /lldmap /Machine:X64 /DEBUG:GHASH   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/static_library_files.lst
+
+Need to continue simplify above files.
