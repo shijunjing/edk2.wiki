@@ -58,3 +58,13 @@ A good build system should allow all dependencies of a build rule to be dynamica
 * 20190225
 1. Confirm the below incremental issue is fixed.
 * current Edk2 incremental build is not sound either, because the head files are not added as C file build require entities in make file at all. If the head file is updated, the incremental rebuild will fail to recompile the C file. Have submitted BZ for this issue: Header changes don’t result in incremental rebuild https://bugzilla.tianocore.org/show_bug.cgi?id=1540
+
+* 20190227
+
+Begin to design the multiple-layered and distributed build cache:
+1. Two layers: module level + file level. 
+* The file level build cache will reuse current compiler cache tools for file compiling and extend them to support link cache as well.
+* The hard part is the module level. Will create a new wiki page to address it.
+2. Sharable build cache.
+* The sharable build cache need change all absolute paths to relative paths in the build result. This might only be possible for parsing tool result, but very hard for 3rd party tools, e.g. compiler, linker, etc.
+* A very simple and strait-forward way is define the identical build "base directory" and assume all the CI build agents have the same build "base directory". In fact, this hard code "base directory" method is widely adopt in many CI systme, e.g. MS CouldBuild [4]. So, I will not go this way firstly.
