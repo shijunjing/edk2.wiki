@@ -317,8 +317,7 @@ C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Bui
 
 * 20190227
 
-1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice.
-
+1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice: "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html
 
 $ cat main.c
 typedef struct {
@@ -349,7 +348,6 @@ void * memset (void *dest, int ch, size_t count)
   }
   return dest;
 }
-
 
 $ "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fomain.obj /c --target=x86_64-pc-win32-coff -m64 /O1b2s -flto main.c
 $ "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fointrinsics.obj /c --target=x86_64-pc-win32-coff -m64 /O1b2s -flto intrinsics.c
