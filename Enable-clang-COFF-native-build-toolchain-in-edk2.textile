@@ -302,7 +302,8 @@ rm /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Lib
 
 Need to continue simplify above files.
 
-2. Confirm current CLANGCL8 tool chain can pass build and boot into shell on all three OVMF platforms
+2. Confirm current CLANGCL8 tool chain can pass build with NOOPT and boot into shell on all three OVMF platforms. Below is the testing steps. But the DEBUG build still has the lld-link crash issue.
+
 git clone https://github.com/lgao4/edk2.git
 C:\steven\lgao4\edk2>git checkout Clang
 C:\steven\lgao4\edk2>set CLANGCL8_BIN=C:\steven\LLVM\LLVM_InstallRel\bin\
