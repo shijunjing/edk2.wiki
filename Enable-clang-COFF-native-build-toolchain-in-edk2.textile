@@ -314,3 +314,66 @@ C:\steven\lgao4\edk2>build -t CLANGCL8 -p OvmfPkg\OvmfPkgX64.dsc -a X64 -b NOOPT
 C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\Ovmfx64\NOOPT_CLANGCL8\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
 C:\steven\lgao4\edk2>build -t CLANGCL8 -p OvmfPkg\OvmfPkgIa32.dsc -a IA32 -b NOOPT
 C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfIa32\NOOPT_CLANGCL8\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
+
+* 20190227
+
+1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice.
+
+
+$ cat main.c
+typedef struct {
+  struct MAP_LIST {
+    unsigned long long  VirtualAddress;
+    void              *MapCookie;
+  } MapList[100];
+} SNP_DRIVER;
+SNP_DRIVER snp_instance;
+int main()
+{
+  SNP_DRIVER  *Snp;
+  Snp = &snp_instance;
+  for (int Index = 0; Index < 100; Index++) {
+    Snp->MapList[Index].VirtualAddress = 0;
+    Snp->MapList[Index].MapCookie      = 0;
+  }
+  return 0;
+}
+
+$ cat intrinsics.c
+void * memset (void *dest, int ch, size_t count)
+{
+  volatile char  *Pointer;
+  Pointer = (char *)dest;
+  while (count-- != 0) {
+    *(Pointer++) = (char)ch;
+  }
+  return dest;
+}
+
+
+$ "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fomain.obj /c --target=x86_64-pc-win32-coff -m64 /O1b2s -flto main.c
+$ "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fointrinsics.obj /c --target=x86_64-pc-win32-coff -m64 /O1b2s -flto intrinsics.c
+$ "/home/jshi19/llvm/releaseinstall/bin/llvm-lib" /OUT:intrinsics.lib intrinsics.obj
+$ "/home/jshi19/llvm/releaseinstall/bin/lld-link" /NODEFAULTLIB /ENTRY:main  main.obj intrinsics.lib
+Stack dump:
+0.      Program arguments: /home/jshi19/llvm/releaseinstall/bin/lld-link /NODEFAULTLIB /ENTRY:main main.obj intrinsics.lib
+#0 0x0000559a34ba5e4a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x272e4a)
+#1 0x0000559a34ba3d14 llvm::sys::RunSignalHandlers() (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x270d14)
+#2 0x0000559a34ba3e52 SignalHandler(int) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x270e52)
+#3 0x00007f896c8ea890 __restore_rt (/lib/x86_64-linux-gnu/libpthread.so.0+0x12890)
+#4 0x0000559a34c11325 lld::coff::markLive(llvm::ArrayRef<lld::coff::Chunk*>) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2de325)
+#5 0x0000559a34bf0220 lld::coff::LinkerDriver::link(llvm::ArrayRef<char const*>) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2bd220)
+#6 0x0000559a34bf0478 lld::coff::link(llvm::ArrayRef<char const*>, bool, llvm::raw_ostream&) (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x2bd478)
+#7 0x0000559a34b2a300 main (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x1f7300)
+#8 0x00007f896b3c1b97 __libc_start_main /build/glibc-OTsEL5/glibc-2.27/csu/../csu/libc-start.c:344:0
+#9 0x0000559a34b8c27a _start (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x25927a)
+Segmentation fault (core dumped)
+
+$ "/home/jshi19/llvm/releaseinstall/bin/clang-cl" --version
+clang version 9.0.0 (https://github.com/llvm-mirror/clang.git 1f02068469ff18f5fc5728cafe9d96ee5f66c5b9) (https://github.com/llvm-project/llvm.git 330395ea4fce35b019b33797ff751be029a1f866)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: /home/jshi19/llvm/releaseinstall/bin
+
+$ "/home/jshi19/llvm/releaseinstall/bin/lld-link" --version
+LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f83a16378f5f)
