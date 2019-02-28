@@ -375,3 +375,7 @@ InstalledDir: /home/jshi19/llvm/releaseinstall/bin
 
 $ "/home/jshi19/llvm/releaseinstall/bin/lld-link" --version
 LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f83a16378f5f)
+
+* 20190228
+
+1. For the issue of lld-link crash when build SnpDxe module, the lld-link owner confirm it is a linker bug and will fix it: "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130632.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130632.html
