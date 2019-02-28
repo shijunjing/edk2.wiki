@@ -34,3 +34,6 @@ miscsidevicelistupdated, line 18
 Have submitted above redundant issues in below tracker:
 Redundant definitions in NetworkPkg
 "https://bugzilla.tianocore.org/show_bug.cgi?id=1413":https://bugzilla.tianocore.org/show_bug.cgi?id=1413 
+
+A potential better solution is based on the linker to dump dependency graph, the LLVM LLD community is discussing how to support it. We might change our current implementation (based IR level call graph and symbols info which doesn't support assembly code info) when the LLD dependency graph is ready(details see below link).
+"http://lists.llvm.org/pipermail/llvm-dev/2019-February/130649.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130649.html
