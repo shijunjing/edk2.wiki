@@ -6,6 +6,7 @@ This page focus on the design of module-level build cache, which is to reuse all
 See the background details in https://github.com/shijunjing/edk2/wiki/Incremental-binary-build-enabling-in-edk2
 
 * 20190301
+
 LLVM linker owner happen to propose a linker based dependency graph feature, which is very helpful to capture the edk2 module's accurate dependency efficiently. See mail thread: http://lists.llvm.org/pipermail/llvm-dev/2019-February/130649.html
 
 LLVM linker owner offer a POC patch on lld to output the module dependency: http://lists.llvm.org/pipermail/llvm-dev/2019-February/130661.html, and I'm testing the patch.
