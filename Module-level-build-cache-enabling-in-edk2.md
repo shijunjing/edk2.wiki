@@ -33,4 +33,4 @@ http://lists.llvm.org/pipermail/llvm-dev/2019-March/130671.html
 1. D:\Project\Edk2Git\workspace\edk2>python D:\Project\Edk2Git\workspace\edk2\BaseTools\Source\Python\build\build.py -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86
 1. D:\Project\Edk2Git\workspace\edk2>"C:\Program Files\JetBrains\PyCharm Community Edition 2018.2.5\bin\pycharm64.exe"
 1. New the project in D:\Project\Edk2Git\workspace\edk2\BaseTools and select the Python 2.7.14 in c:\Python27\python.exe as the project interpreter.
-1. Add Debug and set Script path as D:\Project\Edk2Git\workspace\edk2\BaseTools\Source\Python\build\build.py and Parameters as -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 
+1. Add Debug and set Script path as "D:\Project\Edk2Git\workspace\edk2\BaseTools\Source\Python\build\build.py" and Parameters as "-p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86"
