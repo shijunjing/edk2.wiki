@@ -25,3 +25,10 @@ But it looks include all function symbols and many of them is not real dependenc
 
 Current dependency result does not include the main symbol, and seems not correct. Sent to the owner to ask:
 http://lists.llvm.org/pipermail/llvm-dev/2019-March/130671.html
+
+* 20190304
+1. D:\Project\Edk2Git\workspace\edk2>edksetup.bat
+1. D:\Project\Edk2Git\workspace\edk2>edksetup.bat Reconfig
+1. D:\Project\Edk2Git\workspace\edk2>edksetup.bat Rebuild
+1. D:\Project\Edk2Git\workspace\edk2>python D:\Project\Edk2Git\workspace\edk2\BaseTools\Source\Python\build\build.py -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG
+
