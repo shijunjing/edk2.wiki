@@ -8,6 +8,7 @@ See the background details in https://github.com/shijunjing/edk2/wiki/Incrementa
 ### Design:
 Module inputs analysis first, ...
 
+https://github.com/tianocore/tianocore.github.io/wiki/EDK-II-Specifications
 
 ### Working notes:
 * 20190301
