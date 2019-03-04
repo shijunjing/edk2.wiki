@@ -21,3 +21,6 @@ LLVM linker owner offer a POC patch on lld to output the module dependency: http
 1. the lld will print out a dot file to the stdout
 
 But it looks include all function symbols and many of them is not real dependency. Need more investigation.
+
+Current dependency result does not include the main symbol, and seems not correct. Sent to the owner to ask:
+http://lists.llvm.org/pipermail/llvm-dev/2019-March/130671.html
