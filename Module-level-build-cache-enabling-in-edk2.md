@@ -46,7 +46,7 @@ The BaseTools build/AutoGen parser finish parsing and break down monolithic plat
 1. DEBUG\AutoGen.h
 1. PCD database?
 
-Then, begin to build the modules in multi-threads through run the Make Makefile at below function.
+Then, begin to build the modules in multi-threads through run the Make at below function.
 
 edk2\BaseTools\Source\Python\build\build.py line 473
 
@@ -85,4 +85,6 @@ In the all above 7 meta files of a module, the Makefile has includes the AutoGen
                   ...
                   $(DEBUG_DIR)\AutoGen.h \
                   ...
-And the DEBUG\AutoGen.c and DEBUG\AutoGen.h already been force included in the Makefile. 
+And the DEBUG\AutoGen.c and DEBUG\AutoGen.h are force included in the Makefile. So, the Makefile includes all possible input files and dependency for a module in fact! OK, then the we can design a build cache checkpoint before run the module Make and bases on the files list in the Makefile to calculate the hash. This build cache design soundness is exactly same as current incremental build, because both of them base on same Makefile and have exactly same inputs information.
+
+It's better if BaseTools build/AutoGen parser can generate a stand alone file to include all above cache files together with the Makefile, then my module build cache tool can directly read the cache file list and not need to parse the makefile Build Macro.
