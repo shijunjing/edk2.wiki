@@ -46,7 +46,7 @@ The BaseTools build/AutoGen parser finish parsing and break down monolithic plat
 1. OUTPUT\static_library_files.lst
 1. DEBUG\AutoGen.c
 1. DEBUG\AutoGen.h
-1. PCD database?
+1. PCD database? (The DXEPcdDataBase.raw in edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Universal\PCD\Dxe\Pcd\OUTPUT will be moved to FV folder in Q2, so will no problem to not include it as a output of Pcd module Makefile run)
 
 Then, begin to build the modules in multi-threads through run the Make at below function.
 
