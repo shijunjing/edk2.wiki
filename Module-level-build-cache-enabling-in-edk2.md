@@ -36,18 +36,19 @@ http://lists.llvm.org/pipermail/llvm-dev/2019-March/130671.html
 1. Add Debug and set Script path as "D:\Project\Edk2Git\workspace\edk2\BaseTools\Source\Python\build\build.py" and Parameters as "-p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86"
 
 * 20190306
+
 The BaseTools build/AutoGen parser finish parsing and break down monolithic platform meta files into module level meta files:
-* Makefile
-* AutoGenTimeStamp
-* OUTPUT\object_files.lst
-* OUTPUT\static_library_files.lst
-* DEBUG\AutoGen.c
-* DEBUG\AutoGen.h
-* PCD database?
+1. Makefile
+1. AutoGenTimeStamp
+1. OUTPUT\object_files.lst
+1. OUTPUT\static_library_files.lst
+1. DEBUG\AutoGen.c
+1. DEBUG\AutoGen.h
+1. PCD database?
 
 Then, begin to build the modules in multi-threads through run the Make Makefile at below function.
 
-edk2\BaseTools\Source\Python\build\build.py line 473 
+edk2\BaseTools\Source\Python\build\build.py line 473
 
                     Bt.Start()
 
@@ -62,3 +63,21 @@ edk2\BaseTools\Source\Python\build\build.py line 637
         self.BuildTread.setName("build thread")
         self.BuildTread.setDaemon(False)
         self.BuildTread.start()
+
+In the all above 7 meta files of a module, the Makefile has includes the AutoGenTimeStamp, OUTPUT\object_files.lst, and OUTPUT\static_library_files.lst as Makefile Build Macro. e.g. edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Core\Dxe\DxeMain\Makefile:
+
+    #
+    # Build Macro
+    #
+    OBJECT_FILES =  \
+        $(OUTPUT_DIR)\SectionExtraction\CoreSectionExtraction.obj \
+        $(OUTPUT_DIR)\Image\Image.obj \
+        ... ...
+    STATIC_LIBRARY_FILES =  \
+        $(BIN_DIR)\MdePkg\Library\DxePcdLib\DxePcdLib\OUTPUT\DxePcdLib.lib \
+        $(BIN_DIR)\MdePkg\Library\BaseLib\BaseLib\OUTPUT\BaseLib.lib \
+        ... ..
+    COMMON_DEPS = $(WORKSPACE)\MdePkg\Include\Library\UefiBootServicesTableLib.h \
+                  $(WORKSPACE)\MdePkg\Include\Protocol\Timer.h \
+                  $(WORKSPACE)\MdePkg\Include\Protocol\GuidedSectionExtraction.h \
+        ... ...
