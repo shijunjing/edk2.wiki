@@ -1,8 +1,12 @@
 Useful link:
-"http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/":http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/
+http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/
+
+To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
+For the .gcno and .gcda file formats, see below links.
+https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
+
 
 Try to enable a compiler instrumentation based code coverage tool for edk2 DXE phase
-
 Target usage demo:
 
     ~/wksp_efi/edk2-fork$ git checkout clang_code_coverage
@@ -137,7 +141,3 @@ The show stopper issue is the below code invoke the llvm_gcov_init(fn_ptr wfn, f
   }
 
 </code></pre>
-To implement these GCOV run-time instrumentation API, you need understand the .gcno and .gcda file formats. 
-For the .gcno and .gcda file formats, see below links.
-"https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html":https://gcc.gnu.org/onlinedocs/gcc/Gcov-Data-Files.html
-
