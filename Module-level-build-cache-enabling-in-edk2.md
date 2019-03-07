@@ -72,12 +72,17 @@ In the all above 7 meta files of a module, the Makefile has includes the AutoGen
     OBJECT_FILES =  \
         $(OUTPUT_DIR)\SectionExtraction\CoreSectionExtraction.obj \
         $(OUTPUT_DIR)\Image\Image.obj \
-        ... ...
+        ...
+        $(OUTPUT_DIR)\AutoGen.obj
+
     STATIC_LIBRARY_FILES =  \
         $(BIN_DIR)\MdePkg\Library\DxePcdLib\DxePcdLib\OUTPUT\DxePcdLib.lib \
         $(BIN_DIR)\MdePkg\Library\BaseLib\BaseLib\OUTPUT\BaseLib.lib \
-        ... ..
+        ...
     COMMON_DEPS = $(WORKSPACE)\MdePkg\Include\Library\UefiBootServicesTableLib.h \
                   $(WORKSPACE)\MdePkg\Include\Protocol\Timer.h \
                   $(WORKSPACE)\MdePkg\Include\Protocol\GuidedSectionExtraction.h \
-        ... ...
+                  ...
+                  $(DEBUG_DIR)\AutoGen.h \
+                  ...
+And the DEBUG\AutoGen.c and DEBUG\AutoGen.h already been force included in the Makefile. 
