@@ -143,6 +143,7 @@ The show stopper issue is the below code invoke the llvm_gcov_init(fn_ptr wfn, f
 </code></pre>
 
 * 20190307
+
 Above system hang caused by instrumented HelloWorld.efi is because the X64 PLT relocations are not corrected coverted by GenFW:
 
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ readelf /home/jshi19/wksp_efi/edk2-fork/Build/Ovmf3264/NOOPT_CLANGCOV38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll -r
