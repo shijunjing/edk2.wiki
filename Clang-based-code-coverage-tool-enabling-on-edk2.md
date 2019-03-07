@@ -141,3 +141,69 @@ The show stopper issue is the below code invoke the llvm_gcov_init(fn_ptr wfn, f
   }
 
 </code></pre>
+
+* 20190307
+Above system hang caused by instrumented HelloWorld.efi is because the X64 PLT relocations are not corrected coverted by GenFW:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ readelf /home/jshi19/wksp_efi/edk2-fork/Build/Ovmf3264/NOOPT_CLANGCOV38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll -r
+      Relocation section '.rela.text' at offset 0x71a08 contains 13798 entries:
+        Offset          Info           Type           Sym. Value    Sym. Name + Addend
+      00000000025d  000200000002 R_X86_64_PC32     000000000003a780 .data + 1ac
+      00000000027c  006100000004 R_X86_64_PLT32    000000000002eb20 llvm_gcda_start_file - 4
+      0000000002e0  005400000004 R_X86_64_PLT32    000000000002eac0 llvm_gcda_emit_functio - 4
+      0000000002ff  006500000004 R_X86_64_PLT32    000000000002ea70 llvm_gcda_emit_arcs - 4
+      00000000031b  007a00000004 R_X86_64_PLT32    000000000002ea20 llvm_gcda_summary_info - 4
+      000000000320  009000000004 R_X86_64_PLT32    000000000002eb70 llvm_gcda_end_file - 4
+      000000000342  000100000004 R_X86_64_PLT32    0000000000000240 .text - 4
+      000000000349  000200000002 R_X86_64_PC32     000000000003a780 .data + 84d8
+      ... ...
+
+Current ELF PLT32 is converted in edk2\BaseTools\Source\C\GenFw\Elf64Convert.c:
+
+          case R_X86_64_PLT32:
+            //
+            // Treat R_X86_64_PLT32 relocations as R_X86_64_PC32: this is
+            // possible since we know all code symbol references resolve to
+            // definitions in the same module (UEFI has no shared libraries),
+            // and so there is never a reason to jump via a PLT entry,
+            // allowing us to resolve the reference using the symbol directly.
+            //
+            VerboseMsg ("Treating R_X86_64_PLT32 as R_X86_64_PC32 ...");
+            /* fall through */
+          case R_X86_64_PC32:
+            ... ...
+So the PLT32 relocation entries are not mapped to PLT at all!
+
+So, currently only IA32 clang build can support the clang coverage instrumentation:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANGCOV38 -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -b NOOPT -m MdeModulePkg/Application/HelloWorld/HelloWorld.inf
+      "/home/jshi19/llvm/releaseinstall/bin/clang" -o /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll -nostdlib -Wl,-n,-q,--gc-sections -z common-page-size=0x40 -Wl,--entry,_ModuleEntryPoint -u _ModuleEntryPoint -Wl,-Map,/home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.map,--whole-archive -Wl,-O0 -Wl,-melf_i386 -Wl,--oformat=elf32-i386 -Wl,--start-group,@/home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdeModulePkg/Application/HelloWorld/HelloWorld/OUTPUT/static_library_files.lst,--end-group -g -fshort-wchar -fno-builtin -fno-strict-aliasing -Wall -Werror -Wno-array-bounds -ffunction-sections -fdata-sections -include AutoGen.h -fno-common -DSTRING_ARRAY_NAME=HelloWorldStrings -Wno-parentheses-equality -Wno-tautological-compare -Wno-tautological-constant-out-of-range-compare -Wno-empty-body -Wno-unused-const-variable -Wno-varargs -Wno-unknown-warning-option -fno-stack-protector -mms-bitfields -Wno-address -Wno-shift-negative-value -Wno-unknown-pragmas -Wno-incompatible-library-redeclaration -fno-asynchronous-unwind-tables -mno-sse -mno-mmx -msoft-float -mno-implicit-float -ftrap-function=undefined_behavior_has_been_optimized_away_by_clang -funsigned-char -fno-ms-extensions -Wno-null-dereference -m32 -O0 -march=i586 -target i686-pc-linux-gnu -g -mno-mmx -mno-sse -D DISABLE_NEW_DEPRECATED_INTERFACES -Wl,--defsym=PECOFF_HEADER_SIZE=0x220 -Wl,--script=/home/jshi19/wksp_efi/edk2-fork/BaseTools/Scripts/GccBase.lds -Wno-error -O0
+      /usr/bin/ld: warning: section `.data' type changed to PROGBITS
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(CheckSum.obj): In function `CalculateSum8':
+      /home/jshi19/wksp_efi/edk2-fork/MdePkg/Library/BaseLib/CheckSum.c:288: undefined reference to `llvm_gcda_start_file'
+      /home/jshi19/wksp_efi/edk2-fork/MdePkg/Library/BaseLib/CheckSum.c:(.text.__llvm_gcov_writeout+0x9d): undefined reference to `llvm_gcda_emit_function'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(CheckSum.obj): In function `CalculateCrc32':
+      /home/jshi19/wksp_efi/edk2-fork/MdePkg/Library/BaseLib/CheckSum.c:288: undefined reference to `llvm_gcda_emit_arcs'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(CheckSum.obj): In function `CalculateSum32':
+      /home/jshi19/wksp_efi/edk2-fork/MdePkg/Library/BaseLib/CheckSum.c:289: undefined reference to `llvm_gcda_summary_info'
+      /home/jshi19/wksp_efi/edk2-fork/MdePkg/Library/BaseLib/CheckSum.c:(.text.__llvm_gcov_writeout+0xd9): undefined reference to `llvm_gcda_end_file'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(CheckSum.obj): In function `__llvm_gcov_init':
+      CheckSum.c:(.text.__llvm_gcov_init+0x17): undefined reference to `llvm_gcov_init'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(SwitchStack.obj): In function `__llvm_gcov_writeout':
+      SwitchStack.c:(.text.__llvm_gcov_writeout+0x3c): undefined reference to `llvm_gcda_start_file'
+      SwitchStack.c:(.text.__llvm_gcov_writeout+0x9d): undefined reference to `llvm_gcda_emit_function'
+      SwitchStack.c:(.text.__llvm_gcov_writeout+0xb8): undefined reference to `llvm_gcda_emit_arcs'
+      SwitchStack.c:(.text.__llvm_gcov_writeout+0xd4): undefined reference to `llvm_gcda_summary_info'
+      SwitchStack.c:(.text.__llvm_gcov_writeout+0xd9): undefined reference to `llvm_gcda_end_file'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(SwitchStack.obj): In function `__llvm_gcov_init':
+      SwitchStack.c:(.text.__llvm_gcov_init+0x17): undefined reference to `llvm_gcov_init'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(SwapBytes64.obj): In function `__llvm_gcov_writeout':
+      SwapBytes64.c:(.text.__llvm_gcov_writeout+0x3c): undefined reference to `llvm_gcda_start_file'
+      SwapBytes64.c:(.text.__llvm_gcov_writeout+0x9d): undefined reference to `llvm_gcda_emit_function'
+      SwapBytes64.c:(.text.__llvm_gcov_writeout+0xb8): undefined reference to `llvm_gcda_emit_arcs'
+      SwapBytes64.c:(.text.__llvm_gcov_writeout+0xd4): undefined reference to `llvm_gcda_summary_info'
+      SwapBytes64.c:(.text.__llvm_gcov_writeout+0xd9): undefined reference to `llvm_gcda_end_file'
+      /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(SwapBytes64.obj): In function `__llvm_gcov_init':
+      ... ...
+
+OK! Now it looks correct.
