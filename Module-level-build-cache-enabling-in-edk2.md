@@ -6,8 +6,10 @@ This page focus on the design of module-level build cache, which is to reuse all
 See the background details in https://github.com/shijunjing/edk2/wiki/Incremental-binary-build-enabling-in-edk2
 
 ### Design:
-Module inputs analysis first, ...
+we can design a build cache checkpoint before run the module Make and bases on the files list in the Makefile to calculate the hash. This build cache design soundness is exactly same as current incremental build, because both of them base on same Makefile and have exactly same inputs information. Details see the 20190306 working notes.
 
+
+### Useful links:
 https://github.com/tianocore/tianocore.github.io/wiki/EDK-II-Specifications
 
 ### Working notes:
