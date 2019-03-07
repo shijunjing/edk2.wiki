@@ -48,6 +48,7 @@ A good build system should allow all dependencies of a build rule to be dynamica
 * [5] Bazel Overview: https://docs.bazel.build/versions/master/bazel-overview.html
 * [6] Bazel wiki: https://en.wikipedia.org/wiki/Bazel_(software)
 * [7] cHash: Detection of Redundant Compilations via AST Hashing - ATC'17 best paper
+[https://www.usenix.org/conference/atc17/technical-sessions/presentation/dietrich](https://www.usenix.org/conference/atc17/technical-sessions/presentation/dietrich)
 
 ### Useful implementation info:
 * Topological sorting
