@@ -22,6 +22,10 @@ Fit for both individual and CI (continue integration) build usage scenario
 3. Install the pyinstaller and clcache lib
     * py -m pip install pyinstaller
 
+    if you have network issue, please ensure the python network proxy variables are set correctly. Below are examples:
+    set http_proxy=http://jshi19:********@child-prc.intel.com:***
+    set https_proxy=http://jshi19:********@child-prc.intel.com:***
+
 4. go to the clcache pyinstaller folder and create the clcache_main.exe with pyinstaller. Below is my side example:
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip uninstall clcache
     * D:\Project\Edk2Git\workspace\clcache-fork\pyinstaller>py -m pip install d:\Project\Edk2Git\workspace\clcache-fork\
