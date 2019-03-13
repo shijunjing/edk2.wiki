@@ -62,7 +62,7 @@ Fit for both individual and CI (continue integration) build usage scenario
 
 * Note: the above steps 6~7 are to work around a clcache limitation which only support one compiler path. I have to customize clcache code and add a feature to support it in my clcache edk2 branch. This is why you cannot directly use the normal clcache release to build edk2 platforms which have both -a IA32 and -a X64 arches. Background details see this issue link:  https://github.com/frerich/clcache/issues/343 
 
-10. set CLCACHE_DIR=C:\CLCACHE_DIR in window environment variable to change clcache folder path. 
+10. set CLCACHE_DIR=%LOCALAPPDATA%\CLCACHE_DIR in window environment variable to change clcache folder path. 
 * Note: details see below issue:
 https://github.com/frerich/clcache/issues/342[https://github.com/frerich/clcache/issues/342]
 
