@@ -62,10 +62,9 @@ Fit for both individual and CI (continue integration) build usage scenario
 
 * Note: the above steps 6~7 are to work around a clcache limitation which only support one compiler path. I have to customize clcache code and add a feature to support it in my clcache edk2 branch. This is why you cannot directly use the normal clcache release to build edk2 platforms which have both -a IA32 and -a X64 arches. Background details see this issue link:  https://github.com/frerich/clcache/issues/343 
 
-10. set CLCACHE_DIR=%LOCALAPPDATA%\CLCACHE_DIR in window environment variable to change clcache folder path. 
-* Note: details see below issue:
-https://github.com/frerich/clcache/issues/342[https://github.com/frerich/clcache/issues/342]
-* (it's better to set CLCACHE_OBJECT_CACHE_TIMEOUT_MS=60000 as well, optional)
+10. Set two system variables (optional now, have set them as the clcache default values)
+* set CLCACHE_DIR=%LOCALAPPDATA%\CLCACHE_DIR in window environment variable to change clcache folder path. Details see issue: https://github.com/frerich/clcache/issues/342
+* set CLCACHE_OBJECT_CACHE_TIMEOUT_MS=120000 as well. Details see https://github.com/frerich/clcache/issues/251
 
 11. Update edk2 VS2015x86 toolchain to replance the /Zi with /Z7 debug flag. 
 * Note: Detail see https://github.com/frerich/clcache/issues/30[https://github.com/frerich/clcache/issues/30]. 
