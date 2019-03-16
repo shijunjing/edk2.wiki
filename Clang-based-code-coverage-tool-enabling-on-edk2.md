@@ -207,9 +207,9 @@ So, currently only IA32 clang build can support the clang coverage instrumentati
       /home/jshi19/wksp_efi/edk2-fork/Build/OvmfIa32/NOOPT_CLANGCOV38/IA32/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib(SwapBytes64.obj): In function `__llvm_gcov_init':
       ... ...
 
-OK! Now it looks correct.
-
 * 20190316
+
+OK! Now it looks correct.
 
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ git checkout clang_code_coverage
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANG38 -p OvmfPkg/OvmfPkgIa32.dsc -a IA32  -b NOOPT
