@@ -208,3 +208,40 @@ So, currently only IA32 clang build can support the clang coverage instrumentati
       ... ...
 
 OK! Now it looks correct.
+
+* 20190316
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ git checkout clang_code_coverage
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANG38 -p OvmfPkg/OvmfPkgIa32.dsc -a IA32  -b NOOPT
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -t CLANGCOV38 -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -b NOOPT -m MdeModulePkg/Application/HelloWorld/HelloWorld.inf
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ cd Build/rootfs/
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork/Build/rootfs$ cp ../OvmfIa32/NOOPT_CLANGCOV38/IA32/HelloWorld.efi .
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork/Build/rootfs$ qemu-system-x86_64 -nographic -global isa-debugcon.iobase=0x402 -debugcon file:serial.log -pflash ../OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd -hda fat:. -net none
+      Shell> fs0:
+      FS0:\> HelloWorld.efi
+      GcdaCovLibConstructor begin
+      GcdaCovLibConstructor: preinit function pointers size = 0x0000000000000000
+      GcdaCovLibConstructor: init function pointers size = 0x000000000000005C
+      llvm_gcda_summary_info is called,fn address =0x0000000005F81BA0
+      llvm_gcda_emit_arcs is called,fn address =0x0000000005F81BF0
+      llvm_gcda_emit_function is called,fn address =0x0000000005F81C50
+      llvm_gcda_start_file is called,fn address =0x0000000005F81CC0
+      llvm_gcda_end_file is called,fn address =0x0000000005F81D20
+      llvm_gcov_init is called, wfn= 0x0000000005F2E240 and ffn= 0x0000000005F2E6A0
+      llvm_gcov_init is called, wfn= 0x0000000005F2F430 and ffn= 0x0000000005F2F4E0
+      llvm_gcov_init is called, wfn= 0x0000000005F2F780 and ffn= 0x0000000005F2F830
+      ... ...
+      llvm_gcov_init is called, wfn= 0x0000000005F827B0 and ffn= 0x0000000005F82860
+      llvm_gcov_init is called, wfn= 0x0000000005F83ED0 and ffn= 0x0000000005F84140
+      GcdaCovLibConstructor: ctors function pointers size = 0x0000000000000000
+      GcdaCovLibConstructor done
+      UEFI Hello World!
+      GcdaCovLibDestructor begin
+      GcdaCovLibDestructor: fini function pointers size = 0x0000000000000000
+      llvm_writeout_files is called,curr->fn =0x0000000005F2E240
+      llvm_gcda_start_file is called,fn address =0x0000000005F81CC0
+      llvm_gcda_emit_function is called,fn address =0x0000000005F81C50
+      llvm_gcda_emit_arcs is called,fn address =0x0000000005F81BF0
+      llvm_gcda_emit_function is called,fn address =0x0000000005F81C50
+      llvm_gcda_emit_arcs is called,fn address =0x0000000005F81BF0
+      ... ...
