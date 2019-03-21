@@ -123,7 +123,7 @@ b. Below LaunchCommand() is the single entry to invoke external program, includi
               Proc = Popen(Command, stdout=PIPE, stderr=PIPE, env=os.environ, cwd=WorkingDir, bufsize=-1, shell=True)
           ... 
 
-Only support "tbuild" for now. And if user build single module with "build -m ...", which invoke "make mbuild" internally, the makecache will not work. Might enhance it in the future.
+**Only support "tbuild" for now. And if user build single module with "build -m ...", which invoke "make mbuild" internally, the makecache will not work. Might enhance it in the future.**
 
 c. Confirmed with build tool owner that current build --hash functionality only bypass the parser's output(e.g. AutoGen.c, makefile, etc.) and will still invoke the make to do the incremental build.
 
