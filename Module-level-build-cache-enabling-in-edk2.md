@@ -103,4 +103,10 @@ It's better if BaseTools build/AutoGen parser can generate a stand alone file to
 
 * 20190321
 
-Add the CacheOutputFile definition in BaseTools/Conf/build_rule.template
+Create makecache branch and add the CacheOutputFile definition in BaseTools/Conf/build_rule.template
+
+      D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 GenMake
+      build.py...
+      d:\project\edk2git\workspace\edk2-fork2\conf\build_rule.txt(131): error 3000: Invalid syntax/format
+              Unknown subsection: <CacheOutputFile>
+Need update build.py to support the new <CacheOutputFile> rules.
