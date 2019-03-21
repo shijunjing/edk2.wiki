@@ -14,7 +14,7 @@ we can design a "Make Cache" solution which is to check cache before run the mod
       D:\Project\Edk2Git\workspace\edk2-fork2>git checkout makecache
       D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat ForceRebuild
       D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat Reconfig
-      D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32.dsc -a IA32 -b DEBUG -t VS2015x64 GenMake
+      D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 GenMake
 
 
 
