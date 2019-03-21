@@ -9,9 +9,14 @@ See the background details in https://github.com/shijunjing/edk2/wiki/Incrementa
 we can design a "Make Cache" solution which is to check cache before run the module Make and bases on the files list in the Makefile to calculate the hash. This Make cache design soundness is exactly same as current incremental build, because both of them base on same Makefile and have exactly same inputs information for every module. Details see the below 20190306 working notes.
 
 ### Build Usage:
-      jshi19@ub2-uefi-b01:~/wksp_efi$ git clone https://github.com/shijunjing/edk2.git edk2-fork2
-      jshi19@ub2-uefi-b01:~/wksp_efi$ cd edk2-fork2
-      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ git checkout makecache
+      D:\Project\Edk2Git\workspace> git clone https://github.com/shijunjing/edk2.git edk2-fork2
+      D:\Project\Edk2Git\workspace> cd edk2-fork2
+      D:\Project\Edk2Git\workspace\edk2-fork2>git checkout makecache
+      D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat ForceRebuild
+      D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat Reconfig
+      D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32.dsc -a IA32 -b DEBUG -t VS2015x64 GenMake
+
+
 
 
 ### Useful links:
