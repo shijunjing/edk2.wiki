@@ -122,3 +122,9 @@ b. Below LaunchCommand() is the single entry to invoke external program, includi
               # launch the command
               Proc = Popen(Command, stdout=PIPE, stderr=PIPE, env=os.environ, cwd=WorkingDir, bufsize=-1, shell=True)
           ... 
+
+Only support "tbuild" for now. And if user build single module with "build -m ...", which invoke "make mbuild" internally, the makecache will not work. Might enhance it in the future.
+
+c. Confirmed with build tool owner that current build --hash functionality only bypass the parser's output(e.g. AutoGen.c, makefile, etc.) and will still invoke the make to do the incremental build.
+
+         D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 --hash
