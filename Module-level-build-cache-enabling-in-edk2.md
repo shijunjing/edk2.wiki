@@ -128,3 +128,10 @@ b. Below LaunchCommand() is the single entry to invoke external program, includi
 c. Confirmed with build tool owner that current build --hash functionality only bypass the parser's output(e.g. AutoGen.c, makefile, etc.) and will still invoke the make to do the incremental build.
 
          D:\Project\Edk2Git\workspace\edk2-fork2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 --hash
+
+* 20190325
+
+Debug the build.py with PyCharm:
+
+        D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat
+        D:\Project\Edk2Git\workspace\edk2-fork2>"C:\Program Files\JetBrains\PyCharm Community Edition 2018.2.5\bin\pycharm64.exe"
