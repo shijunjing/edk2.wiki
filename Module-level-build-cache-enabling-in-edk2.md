@@ -143,3 +143,5 @@ set breakpoint in build.py line 220:
 
         Proc = Popen(Command, stdout=PIPE, stderr=PIPE, env=os.environ, cwd=WorkingDir, bufsize=-1, shell=True)
 
+Run then pause at the Popen function:
+![Set breakpoint at Popen](https://github.com/shijunjing/WikiDoc/blob/master/PyCharm/build.py-BreakpointPopen.jpg)
