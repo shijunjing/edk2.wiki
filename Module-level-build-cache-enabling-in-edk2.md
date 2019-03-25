@@ -138,3 +138,8 @@ Debug the build.py with PyCharm:
 
 Create the Run/Debug Configurations:
 ![Configure the build.py debug option](https://github.com/shijunjing/WikiDoc/blob/master/PyCharm/build.py-DebugConfig.jpg)
+
+set breakpoint in build.py line 220:
+
+        Proc = Popen(Command, stdout=PIPE, stderr=PIPE, env=os.environ, cwd=WorkingDir, bufsize=-1, shell=True)
+
