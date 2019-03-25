@@ -135,3 +135,6 @@ Debug the build.py with PyCharm:
 
         D:\Project\Edk2Git\workspace\edk2-fork2>edksetup.bat
         D:\Project\Edk2Git\workspace\edk2-fork2>"C:\Program Files\JetBrains\PyCharm Community Edition 2018.2.5\bin\pycharm64.exe"
+
+Create the Run/Debug Configurations:
+![Configure the build.py debug option](https://github.com/shijunjing/WikiDoc/blob/master/PyCharm/build.py-DebugConfig.jpg)
