@@ -123,7 +123,17 @@ b. Below LaunchCommand() is the single entry to invoke external program, includi
               Proc = Popen(Command, stdout=PIPE, stderr=PIPE, env=os.environ, cwd=WorkingDir, bufsize=-1, shell=True)
           ... 
 
-**Only support "tbuild" for now. And if user build single module with "build -m ...", which invoke "make mbuild" internally, the makecache will not work. Might enhance it in the future.**
+**Only support "tbuild" for now. And if user build single module with "build -m ...", which invoke "make mbuild" internally, the MakeCache will not work. Because the mbuild build target depend on the gen_libs which will invoke make recursively in internal as below. Since the MakeCache only base on the current module files, which not recursively include the dependent libs files, to check the whether cache hit, MakeCache cannot catch complete input files for the mbuild build target. Might enhance it in the future.**
+
+        mbuild: $(INIT_TARGET) $(BC_TARGET) gen_libs $(PCH_TARGET) $(CODA_TARGET)
+        ... ...
+        #
+        # GenLibsTarget
+        #
+        gen_libs:
+          @"$(MAKE)" $(MAKE_FLAGS) -f $(BIN_DIR)\MdePkg\Library\DxePcdLib\DxePcdLib\Makefile
+          @"$(MAKE)" $(MAKE_FLAGS) -f $(BIN_DIR)\MdePkg\Library\BaseMemoryLibRepStr\BaseMemoryLibRepStr\Makefile
+          @"$(MAKE)" $(MAKE_FLAGS) -f $(BIN_DIR)\MdePkg\Library\BaseLib\BaseLib\Makefile
 
 c. Confirmed with build tool owner that current build --hash functionality only bypass the parser's output(e.g. AutoGen.c, makefile, etc.) and will still invoke the make to do the incremental build.
 
