@@ -155,3 +155,7 @@ set breakpoint in build.py line 220:
 
 Run then pause at the Popen function:
 ![Set breakpoint at Popen](https://github.com/shijunjing/WikiDoc/blob/master/PyCharm/build.py-BreakpointPopen.jpg)
+
+* 20190326
+
+Design the make cache and parser2fv cache together: https://soco.intel.com/docs/DOC-2599416
