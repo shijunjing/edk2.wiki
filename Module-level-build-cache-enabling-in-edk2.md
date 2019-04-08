@@ -244,14 +244,22 @@ Denlow platform normal build data:
       Build end time: 20:25:56, Apr.07 2019
       Build total time: 00:11:40
 
-Remove the Build folder and add --hash --binary-destination=BINCACHEDEST in b.bat and clean build again:
+Add --hash --binary-destination=c:\BINCACHEDESTin C:\TCWork\a47e097b213e846a\Intel\DenlowPkg\b.bat:
+
+      call build -D PLATFORM_ARCH=%PLATFORM_ARCH% %MACRO_DEFINE% %PCD_SETTING% -t %TOOL_CHAIN_TAG% -a IA32 -a %PLATFORM_ARCH% -p DenlowPkg\DenlowPkg.dsc -b %TARGET% --log=%LOG_FILE%  -y %REPORT_FILE%  --hash --binary-destination=c:\BINCACHEDEST
+
+Remove the Build folder and clean build again:
 
       C:\TCWork\a47e097b213e846a>call Intel\DenlowPkg\b.bat
       ... ...
       - Done -
-      Build end time: 20:49:50, Apr.07 2019
-      Build total time: 00:10:31
+      Build end time: 23:07:06, Apr.07 2019
+      Build total time: 00:07:38
 
-I cannot find the BINCACHEDEST in the WORKSPACE folder path. Something is wrong, need to debug.
+The BIN Cache is in C:\BINCACHEDEST 
 
-Remove the Build folder and clean build with --hash --binary-source:
+Add --hash --binary-source=BINCACHEDEST in C:\TCWork\a47e097b213e846a\Intel\DenlowPkg\b.bat:
+
+      call build -D PLATFORM_ARCH=%PLATFORM_ARCH% %MACRO_DEFINE% %PCD_SETTING% -t %TOOL_CHAIN_TAG% -a IA32 -a %PLATFORM_ARCH% -p DenlowPkg\DenlowPkg.dsc -b %TARGET% --log=%LOG_FILE%  -y %REPORT_FILE%  --hash --binary-source=c:\BINCACHEDEST
+
+Remove the Build folder and clean build again:
