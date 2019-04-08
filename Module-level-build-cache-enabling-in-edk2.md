@@ -159,3 +159,15 @@ Run then pause at the Popen function:
 * 20190326
 
 Design the make cache and parser2fv cache together: https://soco.intel.com/docs/DOC-2599416
+
+* 20190408
+
+Work on deployment of the current edk2 build cache solution in CI. current edk2 build cache solution is the Parser2Module cache in below picture, which enabled by “Build --hash --binary-destination --binary-source” option. 
+![https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/MultipleBuildCache.jpg](https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/MultipleBuildCache.jpg)
+1. The Parser2Fv cache can be useful for MinPlatform build since the MinPlatform has separated the platform monolithic FV into many small FVs. So, the FV level cache miss normally only happen in limited scope FVs.
+1. The Parser2Module cache is useful for general platform and will cache hit if user’s patch not change platform level meta files, e.g. dsc, fdf.
+1. The Make Cache is useful for general platform and will only begin to work after Parser2Module cache miss. The Make Cache will cache hit if user’s patch not change current build module related artifacts.
+
+But current Parser2Module Cache has below limitations, and we will improve them in the future:
+1. No complete output file definition, might miss PDB and other important output files.
+1. No output files recovery filters and configures to fit different build scenarios.
