@@ -236,11 +236,13 @@ Remove the Build folder and clean build with --hash --binary-source:
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t GCC5 --hash --binary-source=BINCACHEDEST
 
 
-Denlow platform build data:
+Denlow platform normal build data:
 
       C:\TCWork\a47e097b213e846a>call Intel\DenlowPkg\b.bat
       ... ...
       - Done -
       Build end time: 20:25:56, Apr.07 2019
       Build total time: 00:11:40
+
+Add --hash --binary-destination=BINCACHEDEST in b.bat and clean build again:
 
