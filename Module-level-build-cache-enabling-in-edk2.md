@@ -172,7 +172,7 @@ But current Parser2Module Cache has below limitations, and we will improve them 
 1. No complete output file definition, might miss PDB and other important output files.
 1. No output files recovery filters and configures to fit different build scenarios.
 
-Build with --hash --binary-destination option:
+Build with --hash --binary-destination option in windows:
 
       D:\Project\Edk2Git\workspace\edk2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 --hash --binary-destination=BINCACHEDEST
       ... ..
@@ -202,3 +202,31 @@ Remove the Build folder and clean build with --hash --binary-source:
       - Done -
       Build end time: 10:33:44, Apr.08 2019
       Build total time: 00:01:25
+
+Build with --hash --binary-destination option in Linux:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t CLANG38 --hash --binary-destination=BINCACHEDEST
+      ... ...
+      FV Space Information
+      SECFV [10%Full] 212992 total, 22048 used, 190944 free
+      PEIFV [19%Full] 917504 total, 180136 used, 737368 free
+      DXEFV [34%Full] 11534336 total, 3992064 used, 7542272 free
+      FVMAIN_COMPACT [33%Full] 3440640 total, 1161792 used, 2278848 free
+
+      - Done -
+      Build end time: 10:42:12, Apr.08 2019
+      Build total time: 00:01:46
+
+Remove the Build folder and clean build with --hash --binary-source:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t CLANG38 --hash --binary-source=BINCACHEDEST
+      ... ...
+      FV Space Information
+      SECFV [10%Full] 212992 total, 22048 used, 190944 free
+      PEIFV [19%Full] 917504 total, 180136 used, 737368 free
+      DXEFV [34%Full] 11534336 total, 3991632 used, 7542704 free
+      FVMAIN_COMPACT [33%Full] 3440640 total, 1161680 used, 2278960 free
+
+      - Done -
+      Build end time: 10:44:56, Apr.08 2019
+      Build total time: 00:00:11
