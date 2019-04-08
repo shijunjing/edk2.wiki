@@ -262,4 +262,27 @@ Add --hash --binary-source=BINCACHEDEST in C:\TCWork\a47e097b213e846a\Intel\Denl
 
       call build -D PLATFORM_ARCH=%PLATFORM_ARCH% %MACRO_DEFINE% %PCD_SETTING% -t %TOOL_CHAIN_TAG% -a IA32 -a %PLATFORM_ARCH% -p DenlowPkg\DenlowPkg.dsc -b %TARGET% --log=%LOG_FILE%  -y %REPORT_FILE%  --hash --binary-source=c:\BINCACHEDEST
 
-Remove the Build folder and clean build again:
+Remove the Build folder and clean build again. The build fail when generate the MICROCODE_FV:
+
+      ... ...
+      Generating MICROCODE_FV FV
+      #Return Value = 2
+      GenFfs: ERROR 0001: Error opening file
+        c:\tcwork\a47e097b213e846a\Build\DenlowPkgX64\DEBUG_VS2015x86\X64\Microcode.bin
+
+
+      ### ['GenFfs', '-t', 'EFI_FV_FILETYPE_RAW', '-g', '197DB236-F856-4924-90F8-CDF12FB875F3', '-o', 'c:\\tcwork\\a47e097b213e846a\\Build\\DenlowPkgX64\\DEBUG_VS2015x86\\FV\\Ffs\\197DB236-F856-4924-90F8-CDF12FB875F3MICROCODE_FV\\197DB236-F856-4924-90F8-CDF12FB875F3.ffs', '-i', 'c:\\tcwork\\a47e097b213e846a\\Build\\DenlowPkgX64\\DEBUG_VS2015x86\\X64\\Microcode.bin']
+
+
+      build.py...
+       : error 7000: Failed to generate FFS
+
+
+
+      build.py...
+       : error 7000: Failed to execute command
+
+
+      - Failed -
+      Build end time: 23:21:10, Apr.07 2019
+      Build total time: 00:04:34
