@@ -171,3 +171,19 @@ Work on deployment of the current edk2 build cache solution in CI. current edk2 
 But current Parser2Module Cache has below limitations, and we will improve them in the future:
 1. No complete output file definition, might miss PDB and other important output files.
 1. No output files recovery filters and configures to fit different build scenarios.
+
+Build with --hash --binary-destination option:
+
+      D:\Project\Edk2Git\workspace\edk2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 --hash --binary-destination=BINCACHEDEST
+      ... ..
+      FV Space Information
+      SECFV [11%Full] 212992 total, 23520 used, 189472 free
+      PEIFV [20%Full] 917504 total, 192616 used, 724888 free
+      DXEFV [38%Full] 11534336 total, 4430728 used, 7103608 free
+      FVMAIN_COMPACT [34%Full] 3440640 total, 1185696 used, 2254944 free
+
+      - Done -
+      Build end time: 10:27:54, Apr.08 2019
+      Build total time: 00:12:34
+
+The BINCACHEDEST is generated in D:\Project\Edk2Git\workspace\edk2\BINCACHEDEST
