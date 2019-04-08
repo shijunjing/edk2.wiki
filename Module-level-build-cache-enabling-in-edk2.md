@@ -231,6 +231,16 @@ Remove the Build folder and clean build with --hash --binary-source:
       Build end time: 10:44:56, Apr.08 2019
       Build total time: 00:00:11
 
-Found a bug about --hash --binary-source=BINCACHEDEST that if the bin cache is built by CLANG38 toolchain, the GCC5 toolchain can directly use it as below. I believe this is not correct. --binary-source need check the toolchain info about current cache and cannot share different toolchain built cache for different toolchain. This issue is from the current BIN cache biggest limitation: not use hash value as cache index, but just simply the build output folder path.
+* Found a bug about --hash --binary-source=BINCACHEDEST that if the bin cache is built by CLANG38 toolchain, the GCC5 toolchain can directly use it as below. I believe this is not correct. --binary-source need check the toolchain info about current cache and cannot share different toolchain built cache for different toolchain. This issue is from the current BIN cache biggest limitation: not use hash value as cache index, but just simply the build output folder path.
 
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t GCC5 --hash --binary-source=BINCACHEDEST
+
+
+Denlow platform build data:
+
+      C:\TCWork\a47e097b213e846a>call Intel\DenlowPkg\b.bat
+      ... ...
+      - Done -
+      Build end time: 20:25:56, Apr.07 2019
+      Build total time: 00:11:40
+
