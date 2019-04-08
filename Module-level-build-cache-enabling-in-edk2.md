@@ -244,5 +244,14 @@ Denlow platform normal build data:
       Build end time: 20:25:56, Apr.07 2019
       Build total time: 00:11:40
 
-Add --hash --binary-destination=BINCACHEDEST in b.bat and clean build again:
+Remove the Build folder and add --hash --binary-destination=BINCACHEDEST in b.bat and clean build again:
 
+      C:\TCWork\a47e097b213e846a>call Intel\DenlowPkg\b.bat
+      ... ...
+      - Done -
+      Build end time: 20:49:50, Apr.07 2019
+      Build total time: 00:10:31
+
+I cannot find the BINCACHEDEST in the WORKSPACE folder path. Something is wrong, need to debug.
+
+Remove the Build folder and clean build with --hash --binary-source:
