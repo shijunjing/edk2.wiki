@@ -187,3 +187,18 @@ Build with --hash --binary-destination option:
       Build total time: 00:12:34
 
 The BINCACHEDEST is generated in D:\Project\Edk2Git\workspace\edk2\BINCACHEDEST
+
+Remove the Build folder and clean build with --hash --binary-source:
+
+      D:\Project\Edk2Git\workspace\edk2>rmdir Build /s /q
+      D:\Project\Edk2Git\workspace\edk2>Build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -b DEBUG -t VS2015x86 --hash --binary-source=BINCACHEDEST
+      ... ...
+      FV Space Information
+      SECFV [11%Full] 212992 total, 23520 used, 189472 free
+      PEIFV [20%Full] 917504 total, 192616 used, 724888 free
+      DXEFV [38%Full] 11534336 total, 4430296 used, 7104040 free
+      FVMAIN_COMPACT [34%Full] 3440640 total, 1185608 used, 2255032 free
+
+      - Done -
+      Build end time: 10:33:44, Apr.08 2019
+      Build total time: 00:01:25
