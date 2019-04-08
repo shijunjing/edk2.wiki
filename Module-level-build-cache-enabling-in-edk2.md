@@ -286,3 +286,11 @@ Remove the Build folder and clean build again. The build fail when generate the 
       - Failed -
       Build end time: 23:21:10, Apr.07 2019
       Build total time: 00:04:34
+
+Tried the patch for https://bugzilla.tianocore.org/show_bug.cgi?id=1680 on Denlow, but still same fail:
+
+      Generating MICROCODE_FV FV
+      #Return Value = 2
+      GenFfs: ERROR 0001: Error opening file
+        c:\tcwork\a47e097b213e846a\Build\DenlowPkgX64\DEBUG_VS2015x86\X64\Microcode.bin
+
