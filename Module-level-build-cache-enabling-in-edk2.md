@@ -301,3 +301,49 @@ Tried the patch for https://bugzilla.tianocore.org/show_bug.cgi?id=1680 on Denlo
       C:\steven\edkrepo>edkrepo clone WhitleyRp WhitleyRp
       C:\steven\edkrepo>cd WhitleyRp\Intel\
       C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
+
+Add "--hash --binary-destination=C:\steven\edkrepo\BINCACHEDEST" in ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py build_iafw() cmd:
+
+      diff --git a/ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py b/ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py
+
+      @@ -130,7 +130,7 @@ class IAFWBuild(object):
+           def build_iafw(self):
+               if self.sub_target == 'HYBRID':
+                   self.build_target = 'HYBRID'
+      -        cmd = "build -D XMLCLI_COMPILE=%s -D MAX_SOCKET=%x -D MAX_CORE=%x -D MAX_THREAD=%x -D PCHTARGET=%s -D CPUTARGET=%s -D SKUCPU=%s -D SUB_TARGET=%s -D DEFINED_PLATFORM_FLAG=%s -D BUILD_TARGET=%s -D PLATFORM_PKG=%s -D SILICON_PKG=%s -D SECURITY_PKG=%s -D PLATFORM_RESTRICTED_PKG=%s -D PCH_PKG=%s -D RP_PKG=%s -D FSP_PKG=%s -t %s  -a IA32 -a X64 -p %s -D BUILD_WITH_LEGACY_STACK=TRUE -D GENERATE_NEWROM_PATH=FALSE %s "%(self.xmlcli_compile,self.max_socket,self.max_core,self.max_thread,self.pch_target,self.cpu_target,self.cpu_sku,self.sub_target,self.defined_platform_flag,self.build_target,self.platform_pkg,self.silicon_pkg,self.security_pkg,self.platform_restricted_pkg, self.pch_pkg,self.rp_pkg, self.fsp_pkg, self.tool_chain_tag,self.platform_pkg_dsc_path, self.report_log)
+      +        cmd = "build -D XMLCLI_COMPILE=%s -D MAX_SOCKET=%x -D MAX_CORE=%x -D MAX_THREAD=%x -D PCHTARGET=%s -D CPUTARGET=%s -D SKUCPU=%s -D SUB_TARGET=%s -D DEFINED_PLATFORM_FLAG=%s -D BUILD_TARGET=%s -D PLATFORM_PKG=%s -D SILICON_PKG=%s -D SECURITY_PKG=%s -D PLATFORM_RESTRICTED_PKG=%s -D PCH_PKG=%s -D RP_PKG=%s -D FSP_PKG=%s -t %s  -a IA32 -a X64 -p %s -D BUILD_WITH_LEGACY_STACK=TRUE -D GENERATE_NEWROM_PATH=FALSE %s --hash --binary-destination=C:\steven\edkrepo\BINCACHEDEST "%(self.xmlcli_compile,self.max_socket,self.max_core,self.max_thread,self.pch_target,self.cpu_target,self.cpu_sku,self.sub_target,self.defined_platform_flag,self.build_target,self.platform_pkg,self.silicon_pkg,self.security_pkg,self.platform_restricted_pkg, self.pch_pkg,self.rp_pkg, self.fsp_pkg, self.tool_chain_tag,self.platform_pkg_dsc_path, self.report_log)
+
+        C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
+
+Change to "--hash --binary-source=C:\steven\edkrepo\BINCACHEDEST" in ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py build_iafw() cmd:
+
+      diff --git a/ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py b/ServerPlatformPkg/BuildScript/Source/BuildStep/IAFWBuild.py
+
+      @@ -130,7 +130,7 @@ class IAFWBuild(object):
+           def build_iafw(self):
+               if self.sub_target == 'HYBRID':
+                   self.build_target = 'HYBRID'
+      -        cmd = "build -D XMLCLI_COMPILE=%s -D MAX_SOCKET=%x -D MAX_CORE=%x -D MAX_THREAD=%x -D PCHTARGET=%s -D CPUTARGET=%s -D SKUCPU=%s -D SUB_TARGET=%s -D DEFINED_PLATFORM_FLAG=%s -D BUILD_TARGET=%s -D PLATFORM_PKG=%s -D SILICON_PKG=%s -D SECURITY_PKG=%s -D PLATFORM_RESTRICTED_PKG=%s -D PCH_PKG=%s -D RP_PKG=%s -D FSP_PKG=%s -t %s  -a IA32 -a X64 -p %s -D BUILD_WITH_LEGACY_STACK=TRUE -D GENERATE_NEWROM_PATH=FALSE %s "%(self.xmlcli_compile,self.max_socket,self.max_core,self.max_thread,self.pch_target,self.cpu_target,self.cpu_sku,self.sub_target,self.defined_platform_flag,self.build_target,self.platform_pkg,self.silicon_pkg,self.security_pkg,self.platform_restricted_pkg, self.pch_pkg,self.rp_pkg, self.fsp_pkg, self.tool_chain_tag,self.platform_pkg_dsc_path, self.report_log)
+      +        cmd = "build -D XMLCLI_COMPILE=%s -D MAX_SOCKET=%x -D MAX_CORE=%x -D MAX_THREAD=%x -D PCHTARGET=%s -D CPUTARGET=%s -D SKUCPU=%s -D SUB_TARGET=%s -D DEFINED_PLATFORM_FLAG=%s -D BUILD_TARGET=%s -D PLATFORM_PKG=%s -D SILICON_PKG=%s -D SECURITY_PKG=%s -D PLATFORM_RESTRICTED_PKG=%s -D PCH_PKG=%s -D RP_PKG=%s -D FSP_PKG=%s -t %s  -a IA32 -a X64 -p %s -D BUILD_WITH_LEGACY_STACK=TRUE -D GENERATE_NEWROM_PATH=FALSE %s --hash --binary-source=C:\steven\edkrepo\BINCACHEDEST "%(self.xmlcli_compile,self.max_socket,self.max_core,self.max_thread,self.pch_target,self.cpu_target,self.cpu_sku,self.sub_target,self.defined_platform_flag,self.build_target,self.platform_pkg,self.silicon_pkg,self.security_pkg,self.platform_restricted_pkg, self.pch_pkg,self.rp_pkg, self.fsp_pkg, self.tool_chain_tag,self.platform_pkg_dsc_path, self.report_log)
+
+And clean build again:
+
+        C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -cl
+        C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
+        ... ...
+        GenFds.py...
+        : error 000E: File/directory not found in workspace
+        Build\WhitleyRpPkg\RELEASE_VS2015x86\X64\Microcode.bin is not found in packages path:
+        c:\steven\edkrepo\whitleyrp\intel\.
+        c:\steven\edkrepo\whitleyrp\intel\.
+        C:\steven\edkrepo\WhitleyRp\Edk2
+        C:\steven\edkrepo\WhitleyRp\FDBin
+
+
+        build.py...
+        : error 7000: Failed to execute command
+        GenFds -f c:\steven\edkrepo\whitleyrp\intel\WhitleyRpPkg\PlatformPkg.fdf --conf=c:\steven\edkrepo\whitleyrp\intel\Conf -o c:\steven\edkrepo\whitleyrp\intel\Build\WhitleyRpPkg\RELEASE_VS2015x86 -t VS2015x86 -b RELEASE -p c:\steven\edkrepo\whitleyrp\intel\WhitleyRpPkg\PlatformPkg.dsc -a IA32,X64  -D "EFI_SOURCE=c:\\steven\\edkrepo\\whitleyrp\\intel\\edkcompatibilitypkg"  -D "EDK_SOURCE=c:\\steven\\edkrepo\\whitleyrp\\intel\\edkcompatibilitypkg"  -D "PLATFORM_PKG=ServerPlatformPkg"  -D "MAX_THREAD=2"  -D "TOOLCHAIN=VS2015x86"  -D "ECP_SOURCE=c:\\steven\\edkrepo\\whitleyrp\\intel\\edkcompatibilitypkg"  -D "FAMILY=MSFT"  -D "FSP_PKG"  -D "MAX_CORE=64"  -D "PCHTARGET=LBG"  -D "DEFINED_PLATFORM_FLAG"  -D "WORKSPACE=c:\\steven\\edkrepo\\whitleyrp\\intel"  -D "SUB_TARGET"  -D "GENERATE_NEWROM_PATH=FALSE"  -D "PLATFORM_RESTRICTED_PKG=ServerRestrictedPkg"  -D "ARCH=IA32 X64"  -D "PCH_PKG=ServerSiliconPkg/Pch/SouthClusterLbg"  -D "CPUTARGET=ICX"  -D "TOOL_CHAIN_TAG=VS2015x86"  -D "TARGET=RELEASE"  -D "BUILD_TARGET=RELEASE"  -D "RP_PKG=WhitleyRpPkg"  -D "UNIFY_IFWI=FALSE"  -D "XMLCLI_COMPILE=TRUE"  -D "SECURITY_PKG=ServerSecurityPkg"  -D "EDK_TOOLS_PATH=c:\\steven\\edkrepo\\whitleyrp\\edk2\\basetools"  -D "BUILD_WITH_LEGACY_STACK=TRUE"  -D "SKUCPU"  -D "MAX_SOCKET=4"  -D "SILICON_PKG=ServerSiliconPkg" [C:\steven\edkrepo\WhitleyRp\Intel]
+
+        - Failed -
+        Build end time: 13:49:45, Apr.10 2019
+        Build total time: 00:18:17
