@@ -294,3 +294,10 @@ Tried the patch for https://bugzilla.tianocore.org/show_bug.cgi?id=1680 on Denlo
       GenFfs: ERROR 0001: Error opening file
         c:\tcwork\a47e097b213e846a\Build\DenlowPkgX64\DEBUG_VS2015x86\X64\Microcode.bin
 
+* 20190410
+
+      C:\steven\edkrepo>edkrepo --help
+      C:\steven\edkrepo>edkrepo manifest
+      C:\steven\edkrepo>edkrepo clone WhitleyRp WhitleyRp
+      C:\steven\edkrepo>cd WhitleyRp\Intel\
+      C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
