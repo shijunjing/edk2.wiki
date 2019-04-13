@@ -296,6 +296,8 @@ Tried the patch for https://bugzilla.tianocore.org/show_bug.cgi?id=1680 on Denlo
 
 * 20190410
 
+Test current Parser2Module cache cannot work on WhitleyRp platform:
+
       C:\steven\edkrepo>edkrepo --help
       C:\steven\edkrepo>edkrepo manifest
       C:\steven\edkrepo>edkrepo clone WhitleyRp WhitleyRp
