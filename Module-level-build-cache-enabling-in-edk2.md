@@ -357,3 +357,11 @@ Tried use laptop machine to build Kabylake of MinPlatform: https://github.com/ti
       Stop.
 
 But it builds pass in w10-uefi-b03 machine.
+OK，the Kabylake just build pass on my laptop. The obove build failure is because I didn’t clean the old D:\Project\Edk2Git\workspace\Conf. Need remove the old Conf if it exist:
+
+       D:\Project\Edk2Git\workspace>rmdir Conf /s /q
+       D:\Project\Edk2Git\workspace>edk2\edksetup.bat
+       D:\Project\Edk2Git\workspace>cd edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3
+       D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+       D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep
+       D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld
