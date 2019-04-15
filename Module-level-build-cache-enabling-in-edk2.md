@@ -346,3 +346,12 @@ And clean build again:
         - Failed -
         Build end time: 13:49:45, Apr.10 2019
         Build total time: 00:18:17
+
+* 20190415
+
+Tried build Kabylake of MinPlatform: https://github.com/tianocore/edk2-platforms/tree/devel-MinPlatform. But it fails with nasm error:
+
+              "C:\nasm\nasm" -Id:\project\edk2git\workspace\edk2\MdePkg\Library\BaseLib\Ia32\ -Ox -f win32 -g -DBDAT_SUPPORT=1 -DSG_SUPPORT=1 -DMEM_DOWN_FLAG=1 -DFSP_WRAPPER_FLAG -DDISABLE_NEW_DEPRECATED_INTERFACES=1 -DACPI_SUPPORT=1 -DMINTREE_FLAG=1 -o d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\IA32\MdePkg\Library\BaseLib\BaseLib\OUTPUT\Ia32\LongJump.obj d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\IA32\MdePkg\Library\BaseLib\BaseLib\OUTPUT\Ia32\LongJump.iii
+      d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\IA32\MdePkg\Library\BaseLib\BaseLib\OUTPUT\Ia32\LongJump.iii:16: fatal: unable to open include file `Nasm.inc'
+      NMAKE : fatal error U1077: 'C:\nasm\nasm.EXE' : return code '0x1'
+      Stop.
