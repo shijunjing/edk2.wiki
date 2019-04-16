@@ -368,3 +368,65 @@ OK，the Kabylake just build pass on my laptop. The obove build failure is becau
        D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld
 
 Next is to test the BIN Cache "--hash --binary-source --binary-source" whether works in MinPlatform Kabylake.
+
+* 20190416
+
+The BIN Cache "--hash --binary-source --binary-source" cannot works in MinPlatform Kabylake. Reproduce steps:
+
+1. Follow the steps in below link to checkout Kabylake code in workspace: https://github.com/tianocore/edk2-platforms/tree/devel-MinPlatform
+
+2. copy the bld.bat to bld1.bat and append the --hash --binary-destination as below:
+
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>copy bld.bat bld1.bat
+        --- a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld1.bat
+        +++ b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld1.bat
+        @@ -109,7 +109,7 @@ goto BUILD_FLAGS_LOOP
+
+         @if %SILENT_MODE% EQU TRUE goto BldSilent
+
+        -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS%
+        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-destination=C:\steven\BINCACHEDEST
+
+         @if %ERRORLEVEL% NEQ 0 goto BldFail
+         @echo.
+
+3. copy the bld.bat to bld2.bat and append the --hash --binary-destination in bld2.bat as below:
+
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>copy bld.bat bld2.bat
+        --- a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld2.bat
+        +++ b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld2.bat
+        @@ -109,7 +109,7 @@ goto BUILD_FLAGS_LOOP
+
+         @if %SILENT_MODE% EQU TRUE goto BldSilent
+
+        -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS%
+        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-source=C:\steven\BINCACHEDEST
+
+         @if %ERRORLEVEL% NEQ 0 goto BldFail
+         @echo.
+
+4. Clean build with bld1.bat firstly:
+
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld1.bat
+
+5. Clean build with bld2.bat again:
+
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat
+        C:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
+        ... ...
+        Generating FVMICROCODE FV
+        #Return Value = 2
+        GenFfs: ERROR 0001: Error opening file
+          c:\steven\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\X64\MicrocodeUpdates.bin
+
+        ### ['GenFfs', '-t', 'EFI_FV_FILETYPE_RAW', '-g', '197DB236-F856-4924-90F8-CDF12FB875F3', '-o', 'c:\\steven\\Build\\KabylakeOpenBoardPkg\\KabylakeRvp3\\DEBUG_VS2015x86\\FV\\Ffs\\197DB236-F856-4924-90F8-CDF12FB875F3FVMICROCODE\\197DB236-F856-4924-90F8-CDF12FB875F3.ffs', '-i', 'c:\\steven\\Build\\KabylakeOpenBoardPkg\\KabylakeRvp3\\DEBUG_VS2015x86\\X64\\MicrocodeUpdates.bin']
+        build.py...
+         : error 7000: Failed to generate FFS
+        build.py...
+         : error 7000: Failed to execute command
+        - Failed -
