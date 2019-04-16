@@ -485,3 +485,19 @@ All is because of a fdf file limitation that fdf file doesn't support generally 
       }
 
 You can see above file path is very ugly and hardcode the 'OUTPUT' name of temp build folder in fdf file. So, we need support the Macros like $(OUTPUT_DIR),$(DEBUG_DIR),$(BUILD_DIR),$(BIN_DIR),$(FV_DIR) in fdf or even dsc files.
+
+Have submitted the BZ for this issue: https://bugzilla.tianocore.org/show_bug.cgi?id=1723. And anyway, below patch can fix this issue:
+
+        diff --git a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf
+        index dc2a5d7e12..86feef6773 100644
+        --- a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf
+        +++ b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf
+        @@ -210,7 +210,7 @@ READ_LOCK_CAP      = TRUE
+         READ_LOCK_STATUS   = TRUE
+
+         FILE RAW = 197DB236-F856-4924-90F8-CDF12FB875F3 {
+        -  $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/MicrocodeUpdates.bin
+        +  $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/KabylakeSiliconBinPkg/Microcode/MicrocodeUpdates/OUTPUT/MicrocodeUpdates.bin
+         }
+
+         [FV.FvPreMemory]
