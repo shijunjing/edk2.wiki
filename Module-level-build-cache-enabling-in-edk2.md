@@ -448,16 +448,12 @@ If you continue to debug, you will see the the X64/MicrocodeUpdates.bin actually
         EDK_TOOLS_PATH   = d:\project\edk2git\workspace\edk2\basetools
         CONF_PATH        = d:\project\edk2git\workspace\conf
         PYTHON_COMMAND   = py -3
-
-
         Architecture(s)  = IA32 X64
         Build target     = DEBUG
         Toolchain        = VS2015x86
-
         Active Platform          = d:\project\edk2git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3\OpenBoardPkg.dsc
         Active Module            = d:\project\edk2git\workspace\edk2-non-osi\Silicon\Intel\KabylakeSiliconBinPkg\Microcode\MicrocodeUpdates.inf
         Flash Image Definition   = d:\project\edk2git\workspace\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3\OpenBoardPkg.fdf
-
         Processing meta-data ................ done!
         Generating code . done!
         Generating makefile . done!
@@ -465,9 +461,27 @@ If you continue to debug, you will see the the X64/MicrocodeUpdates.bin actually
                 "GenFw" -o d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\X64\KabylakeSiliconBinPkg\Microcode\MicrocodeUpdates\OUTPUT\MicrocodeUpdates.bin -j d:\project\edk2git\workspace\edk2-non-osi\Silicon\Intel\KabylakeSiliconBinPkg\Microcode\mC0406E3_000000A0.mcb  d:\project\edk2git\workspace\edk2-non-osi\Silicon\Intel\KabylakeSiliconBinPkg\Microcode\m80406E8_00000026.mcb  d:\project\edk2git\workspace\edk2-non-osi\Silicon\Intel\KabylakeSiliconBinPkg\Microcode\mC0806E9_00000030.mcb
                 copy /y d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\X64\KabylakeSiliconBinPkg\Microcode\MicrocodeUpdates\OUTPUT\MicrocodeUpdates.bin d:\project\edk2git\workspace\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\X64\MicrocodeUpdates.bin
                 1 file(s) copied.
-
         - Done -
         Build end time: 14:39:16, Apr.16 2019
         Build total time: 00:00:20
 
-You might continue to ask why not let the Kabylake fdf file defines the FV.FvMicrocode
+You might continue to ask why not change the Kabylake fdf file and let the FV.FvMicrocode depende on the OUTPUT\MicrocodeUpdates.bin file in the module output folder? This way can also remove the extra copy action in the build_rule.template:
+
+        [Microcode-Binary-File]
+            <InputFile>
+                *.mcb
+            <ExtraDependency>
+                $(MAKE_FILE)
+            <OutputFile>
+                $(OUTPUT_DIR)(+)$(MODULE_NAME).bin
+            <Command>
+                "$(GENFW)" -o ${dst} -j $(MICROCODE_BINARY_FILES) $(GENFW_FLAGS)
+                -$(CP) ${dst} $(BIN_DIR)(+)$(MODULE_NAME_GUID).bin
+
+All is because of a fdf file limitation that fdf file doesn't support generally specify a path file to module level, like the $(OUTPUT_DIR) in build_rule.template. In this case, the $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/MicrocodeUpdates.bin in fdf has to been changed to like below:
+
+      FILE RAW = 197DB236-F856-4924-90F8-CDF12FB875F3 {
+       $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/KabylakeSiliconBinPkg/Microcode/MicrocodeUpdates/OUTPUT/MicrocodeUpdates.bin
+      }
+
+You can see above file path is very ugly and hardcode the 'OUTPUT' name of build folder in fdf file.
