@@ -484,4 +484,4 @@ All is because of a fdf file limitation that fdf file doesn't support generally 
        $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/KabylakeSiliconBinPkg/Microcode/MicrocodeUpdates/OUTPUT/MicrocodeUpdates.bin
       }
 
-You can see above file path is very ugly and hardcode the 'OUTPUT' name of build folder in fdf file.
+You can see above file path is very ugly and hardcode the 'OUTPUT' name of temp build folder in fdf file. So, we need support the Macros like $(OUTPUT_DIR),$(DEBUG_DIR),$(BUILD_DIR),$(BIN_DIR),$(FV_DIR) in fdf or even dsc files.
