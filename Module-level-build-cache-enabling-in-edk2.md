@@ -501,3 +501,29 @@ Have submitted the BZ for this issue: https://bugzilla.tianocore.org/show_bug.cg
          }
 
          [FV.FvPreMemory]
+
+* 20190417
+
+Test the BIN Cache "--hash --binary-source --binary-source" on MinPlatform Kabylake and WhitleyRp platforms with latest edk2 again to verify below BIN Cache enhancement commits:
+
+        db4d47fd3ae9cb4a80399b7ea4cfd55f1b22d180
+        f2b5e04acad2bac7f11d97871cc68e8a0d312289
+        1b8caf0d87eacc66aba70e8698c7bd1518bb7be1
+        2914e8153dd31a6594862ac6c0c7e7e460737991
+
+The MinPlatform Kabylake still fails with X64\MicrocodeUpdates.bin missing error. The root cause is same as https://bugzilla.tianocore.org/show_bug.cgi?id=1723
+
+      Generating FVMICROCODE FV
+      #Return Value = 2
+      GenFfs: ERROR 0001: Error opening file
+        c:\steven\Build\KabylakeOpenBoardPkg\KabylakeRvp3\DEBUG_VS2015x86\X64\MicrocodeUpdates.bin
+
+      ### ['GenFfs', '-t', 'EFI_FV_FILETYPE_RAW', '-g', '197DB236-F856-4924-90F8-CDF12FB875F3', '-o', 'c:\\steven\\Build\\KabylakeOpenBoardPkg\\KabylakeRvp3\\DEBUG_VS2015x86\\FV\\Ffs\\197DB236-F856-4924-90F8-CDF12FB875F3FVMICROCODE\\197DB236-F856-4924-90F8-CDF12FB875F3.ffs', '-i', 'c:\\steven\\Build\\KabylakeOpenBoardPkg\\KabylakeRvp3\\DEBUG_VS2015x86\\X64\\MicrocodeUpdates.bin']
+
+WhitleyRp can build pass with "--hash --binary-source --binary-source", but the pass looks just because the Bin Cache is always cache miss on WhitleyRp platform, so the Bin Cache doesn't really work in WhitleyRp. It looks there is bug or design issue to block the WhitleyRp increamental build really work, and most modules have to rebuild everytime.
+
+So, let me summary current issues about Bin Cache:
+
+1. Doesn't support cache the platform level built result, and might cause build fail with microcode module file missing in some platform. https://bugzilla.tianocore.org/show_bug.cgi?id=1723
+2. Bin Cache only support to same single platform with single toolcahin with target built files, and cannot save the multipult platform and targets build files together. E.g. WhitleyRp\DEBUG_VS2015x86, KabylakeRvp3\RELEASE_VS2015x86.
+3. It looks there is bug or design issue to block the WhitleyRp increamental build really work, and most modules have to rebuild everytime.
