@@ -347,7 +347,7 @@ And clean build again:
         Build end time: 13:49:45, Apr.10 2019
         Build total time: 00:18:17
 
-* 20190415
+### 20190415
 
 Tried use laptop machine to build Kabylake of MinPlatform: https://github.com/tianocore/edk2-platforms/tree/devel-MinPlatform. But it fails with nasm error:
 
@@ -385,7 +385,7 @@ The BIN Cache "--hash --binary-source --binary-source" cannot works in MinPlatfo
          @if %SILENT_MODE% EQU TRUE goto BldSilent
 
         -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS%
-        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-destination=C:\steven\BINCACHEDEST
+        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-destination=C:\steven\BinCache
 
          @if %ERRORLEVEL% NEQ 0 goto BldFail
          @echo.
@@ -400,7 +400,7 @@ The BIN Cache "--hash --binary-source --binary-source" cannot works in MinPlatfo
          @if %SILENT_MODE% EQU TRUE goto BldSilent
 
         -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS%
-        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-source=C:\steven\BINCACHEDEST
+        +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% --hash --binary-source=C:\steven\BinCache
 
          @if %ERRORLEVEL% NEQ 0 goto BldFail
          @echo.
@@ -502,7 +502,7 @@ Have submitted the BZ for this issue: https://bugzilla.tianocore.org/show_bug.cg
 
          [FV.FvPreMemory]
 
-* 20190417
+### 20190417
 
 Test the BIN Cache "--hash --binary-source --binary-source" on MinPlatform Kabylake and WhitleyRp platforms with latest edk2 again to verify below BIN Cache enhancement commits:
 
@@ -529,9 +529,9 @@ So, let me summary current issues about Bin Cache:
 3. It looks there is bug or design issue to block the WhitleyRp increamental build really work, and most modules have to rebuild everytime, which causes Bin Cache not useful in WhitleyRp.
 4. if the Bin Cache is built by CLANG38 toolchain, the GCC5 toolchain can directly use it as below. I believe this is not correct. --binary-source need check the toolchain info about current cache and cannot share different toolchain built cache for different toolchain. https://bugzilla.tianocore.org/show_bug.cgi?id=1725
 
-* 20190418
+### 20190418
 
-Find a new WhitleyRp build failure. When continue to build DEBUG target after RELEASE target build without clean, the WhitleyRp DEBUG build fails with below error:
+* Find a new WhitleyRp build failure. When continue to build DEBUG target after RELEASE target build without clean, the WhitleyRp DEBUG build fails with below error:
 
         C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
         ... ...
@@ -564,3 +564,50 @@ Find a new WhitleyRp build failure. When continue to build DEBUG target after RE
         04-18 08:23 DEBUG    [cmd=build -D XMLCLI_COMPILE=TRUE -D MAX_SOCKET=4 -D MAX_CORE=64 -D MAX_THREAD=2 -D PCHTARGET=LBG -D CPUTARGET=ICX -D SKUCPU= -D SUB_TARGET= -D DEFINED_PLATFORM_FLAG= -D BUILD_TARGET=DEBUG -D PLATFORM_PKG=ServerPlatformPkg -D SILICON_PKG=ServerSiliconPkg -D SECURITY_PKG=ServerSecurityPkg -D PLATFORM_RESTRICTED_PKG=ServerRestrictedPkg -D PCH_PKG=ServerSiliconPkg/Pch/SouthClusterLbg -D RP_PKG=WhitleyRpPkg -D FSP_PKG=  -t VS2015x86  -a IA32 -a X64 -p C:\steven\edkrepo\WhitleyRp\Intel\WhitleyRpPkg/PlatformPkg.dsc -D BUILD_WITH_LEGACY_STACK=TRUE -D GENERATE_NEWROM_PATH=FALSE  --hash --binary-destination=C:\steven\edkrepo\BinCache -n 5   -D UNIFY_IFWI=FALSE]
         04-18 08:23 DEBUG    	 - FAIL : 334219 ms
 
+* Collect some Bin Cache performance data on KabylakeRvp3 of MinPlatform:
+
+      diff --git a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf 
+      @@ -210,7 +210,7 @@ READ_LOCK_CAP      = TRUE
+       READ_LOCK_STATUS   = TRUE
+
+       FILE RAW = 197DB236-F856-4924-90F8-CDF12FB875F3 {
+      -  $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/MicrocodeUpdates.bin
+      +  $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/X64/KabylakeSiliconBinPkg/Microcode/MicrocodeUpdates/OUTPUT/MicrocodeUpdates.bin^M
+       }
+
+       [FV.FvPreMemory]
+
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld1.bat
+      Build total time: 00:02:59
+
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
+      Build total time: 00:00:34
+
+      Add a useless blank in C:\steven\edk2\MdeModulePkg\Bus\Ata\AtaBusDxe\AtaBus.c
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
+      Build total time: 00:01:17
+
+      Revert the AtaBus.c and add a useless blank in C:\steven\edk2-platforms\Platform\Intel\MinPlatformPkg\PlatformInit\PlatformInitDxe\PlatformInitDxe.c
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
+      Build total time: 00:01:17
+
+      Add a useless blank in both above AtaBus.c and PlatformInitDxe.c
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>cln.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>GitEdk2MinKabylake.bat
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
+      c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
+      Build total time: 00:01:17
