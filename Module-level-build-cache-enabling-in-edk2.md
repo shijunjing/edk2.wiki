@@ -611,3 +611,5 @@ So, let me summary current issues about Bin Cache:
       c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>prep.bat r
       c:\steven\edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3>bld2.bat
       Build total time: 00:01:17
+
+You can see current Bin Cache doesn't cache the library modules build results, so any module change will trigger all the dependency libries rebuild again, which cost more than 1/3th build time! This is the monolithic issue in current Bin Cache design. Make Cache will help to address this issue.
