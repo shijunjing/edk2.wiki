@@ -533,6 +533,10 @@ So, let me summary current issues about Bin Cache:
 
 Find a new WhitleyRp build failure. When continue to build DEBUG target after RELEASE target build without clean, the WhitleyRp DEBUG build fails with below error:
 
+        C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b RELEASE -t VS15
+        ... ...
+        C:\steven\edkrepo\WhitleyRp\Intel>WhitleyRpPkg\PlatformBIOSBuild.py -c ICX -b DEBUG -t VS15
+        ... ...
         04-18 08:20 DEBUG    ProcessorStartup.inc:246: error: unable to hash file ProcessorStartup.inc. Debug information may be unavailable.
         04-18 08:20 DEBUG    
         04-18 08:20 DEBUG    NMAKE : fatal error U1077: 'C:\NASM\nasm.EXE' : return code '0x1'
