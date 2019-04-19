@@ -615,3 +615,7 @@ This build fail seems not related to the Bin Cache. I edkrepo sync --override th
       Build total time: 00:01:17
 
 You can see current Bin Cache doesn't cache the library modules build results, so any module change will trigger all the dependency libries rebuild again, which cost (00:01:17 - 00:00:34)/00:02:59 = ~25% build time! This is the monolithic issue in current Bin Cache design. Make Cache will help to address this issue.
+
+### 20190419
+
+Next is try to depoly the Bin Cache in SSG Core CI firstly. The Bin Cache usage model in CI is like this: The daily build server build the cache in a central cache share folder and other build agents map the central cache share folder in local as read only.
