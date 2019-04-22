@@ -620,10 +620,11 @@ You can see current Bin Cache doesn't cache the library modules build results, s
 
 * Next is try to deploy the Bin Cache in SSG Core CI firstly. The Bin Cache usage model in CI is like this: 
 1. The daily build server will build and update all platforms/targets build cache once a day and store them in a central build cache share folder. The single central share folder contain different platform in different subfolders, e.g. BinCache\WhitleyRp\DEBUG_VS2015x86, BinCache\KabylakeRvp3\RELEASE_VS2015x86
-2. The build agents will retrieve the new version build cache (all share folder content) in idle time.
-3. The daily build server and build agents should have exactly same build workspace path.
-4. The build cache share folder is read only for build agents.
-5. The build agents will build with “--binary-source” to consume the build cache in local by default.
+2. The build agents will retrieve the new version build cache (all share folder content) to replace the old build cache in idle time. 
+3. Both the central build cache share folder and build agents only keep one version build cache, and not backup the old version build cache to save disk size. New build cache always have more possiblity to cache hit than old one in such daily manner.
+4. The daily build server and build agents should have exactly same build workspace path.
+5. The build cache share folder is read only for build agents.
+6. The build agents will build with “--binary-source” to consume the build cache in local by default.
 
 * Bin Cache database should be read only for --binary-source usage
 
