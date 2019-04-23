@@ -630,3 +630,11 @@ You can see current Bin Cache doesn't cache the library modules build results, s
 
 Find another issue which is important to ensure the Bin Cache can be trusted for CI build agents. I find the build with --binary-source will fail if set the Cache database as read only. I think Bin Cache database should be read only for --binary-source usage and make sure the build agent, who consume the cache, will not pollute the cache. I’ve submit a BZ for this issue:  https://bugzilla.tianocore.org/show_bug.cgi?id=1732 
 
+### 20190422
+
+Continue to debug the issue of https://bugzilla.tianocore.org/show_bug.cgi?id=1732
+what is happening is that the file is being copied successfully and *maintaining* the read only attribute, and then a later, second copy attempt fails because the file already exists as read-only. If the cache file multiple copies is hard to avoid, I’m fine to not use read only as the cache file permission.
+
+### 20190423
+
+Raise new issue that Binary Cache should update the recovered file’s creation and modification times to the current time: https://bugzilla.tianocore.org/show_bug.cgi?id=1742
