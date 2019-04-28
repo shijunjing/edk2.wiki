@@ -566,6 +566,13 @@ So, let me summary current issues about Bin Cache:
 
 This build fail seems not related to the Bin Cache. I edkrepo sync --override the latest clean WhitleyRp, but the DEBUG build still fails.
 
+OK. above build failure is related the nasm version and the latest version nasm can pass the build:
+
+      c:\nasm>nasm.exe -v
+      NASM version 2.14.02 compiled on Dec 26 2018
+
+
+
 * Collect some Bin Cache performance data on KabylakeRvp3 of MinPlatform:
 
       diff --git a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/OpenBoardPkg.fdf 
