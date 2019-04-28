@@ -650,7 +650,19 @@ Raise new issue that Binary Cache should update the recovered file’s creation 
 
 Verify the Binary cache can work well in PurleyOpenBoardPkg, and doesn't have the KabylakeOpenBoardPkg microcode issue in https://bugzilla.tianocore.org/show_bug.cgi?id=1723. Because the microcode file type of PurleyOpenBoardPkg is .inc but the KabylakeOpenBoardPkg is .mcb. So, add the suggestion in the BZ 1723 comment to enhance the BaseTool AutoGen to add .mcb as binary type which can fix the KabylakeOpenBoardPkg microcode issue.
 
+PurleyOpenBoardPkg binary cache testing steps:
+
     D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus>GitEdk2MinMtOlympus.bat
     D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus>bld1.bat
     D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus>rmdir D:\Project\Edk2Git\workspace\Build /s /q
     D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus>bld2.bat
+
+ClevoOpenBoardPkg binary cache testing steps:
+
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>GitEdk2Clevo.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>prep.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>bld1.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>cln.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>GitEdk2Clevo.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>prep.bat
+    D:\Project\Edk2Git\workspace\edk2-platforms\Platform\Intel\ClevoOpenBoardPkg\N1xxWU>bld2.bat
