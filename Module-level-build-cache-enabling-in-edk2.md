@@ -645,3 +645,7 @@ what is happening is that the file is being copied successfully and *maintaining
 ### 20190423
 
 Raise new issue that Binary Cache should update the recovered file’s creation and modification times to the current time: https://bugzilla.tianocore.org/show_bug.cgi?id=1742
+
+### 20190428
+
+Verify the Binary cache can work well in PurleyOpenBoardPkg, and doesn't have the KabylakeOpenBoardPkg microcode issue in https://bugzilla.tianocore.org/show_bug.cgi?id=1723. Because the microcode file type of PurleyOpenBoardPkg is .inc but the KabylakeOpenBoardPkg is .mcb. So, add the suggestion in the BZ 1723 comment to enhance the BaseTool AutoGen to add .mcb as binary type which can fix the KabylakeOpenBoardPkg microcode issue.
