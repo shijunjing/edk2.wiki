@@ -670,3 +670,19 @@ ClevoOpenBoardPkg binary cache testing steps:
 ### 20190506
 
 Invesitgate how to extend the binary cache to support library cache. The library cache missing issue is the major gap for current binary cache, and have 25% extra time cost when rebuild the all module dependency libraries if cache miss happen.  See 20190418 working notes. The library cache is also the major difference between current Binary cache and Make Cache. So we can add library cache support from Make cache into the binary cache then don't need a seperated Make cache.
+
+BaseTools\Source\Python\AutoGen\AutoGen.py
+
+    def CopyModuleToCache(self):
+        ...
+        if not self.IsLibrary:
+            ModuleFile = path.join(self.OutputDir, self.Name + '.inf')
+            if os.path.exists(ModuleFile):
+                shutil.copy2(ModuleFile, FileDir)
+        if not self.OutputFile:
+            Ma = self.BuildDatabase[self.MetaFile, self.Arch, self.BuildTarget, self.ToolChain]
+            self.OutputFile = Ma.Binaries
+        if self.OutputFile:
+            ...
+
+Current CopyModuleToCache implmentation doesn't support to save the .lib as cache because the library module Ma.Binaries is empty. Unlike the driver module, BaseTool doesn't define what're the output binaries for a libary module.
