@@ -685,4 +685,4 @@ BaseTools\Source\Python\AutoGen\AutoGen.py
         if self.OutputFile:
             ...
 
-Current CopyModuleToCache implmentation doesn't support to save the .lib as cache because the library module Ma.Binaries is empty. Unlike the driver module, BaseTool doesn't define what're the output binaries for a libary module.
+Current CopyModuleToCache implmentation doesn't support to save the .lib as cache because the library module Ma.Binaries in above code is empty. Unlike the driver module, BaseTool doesn't define what're the output binaries for a libary module.
