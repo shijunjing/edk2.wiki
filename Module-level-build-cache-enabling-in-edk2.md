@@ -700,8 +700,7 @@ Add below patch to extend the binary cache to save library .lib file as cache
       +            OutputDir = self.OutputDir.replace('\\', '/').strip('/')
       +            DebugDir = self.DebugDir.replace('\\', '/').strip('/')
       +            for Item in self.CodaTargetList:
-      +                File = Item.Target.Path.replace('\\', '/').strip('/').replace(DebugDir, '').replace(OutputDir, '').stri
-      p('/')
+      +                File = Item.Target.Path.replace('\\', '/').strip('/').replace(DebugDir, '').replace(OutputDir, '').strip('/')
       +                self.OutputFile.add(File)
                if not self.OutputFile:
                    Ma = self.BuildDatabase[self.MetaFile, self.Arch, self.BuildTarget, self.ToolChain]
