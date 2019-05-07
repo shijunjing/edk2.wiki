@@ -686,3 +686,23 @@ BaseTools\Source\Python\AutoGen\AutoGen.py
             ...
 
 Current CopyModuleToCache implmentation doesn't support to save the .lib as cache because the library module Ma.Binaries in above code is empty. Unlike the driver module, BaseTool doesn't define what're the output binaries for a libary module.
+
+### 20190507
+Add below patch to extend the binary cache to save library .lib file as cache
+
+      diff --git a/BaseTools/Source/Python/AutoGen/AutoGen.py b/BaseTools/Source/Python/AutoGen/AutoGen.py
+      index 31721a6f9f..e006a1c5ac 100644
+      @@ -3906,6 +3908,12 @@ class ModuleAutoGen(AutoGen):
+                   ModuleFile = path.join(self.OutputDir, self.Name + '.inf')
+                   if os.path.exists(ModuleFile):
+                       shutil.copy2(ModuleFile, FileDir)
+      +        else:
+      +            OutputDir = self.OutputDir.replace('\\', '/').strip('/')
+      +            DebugDir = self.DebugDir.replace('\\', '/').strip('/')
+      +            for Item in self.CodaTargetList:
+      +                File = Item.Target.Path.replace('\\', '/').strip('/').replace(DebugDir, '').replace(OutputDir, '').stri
+      p('/')
+      +                self.OutputFile.add(File)
+               if not self.OutputFile:
+                   Ma = self.BuildDatabase[self.MetaFile, self.Arch, self.BuildTarget, self.ToolChain]
+                   self.OutputFile = Ma.Binaries
