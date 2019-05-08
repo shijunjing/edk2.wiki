@@ -838,3 +838,10 @@ edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus\prebuild.bat
      @REM PSYS == FIX0
     (END)
 
+For KabylakeOpenBoardPkg and PurleyOpenBoardPkg bld.bat, I’ve submitted BZs as below to update them to support Binary Cache. The reference patch already in the BZ comments. 
+
+Extend options in the Kabylake build bld.bat file to support Binary Cache 
+https://bugzilla.tianocore.org/show_bug.cgi?id=1784
+
+Extend options in the Purley build bld.bat file to support Binary Cache
+https://bugzilla.tianocore.org/show_bug.cgi?id=1785
