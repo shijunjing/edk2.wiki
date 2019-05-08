@@ -705,3 +705,136 @@ Add below patch to extend the binary cache to save library .lib file as cache
                if not self.OutputFile:
                    Ma = self.BuildDatabase[self.MetaFile, self.Arch, self.BuildTarget, self.ToolChain]
                    self.OutputFile = Ma.Binaries
+
+### 20190508
+
+For the Binary Cache deployment on EDK2 CI, some platforms need to update the platform build batch file (e.g. PurleyOpenBoardPkg and KabylakeOpenBoardPkg  bld.bat). Below are the update reference:
+
+edk2-platforms\Platform\Intel\KabylakeOpenBoardPkg\KabylakeRvp3\bld.bat
+
+    diff --git a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld.bat b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld.bat
+    index e0ad5eefdc..f9a12d565a 100644
+    --- a/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld.bat
+    +++ b/Platform/Intel/KabylakeOpenBoardPkg/KabylakeRvp3/bld.bat
+    @@ -68,6 +68,11 @@ copy /y /b %WORKSPACE_FSP_BIN%\KabylakeFspBinPkg\Fsp_Rebased_S.fd+%WORKSPACE_FSP
+     @SET REBUILD_MODE=
+     @SET BUILD_ROM_ONLY=
+
+    +@if not defined BINARY_CACHE_PATH (
+    +  echo Info: BINARY_CACHE_PATH is empty, use BinCache as default
+    +  SET BINARY_CACHE_PATH=BinCache
+    +)
+    +
+     :: Loop through arguements until all are processed
+
+     :BUILD_FLAGS_LOOP
+    @@ -93,6 +98,20 @@ copy /y /b %WORKSPACE_FSP_BIN%\KabylakeFspBinPkg\Fsp_Rebased_S.fd+%WORKSPACE_FSP
+       shift
+       goto BUILD_FLAGS_LOOP
+     )
+    +
+    +@if "%~1" == "cache-produce" (
+    +  SET BINARY_CACHE_CMD_LINE= --hash --binary-destination=%BINARY_CACHE_PATH%
+    +  shift
+    +  goto BUILD_FLAGS_LOOP
+    +)
+    +
+    +@if "%~1" == "cache-consume" (
+    +  SET BINARY_CACHE_CMD_LINE= --hash --binary-source=%BINARY_CACHE_PATH%
+    +  shift
+    +  goto BUILD_FLAGS_LOOP
+    +)
+    +
+    +
+     :: Unknown build flag.
+     shift
+     goto BUILD_FLAGS_LOOP
+    @@ -105,11 +124,12 @@ goto BUILD_FLAGS_LOOP
+     @echo    SILENT_MODE = %SILENT_MODE%
+     @echo    REBUILD_MODE = %REBUILD_MODE%
+     @echo    BUILD_ROM_ONLY = %BUILD_ROM_ONLY%
+    +@echo    BINARY_CACHE_CMD_LINE = %BINARY_CACHE_CMD_LINE%
+     @echo.
+
+     @if %SILENT_MODE% EQU TRUE goto BldSilent
+
+    -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS%
+    +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% %BINARY_CACHE_CMD_LINE%
+
+     @if %ERRORLEVEL% NEQ 0 goto BldFail
+     @echo.
+    @@ -128,7 +148,7 @@ call %WORKSPACE_PLATFORM%\%PROJECT%\postbuild.bat %BUILD_ROM_ONLY%
+     @echo ************************************************************************ >> Build.log
+     @echo. >> Build.log
+
+    -call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% 1>>Build.log 2>&1
+    +call build -n %NUMBER_OF_PROCESSORS% %REBUILD_MODE% %EXT_BUILD_FLAGS% %BINARY_CACHE_CMD_LINE% 1>>Build.log 2>&1
+
+     @if %ERRORLEVEL% NEQ 0 goto BldFail
+     @echo. >> Build.log
+
+edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus\bld.bat
+
+    diff --git a/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/bld.bat b/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/bld.bat
+    index a66d19e66e..eda749af36 100644
+    --- a/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/bld.bat
+    +++ b/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/bld.bat
+    @@ -16,6 +16,11 @@ REM Run setlocal to take a snapshot of the environment variables.  endlocal is c
+     setlocal
+     set SCRIPT_ERROR=0
+
+    +@if not defined BINARY_CACHE_PATH (
+    +  echo Info: BINARY_CACHE_PATH is empty, use BinCache as default
+    +  SET BINARY_CACHE_PATH=BinCache
+    +)
+    +
+     REM ---- Do NOT use :: for comments Inside of code blocks() ----
+
+     ::**********************************************************************
+    @@ -34,6 +39,15 @@ if /I "%1"=="clean" (
+       goto :EOF
+     )
+
+    +if /I "%1"=="cache-produce" (
+    +  set BINARY_CACHE_CMD_LINE= --hash --binary-destination=%BINARY_CACHE_PATH%
+    +)
+    +
+    +if /I "%1"=="cache-consume" (
+    +  set BINARY_CACHE_CMD_LINE= --hash --binary-source=%BINARY_CACHE_PATH%
+    +)
+    +
+    +
+     shift
+     GOTO :parseCmdLine
+
+    @@ -92,8 +106,8 @@ echo                          Build Start
+     echo.
+     echo --------------------------------------------------------------------
+     echo.
+    -echo build %BUILD_CMD_LINE% --log=%BUILD_LOG% %BUILD_REPORT_FLAGS%
+    -call build %BUILD_CMD_LINE% --log=%BUILD_LOG% %BUILD_REPORT_FLAGS%
+    +echo build %BUILD_CMD_LINE% --log=%BUILD_LOG% %BUILD_REPORT_FLAGS% %BINARY_CACHE_CMD_LINE%
+    +call build %BUILD_CMD_LINE% --log=%BUILD_LOG% %BUILD_REPORT_FLAGS% %BINARY_CACHE_CMD_LINE%
+     echo --------------------------------------------------------------------
+     echo.
+     echo                          Build End
+
+edk2-platforms\Platform\Intel\PurleyOpenBoardPkg\BoardMtOlympus\prebuild.bat
+
+    diff --git a/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/prebuild.bat b/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/prebuild.bat
+    index 81a9634d51..880e6417ac 100644
+    --- a/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/prebuild.bat
+    +++ b/Platform/Intel/PurleyOpenBoardPkg/BoardMtOlympus/prebuild.bat
+    @@ -188,8 +188,8 @@ set PRE_BUILD_CMD_LINE=%BUILD_CMD_LINE% -D MAX_SOCKET=%MAX_SOCKET%
+     set PRE_BUILD_LOG=%WORKSPACE%\Build\prebuild.log
+     set PRE_BUILD_REPORT=%WORKSPACE%\Build\preBuildReport.txt
+
+    -echo build %PRE_BUILD_CMD_LINE% -m %BOARD_PKG%\Acpi\BoardAcpiDxe\Dsdt.inf -y %PRE_BUILD_REPORT% --log=%PRE_BUILD_LOG%
+    -call build %PRE_BUILD_CMD_LINE% -m %BOARD_PKG%\Acpi\BoardAcpiDxe\Dsdt.inf -y %PRE_BUILD_REPORT% --log=%PRE_BUILD_LOG%
+    +echo build %PRE_BUILD_CMD_LINE% -m %BOARD_PKG%\Acpi\BoardAcpiDxe\Dsdt.inf -y %PRE_BUILD_REPORT% --log=%PRE_BUILD_LOG% %BINARY_CACHE_CMD_LINE%
+    +call build %PRE_BUILD_CMD_LINE% -m %BOARD_PKG%\Acpi\BoardAcpiDxe\Dsdt.inf -y %PRE_BUILD_REPORT% --log=%PRE_BUILD_LOG% %BINARY_CACHE_CMD_LINE%
+     if %ERRORLEVEL% NEQ 0 EXIT /b %ERRORLEVEL%
+
+     @REM PSYS == FIX0
+    (END)
+
