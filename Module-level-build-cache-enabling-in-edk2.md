@@ -845,3 +845,13 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1784
 
 Extend options in the Purley build bld.bat file to support Binary Cache
 https://bugzilla.tianocore.org/show_bug.cgi?id=1785
+
+### 20190509
+
+How to send patch serial to edk2 devel mail list:
+Open the git bash, then git send-email *.patch --to … --cc
+
+    jshi19@jshi19-MOBL MINGW64 /d/Project/Edk2Git/workspace/edk2-platforms/New folder (devel-MinPlatform-checkin)
+    $ git send-email *.patch --to devel@edk2.groups.io --cc chasel.chiu@intel.com --cc shifei.a.lu@intel.com --cc liming.gao@intel.com --cc dandan.bi@intel.com --cc michael.a.kubacki@intel.com
+
+![https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/git-send-email.jpg](https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/git-send-email.jpg)
