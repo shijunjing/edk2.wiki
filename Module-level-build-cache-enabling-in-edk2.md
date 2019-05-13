@@ -855,3 +855,39 @@ Open the git bash, then git send-email *.patch --to … --cc
     $ git send-email *.patch --to devel@edk2.groups.io --cc chasel.chiu@intel.com --cc shifei.a.lu@intel.com --cc liming.gao@intel.com --cc dandan.bi@intel.com --cc michael.a.kubacki@intel.com
 
 ![https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/git-send-email.jpg](https://github.com/shijunjing/WikiDoc/blob/master/BuildCache/git-send-email.jpg)
+
+### 20190513
+
+Continue working on extending the binary cache to support library cache：https://bugzilla.tianocore.org/show_bug.cgi?id=1797
+
+Current problem is the cached .lib file is recovered before the library module AutoGen.h/AutoGen.c and makefile creation. So, even though fix the BZ 1742 issue (https://bugzilla.tianocore.org/show_bug.cgi?id=1742), the makefile time stamp is still always newer than the .lib file, which cause make will rebuild all the library files. In below code, the .lib is recovered in Ma.CanSkipbyHash(), but later on the library module makefile is created in Ma.CreateMakeFile(True), which cause the makefile timestamp is always newer than .lib file.
+
+    for Module in Pa.Platform.Modules:
+        if self.ModuleFile.Dir == Module.Dir and self.ModuleFile.Name == Module.Name:
+            Ma = ModuleAutoGen(Wa, Module, BuildTarget, ToolChain, Arch, self.PlatformFile)
+            if Ma is None:
+                continue
+            MaList.append(Ma)
+            if Ma.CanSkipbyHash():    # recovery the .lib files
+                self.HashSkipModules.append(Ma)
+                continue
+            # Not to auto-gen for targets 'clean', 'cleanlib', 'cleanall', 'run', 'fds'
+            if self.Target not in ['clean', 'cleanlib', 'cleanall', 'run', 'fds']:
+                # for target which must generate AutoGen code and makefile
+                if not self.SkipAutoGen or self.Target == 'genc':
+                    self.Progress.Start("Generating code")
+                    Ma.CreateCodeFile(True)
+                    self.Progress.Stop("done!")
+                if self.Target == "genc":
+                    return True
+                if not self.SkipAutoGen or self.Target == 'genmake':
+                    self.Progress.Start("Generating makefile")
+                    if CmdListDict and self.Fdf and (Module.File, Arch) in CmdListDict:
+                        Ma.CreateMakeFile(True, CmdListDict[Module.File, Arch])
+                        del CmdListDict[Module.File, Arch]
+                    else:
+                        Ma.CreateMakeFile(True)
+                    self.Progress.Stop("done!")
+                if self.Target == "genmake":
+                    return True
+            self.BuildModules.append(Ma)
