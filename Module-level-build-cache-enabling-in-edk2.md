@@ -877,3 +877,10 @@ BaseTools\Source\Python\build\build.py:
                 Ma.CreateCodeFile(True) # create the AutoGen.h/AutoGen.c
                 ...
                 Ma.CreateMakeFile(True) # create the makefile
+
+### 20190515
+
+Work on the below BZ 1806, and figure out a solution, see the BZ comment.
+
+Different platform caches might overlay each other inside Binary Cache database if they use same platform name
+https://bugzilla.tianocore.org/show_bug.cgi?id=1806
