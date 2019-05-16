@@ -887,8 +887,16 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1806
 
 ### 20190516
 
-Figure out a library cache solution and attach the patch in below BZ:
+* Figure out a library cache solution and attach the patch in below BZ:
 
 Extend the binary cache to support library cache
 https://bugzilla.tianocore.org/show_bug.cgi?id=1797
+
+* If the pip is not in the path env variable, use the complete pip path in python scripts folder:
+
+      C:\Users\sys_tianobui\Desktop\Test\iafw-cr-tools>pip
+      'pip' is not recognized as an internal or external command,
+      operable program or batch file.
+
+      C:\Users\sys_tianobui\Desktop\Test\iafw-cr-tools>C:\Python27\Scripts\pip install requests
 
