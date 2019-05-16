@@ -884,3 +884,11 @@ Work on the below BZ 1806, and figure out a solution, see the BZ comment.
 
 Different platform caches might overlay each other inside Binary Cache database if they use same platform name
 https://bugzilla.tianocore.org/show_bug.cgi?id=1806
+
+### 20190516
+
+Figure out a library cache solution and attach the patch in below BZ:
+
+Extend the binary cache to support library cache
+https://bugzilla.tianocore.org/show_bug.cgi?id=1797
+
