@@ -5,3 +5,4 @@
 
 ### Feature Scattering and Feature location
 * TSE'18, A Study of Feature Scattering in the Linux Kernel: https://ieeexplore.ieee.org/abstract/document/8565973/
+* ICSE'18, Multi-view editing of software product lines with PEoPL: https://dl.acm.org/citation.cfm?id=3183499
