@@ -1,33 +1,36 @@
+### Current usage
 Get the infcheck_llvm70.tgz from Shi Steven firstly, then build as below steps in Ubuntu18.04. If you have different version Linux, please ensure you use the Binutils ld 2.3x as default linker.
-$ ld -v
-GNU ld (GNU Binutils for Ubuntu) 2.30
+
+     $ ld -v
+     GNU ld (GNU Binutils for Ubuntu) 2.30
 
 Below use the NetworkPkg as example, you can change it to your interested Pkg.
-$ git clone https://github.com/shijunjing/edk2.git edk2-fork
-$ git checkout infcheck
-$ tar -xvf infcheck_llvm70.tgz
-$ export CLANGTOOL38_BIN=~/wksp_efi/infcheck_llvm70/bin/
-$ rm Conf/tools_def.txt
-$ rm Conf/target.txt
-$ rm Conf/build_rule.txt
-$ make -C BaseTools/ clean
-$ make -C BaseTools/
-$ build -p NetworkPkg/NetworkPkg.dsc -t CLANGTOOL38  -a X64 -b NOOPT -n 5  -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE  modules
+
+    $ git clone https://github.com/shijunjing/edk2.git edk2-fork
+    $ git checkout infcheck
+    $ tar -xvf infcheck_llvm70.tgz
+    $ export CLANGTOOL38_BIN=~/wksp_efi/infcheck_llvm70/bin/
+    $ rm Conf/tools_def.txt
+    $ rm Conf/target.txt
+    $ rm Conf/build_rule.txt
+    $ make -C BaseTools/ clean
+    $ make -C BaseTools/
+    $ build -p NetworkPkg/NetworkPkg.dsc -t CLANGTOOL38  -a X64 -b NOOPT -n 5  -DNETWORK_IP6_ENABLE=TRUE -DHTTP_BOOT_ENABLE=TRUE  modules
 
 The check report is in Pkg build arch folder. E.g. For NetworkPkg, its report is Build/NetworkPkg/NOOPT_CLANGTOOL38/X64/inflog.txt. And its content is like below:
 
-Unused global variable in file: NetworkPkg/Dhcp6Dxe/Dhcp6Impl.c
-malldhcpserversaddress, line 25
+    Unused global variable in file: NetworkPkg/Dhcp6Dxe/Dhcp6Impl.c
+    malldhcpserversaddress, line 25
 
-Unused global variable in file: NetworkPkg/Application/IpsecConfig/IpSecConfig.c
-mstringipsechelptokenid, line 31
+    Unused global variable in file: NetworkPkg/Application/IpsecConfig/IpSecConfig.c
+    mstringipsechelptokenid, line 31
 
-Unused global variable in file: NetworkPkg/Application/VConfig/VConfig.c
-mstringvconfighelptokenid, line 32
+    Unused global variable in file: NetworkPkg/Application/VConfig/VConfig.c
+    mstringvconfighelptokenid, line 32
 
-Unused global variable in file: NetworkPkg/IScsiDxe/IScsiConfig.c
-mnumberofiscsidevices, line 19
-miscsidevicelistupdated, line 18
+    Unused global variable in file: NetworkPkg/IScsiDxe/IScsiConfig.c
+    mnumberofiscsidevices, line 19
+    miscsidevicelistupdated, line 18
 
 
 
