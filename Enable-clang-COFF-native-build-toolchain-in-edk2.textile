@@ -382,4 +382,4 @@ LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f8
 
 * 20190521
 
-Andrew's suggestion: https://edk2.groups.io/g/devel/message/41091
+Andrew's suggestion: "https://edk2.groups.io/g/devel/message/41091":https://edk2.groups.io/g/devel/message/41091
