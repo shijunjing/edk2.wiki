@@ -913,3 +913,7 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1797
       C:\Users\sys_tianobui\Desktop\Test\iafw-cr-tools>c:\Python27\python.exe TCscripts\server\build\uploadBinaryCache.py ...
       Cache Folder Path: C:\TCWork\5b265536bf756d85\Edk2\BinCache
       Zip File Name: 2019-05-16_072646_BinCache
+
+### 20190521
+
+Deploy the build cache in edk2 CI: https://soco.intel.com/blogs/jshi19sBlog/2019/05/21/enable-build-cache-in-edk2-ci
