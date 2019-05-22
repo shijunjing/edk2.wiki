@@ -917,3 +917,7 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1797
 ### 20190521
 
 Deploy the build cache in edk2 CI: https://soco.intel.com/blogs/jshi19sBlog/2019/05/21/enable-build-cache-in-edk2-ci
+
+### 20190522
+
+The cache upload and download can succeed with same cache zip file, see 20190522 working note: https://soco.intel.com/blogs/jshi19sBlog/2019/05/21/enable-build-cache-in-edk2-ci
