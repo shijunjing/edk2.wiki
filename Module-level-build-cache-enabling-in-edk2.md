@@ -921,3 +921,13 @@ Deploy the build cache in edk2 CI: https://soco.intel.com/blogs/jshi19sBlog/2019
 ### 20190522
 
 The cache upload and download can succeed with same cache zip file, see 20190522 working note: https://soco.intel.com/blogs/jshi19sBlog/2019/05/21/enable-build-cache-in-edk2-ci
+
+### 20190528
+
+Sent patches for BZ 1797, 1742 and 1788:
+
+[edk2-devel] [PATCH] BaseTools:Extend the binary cache to support library cache: https://edk2.groups.io/g/devel/topic/patch_basetools_extend_the/31819658?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31819658
+
+[edk2-devel] [PATCH] BaseTools:Update binary cache restore time to current time: https://edk2.groups.io/g/devel/topic/patch_basetools_update/31819590?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31819590
+
+[edk2-devel] [PATCH] BaseTools:Fix the library dependency missing in Binary Cache: https://edk2.groups.io/g/devel/topic/patch_basetools_fix_the/31819545?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31819545
