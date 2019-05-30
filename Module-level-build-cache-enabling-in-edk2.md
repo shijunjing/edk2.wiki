@@ -931,3 +931,7 @@ Sent patches for BZ 1797, 1742 and 1788:
 [edk2-devel] [PATCH] BaseTools:Update binary cache restore time to current time: https://edk2.groups.io/g/devel/topic/patch_basetools_update/31819590?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31819590
 
 [edk2-devel] [PATCH] BaseTools:Fix the library dependency missing in Binary Cache: https://edk2.groups.io/g/devel/topic/patch_basetools_fix_the/31819545?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31819545
+
+### 20190530
+
+Minimum Platform new URL in edk2: https://github.com/tianocore/edk2-platforms/tree/master/Platform/Intel
