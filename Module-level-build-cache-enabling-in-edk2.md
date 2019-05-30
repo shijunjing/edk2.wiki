@@ -934,4 +934,8 @@ Sent patches for BZ 1797, 1742 and 1788:
 
 ### 20190530
 
-Minimum Platform new URL in edk2: https://github.com/tianocore/edk2-platforms/tree/master/Platform/Intel
+Minimum Platform new URL in edk2:
+https://github.com/tianocore/edk2-platforms/tree/master/Platform/Intel
+
+[PATCH v3 1/1] BaseTools:Extend the binary cache to support library cache:
+https://edk2.groups.io/g/devel/topic/patch_v3_1_1/31843505?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31843505
