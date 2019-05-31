@@ -1,4 +1,24 @@
-### Clang build:
+### Clang directly Install and build edk2:
+```
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ clang --version
+clang version 6.0.0-1ubuntu2 (tags/RELEASE_600/final)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+```
+Then build OVMF:
+```
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ rm Conf/tools_def.txt
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ rm Conf/target.txt
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ rm Conf/build_rule.txt
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ source edksetup.sh
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ make -C BaseTools/ clean
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ make -C BaseTools/
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
+```
+
+### Customized clang build:
 1. Build release version LLVM/Clang with GCC
 ```
 $ git clone  https://github.com/llvm-project/llvm.git
@@ -32,7 +52,7 @@ $ ../binutils-2.31/configure --enable-gold --enable-plugins --disable-werror --p
 $ make -j 4
 $ sudo make install
 ```
-### Build edk2 with Clang
+### Build edk2 with customized clang
 ```
 $ export EDK_TOOLS_PATH=$(pwd)/BaseTools
 $ export CONF_PATH=$(pwd)/Conf
@@ -47,11 +67,3 @@ $ make -C BaseTools
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
 ```
 
-
-### Clang direction Installations:
-```
-jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
-jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ whereis clang
-clang: /usr/bin/clang /usr/lib/clang /usr/include/clang /usr/share/man/man1/clang.1.gz
-```
-Need copy a LLVMgold.so 
