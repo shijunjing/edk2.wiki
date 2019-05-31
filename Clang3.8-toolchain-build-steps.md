@@ -54,3 +54,4 @@ jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ whereis clang
 clang: /usr/bin/clang /usr/lib/clang /usr/include/clang /usr/share/man/man1/clang.1.gz
 ```
+Need copy a LLVMgold.so 
