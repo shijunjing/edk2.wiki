@@ -1,6 +1,6 @@
 ### Clang directly Install, build edk2 ovmf and run on Qemu:
 ```
-jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang llvm
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ clang --version
 clang version 6.0.0-1ubuntu2 (tags/RELEASE_600/final)
 Target: x86_64-pc-linux-gnu
