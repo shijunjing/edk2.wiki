@@ -1,0 +1,56 @@
+### Clang build:
+1. Build release version LLVM/Clang with GCC
+```
+$ git clone  https://github.com/llvm-project/llvm.git
+$ git checkout release_70
+$ cd ~/llvm/tools/
+$ git clone https://github.com/llvm-mirror/clang.git
+$ git checkout release_70
+$ cd ~/llvm/projects/
+$ git clone https://github.com/llvm-mirror/compiler-rt.git
+$ git checkout release_70
+$ cd ~
+$ wget https://ftp.gnu.org/gnu/binutils/binutils-2.31.tar.gz
+$ tar -xvf binutils-2.31.tar.gz
+$ mkdir llvmreleasebuild
+$ cd llvmreleasebuild
+$ cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_CXX_COMPILER="/usr/bin/g++" -DCMAKE_C_COMPILER="/usr/bin/gcc" -DLLVM_OPTIMIZED_TABLEGEN=ON -DLLVM_BINUTILS_INCDIR=/home/jshi19/binutils-2.31/include -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP
+$ make -j 4
+```
+2. If you want, you can build and install GNU Binutils 2.31 as below steps in Ubuntu:
+```
+$sudo apt-get install bison
+$sudo apt-get install flex
+```
+Install other necessary binutils build tools if missing
+```
+$ wget https://ftp.gnu.org/gnu/binutils/binutils-2.31.tar.gz
+$ tar -xvf binutils-2.31.tar.gz
+$ mkdir binutils-2.31build
+$ cd binutils-2.31build
+$ ../binutils-2.31/configure --enable-gold --enable-plugins --disable-werror --prefix=/usr
+$ make -j 4
+$ sudo make install
+```
+### Build edk2 with Clang
+```
+$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
+$ export CONF_PATH=$(pwd)/Conf
+$ export CLANG38_BIN=path/to/your/clang/bin
+(e.g. export CLANG38_BIN=/home/jshi19/llvm/releaseinstall/bin/ )
+$ rm Conf/build_rule.txt
+$ rm Conf/target.txt
+$ rm Conf/tools_def.txt
+$ source edksetup.sh
+$ make -C BaseTools/ clean
+$ make -C BaseTools
+$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
+```
+
+
+### Clang direction Installations:
+```
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ whereis clang
+clang: /usr/bin/clang /usr/lib/clang /usr/include/clang /usr/share/man/man1/clang.1.gz
+```
