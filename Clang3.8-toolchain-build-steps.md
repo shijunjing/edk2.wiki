@@ -1,4 +1,4 @@
-### Clang directly Install and build edk2:
+### Clang directly Install, build edk2 ovmf and run on Qemu:
 ```
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ sudo apt install clang
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ clang --version
@@ -19,6 +19,10 @@ jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ source edksetup.sh
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ make -C BaseTools/ clean
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ make -C BaseTools/
 jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
+```
+Then, run the qemu to boot the clang built ovmf image:
+```
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ qemu-system-x86_64 -m 4096 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile=""  -machine q35 -serial mon:stdio -display none
 ```
 
 ### Customized clang build:
