@@ -6,6 +6,9 @@ clang version 6.0.0-1ubuntu2 (tags/RELEASE_600/final)
 Target: x86_64-pc-linux-gnu
 Thread model: posix
 InstalledDir: /usr/bin
+jshi19@ub2-uefi-b03:~/wksp_efi/edk2$ ld --version
+GNU ld (GNU Binutils for Ubuntu) 2.30
+Copyright (C) 2018 Free Software Foundation, Inc.
 ```
 Then build OVMF:
 ```
