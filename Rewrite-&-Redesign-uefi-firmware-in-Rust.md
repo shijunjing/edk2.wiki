@@ -1,9 +1,10 @@
 ### Why?
 * Modern firmware need modern programming language.
 * Modern firmware != simply adopt Linuxboot/Coreboot/Uboot etc. Linux-based solutions also have inherent drawbacks
-### Rust backgroud
+### Rust background and useful links:
 * https://www.rust-lang.org/
 * https://www.rust-lang.org/what/embedded
+* Stanford Seminar The Rust Programming Language: https://www.youtube.com/watch?v=SZvs15hC81U
 ### Current Goal
 * Enable the Rust build tool-chain and necessary boot-time library in edk2 for single Rust module interoperability. 
 
