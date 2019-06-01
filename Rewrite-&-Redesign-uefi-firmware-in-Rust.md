@@ -18,3 +18,40 @@ jshi19@ub2-uefi-b01:~$ curl https://sh.rustup.rs -sSf | sh
 Need exit and login again to update PATH env
 jshi19@ub2-uefi-b01:~$ cargo install cargo-binutils
 ```
+Try to build a Rust embedded project: https://github.com/ah-/anne-key, but fail as below:
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/Rust$ git clone https://github.com/ah-/anne-key.git
+jshi19@ub2-uefi-b01:~/wksp_efi/Rust/anne-key$ make dfu
+rustup component add llvm-tools-preview
+info: component 'llvm-tools-preview' for target 'x86_64-unknown-linux-gnu' is up to date
+rustup target add thumbv7m-none-eabi
+info: component 'rust-std' for target 'thumbv7m-none-eabi' is up to date
+cargo build --release
+    Updating git repository `https://github.com/hdhoang/cortex-m`
+warning: spurious network error (2 tries remaining): failed to receive HTTP 200 response: got 401; class=Net (12)
+warning: spurious network error (1 tries remaining): failed to receive HTTP 200 response: got 401; class=Net (12)
+error: failed to resolve patches for `https://github.com/rust-lang/crates.io-index`
+
+Caused by:
+  failed to load source for a dependency on `cortex-m`
+
+Caused by:
+  Unable to update https://github.com/hdhoang/cortex-m?branch=static-system_reset2#3605ad2e
+
+Caused by:
+  failed to fetch into /home/jshi19/.cargo/git/db/cortex-m-9b34e66755859cca
+
+Caused by:
+  failed to receive HTTP 200 response: got 401; class=Net (12)
+Makefile:7: recipe for target 'build' failed
+make: *** [build] Error 101
+```
+Try to add the Rust proxy as below, but build still fail with same error. Need further investigation.
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/Rust/anne-key$ vim ~/.cargo/config
+jshi19@ub2-uefi-b01:~/wksp_efi/Rust/anne-key$ cat ~/.cargo/config
+[https]
+  proxy = "jshi19:Q5432*ss@child-prc.intel.com:913"
+[http]
+  proxy = "jshi19:Q5432*ss@child-prc.intel.com:913"
+```
