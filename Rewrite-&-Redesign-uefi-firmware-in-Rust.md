@@ -1,8 +1,12 @@
 ### Why?
 * Modern firmware need modern programming language.
 * Modern firmware != simply adopt Linuxboot/Coreboot/Uboot etc. Linux-based solutions also have inherent drawbacks
-### Current Goal
-* Enable the Rust build tool-chain and necessary boot-time library in edk2 for single Rust module interoperability. 
+### First Goal
+* Enable the Rust build tool-chain and necessary libraries (memory safe + unsafe) in edk2 for single Rust module interoperability.
+### Long time Goal
+* Complete Rust core/library for uncompromising memory safe in Uefi firmware
+* Introduce fearless concurrency in uefi firmware
+* Binary package management, distribution and firmware update
 ### Rust background and useful links:
 * https://www.rust-lang.org/
 * https://www.rust-lang.org/what/embedded
