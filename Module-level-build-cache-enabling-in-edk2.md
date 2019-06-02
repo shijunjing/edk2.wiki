@@ -6,7 +6,8 @@ This page focus on the design of module-level build cache, which is to reuse all
 See the background details in https://github.com/shijunjing/edk2/wiki/Incremental-binary-build-enabling-in-edk2
 
 ### Design:
-we can design a "Make Cache" solution which is to check cache before run the module Make and bases on the files list in the Makefile to calculate the hash. This Make cache design soundness is exactly same as current incremental build, because both of them base on same Makefile and have exactly same inputs information for every module. Details see the below 20190306 working notes.
+* we can design a "Make Cache" solution which is to check cache before run the module Make and bases on the files list in the Makefile to calculate the hash. This Make cache design soundness is exactly same as current incremental build, because both of them base on same Makefile and have exactly same inputs information for every module. Details see the below 20190306 working notes.
+* updated: we already added library cache support from Make cache into the binary cache and don't need a separated Make cache: https://github.com/shijunjing/edk2/wiki/Module-level-build-cache-enabling-in-edk2/#20190506
 
 ### Build Usage:
       D:\Project\Edk2Git\workspace> git clone https://github.com/shijunjing/edk2.git edk2-fork2
@@ -20,7 +21,8 @@ we can design a "Make Cache" solution which is to check cache before run the mod
 
 
 ### Useful links:
-https://github.com/tianocore/tianocore.github.io/wiki/EDK-II-Specifications
+* https://github.com/tianocore/tianocore.github.io/wiki/EDK-II-Specifications
+* clang-scan-deps: Fast dependency scanning for explicit modules: http://llvm.org/devmtg/2019-04/talks.html#Talk_16
 
 ### Working notes:
 * 20190301
