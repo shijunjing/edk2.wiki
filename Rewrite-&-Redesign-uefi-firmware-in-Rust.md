@@ -14,6 +14,8 @@
 * Rust channel: https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA
 * [Chinese] RustCon Asia 2019 - Jing Yiming: Cargo meets Autotools: https://www.youtube.com/watch?v=C3GESQ_uxog
 * [Chinese] RustCon Asia 2019 - Sun Mingshen: Linux From Scratch in Rust: https://www.youtube.com/watch?v=jVxBKW4frKE
+* HotOS'17 - System Programming in Rust: Beyond Safety: http://soarlab.org/2017/06/hotos2017-bbbprr/
+* HotOS'19 - RedLeaf : Towards An Operating System for Safe and Verified Firmware: https://dl.acm.org/citation.cfm?id=3321449
 
 ### Working notes
 ### 20190601
