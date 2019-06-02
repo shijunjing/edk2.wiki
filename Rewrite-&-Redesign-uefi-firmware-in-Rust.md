@@ -4,7 +4,7 @@
 ### First Goal
 * Enable the Rust build tool-chain and necessary libraries (memory safe + unsafe) in edk2 for single Rust module interoperability.
 ### Long time Goal
-* Complete Uefi Rust core/library for uncompromising memory safe
+* Complete Uefi Rust core/library for uncompromising memory safety
 * Introduce fearless concurrency in Uefi Rust firmware
 * Binary package management, distribution and Rust firmware update
 ### Rust background and useful links:
