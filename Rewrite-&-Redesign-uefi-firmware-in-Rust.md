@@ -62,3 +62,25 @@ jshi19@ub2-uefi-b01:~/wksp_efi/Rust/anne-key$ cat ~/.cargo/config
 [http]
   proxy = "jshi19:Q5432*ss@child-prc.intel.com:913"
 ```
+
+### 20190603
+
+Successfully build the code samples of the book _Tao of Rust_
+```
+C:\Users\jshi19\RustWorkspace>set http_proxy=...
+C:\Users\jshi19\RustWorkspace>set https_proxy=...
+C:\Users\jshi19\RustWorkspace>git clone https://github.com/ZhangHanDong/tao-of-rust-codes.git
+C:\Users\jshi19\RustWorkspace>cd tao-of-rust-codes
+Add [http] and check-revoke = false as below in Cargo.toml
+C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>git diff
+diff --git a/Cargo.toml b/Cargo.toml
+@@ -14,3 +14,6 @@ readme = "README.md"
+ [dependencies]
+ failures_crate = { version = "0.1", path = "./src/ch09/failures_crate" }
+ csv_challenge = { version = "0.1", path = "./src/ch10/csv_challenge" }
++
++[http]
++check-revoke = false               # Indicates whether SSL certs are checked for revocation
+\ No newline at end of file
+C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>cargo doc
+```
