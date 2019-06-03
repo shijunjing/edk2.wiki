@@ -16,6 +16,7 @@
 * [Chinese] RustCon Asia 2019 - Sun Mingshen: Linux From Scratch in Rust: https://www.youtube.com/watch?v=jVxBKW4frKE
 * HotOS'17 - System Programming in Rust: Beyond Safety: http://soarlab.org/2017/06/hotos2017-bbbprr/
 * HotOS'19 - RedLeaf : Towards An Operating System for Safe and Verified Firmware: https://dl.acm.org/citation.cfm?id=3321449
+* POPL'18 RustBelt: securing the foundations of the rust programming language - https://dl.acm.org/citation.cfm?doid=3177123.3158154
 
 ### Working notes
 ### 20190601
