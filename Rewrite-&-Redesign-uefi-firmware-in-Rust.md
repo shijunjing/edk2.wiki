@@ -65,7 +65,7 @@ jshi19@ub2-uefi-b01:~/wksp_efi/Rust/anne-key$ cat ~/.cargo/config
 
 ### 20190603
 
-Successfully build the code samples of the book _Tao of Rust_
+Successfully build the doc and code samples of the book _Tao of Rust_
 ```
 C:\Users\jshi19\RustWorkspace>set http_proxy=...
 C:\Users\jshi19\RustWorkspace>set https_proxy=...
@@ -84,4 +84,12 @@ diff --git a/Cargo.toml b/Cargo.toml
 \ No newline at end of file
 C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>cargo doc
     Finished dev [unoptimized + debuginfo] target(s) in 7m 15s
+```
+Change the default rustc to nightly then build all samples
+
+```
+C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>rustup default nightly
+  nightly-x86_64-pc-windows-msvc installed - rustc 1.37.0-nightly (627486af1 2019-06-02)
+C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>cargo build
+    Finished dev [unoptimized + debuginfo] target(s) in 1m 17s
 ```
