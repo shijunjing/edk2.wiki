@@ -83,4 +83,5 @@ diff --git a/Cargo.toml b/Cargo.toml
 +check-revoke = false               # Indicates whether SSL certs are checked for revocation
 \ No newline at end of file
 C:\Users\jshi19\RustWorkspace\tao-of-rust-codes>cargo doc
+    Finished dev [unoptimized + debuginfo] target(s) in 7m 15s
 ```
