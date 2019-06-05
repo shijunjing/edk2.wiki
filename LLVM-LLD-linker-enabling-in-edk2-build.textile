@@ -3,6 +3,7 @@ LLD is a linker from the LLVM project. That is a drop-in replacement for system 
 I'm working on the build performance improvement, and I can use compiler cache method to accelerate the compile time, but the compiler cache cannot accelerate the link time speed. So, I'm interested in whether the lld can help us to accelerate the link time This task is to enable the lld, which is llvm native linker, in the Clang38 (and even GCC) toolchain.
 
 1. Build release version LLVM/Clang with lld
+```
 $ git clone  https://github.com/llvm-project/llvm.git
 $ cd ~/llvm/tools/
 $ git clone https://github.com/llvm-mirror/clang.git
@@ -15,15 +16,17 @@ $ wget https://ftp.gnu.org/gnu/binutils/binutils-2.31.tar.gz
 $ tar -xvf binutils-2.31.tar.gz
 $ mkdir releasebuild
 $ cd releasebuild
-
+```
 Build with distcc distributed compilation disabled:
+```
 cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_CXX_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/g++" -DCMAKE_C_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/gcc" -DLLVM_OPTIMIZED_TABLEGEN=ON -DLLVM_BINUTILS_INCDIR=/home/jshi19/llvm/binutils-2.31/include -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=../releaseinstall/ 
 $ make -j $(getconf _NPROCESSORS_ONLN)
-
+```
 Build with distcc distributed compilation enabled:
+```
 $ cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_CXX_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/g++" -DCMAKE_C_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/gcc" -DLLVM_OPTIMIZED_TABLEGEN=ON -DLLVM_BINUTILS_INCDIR=/home/jshi19/llvm/binutils-2.31/include -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=../releaseinstall/ 
 $ make -j 20
-
+```
 2. If you want, you can build and install GNU Binutils 2.31 as below steps (this step is not necessary at all)
 in Ubuntu:
 $sudo apt-get install bison
