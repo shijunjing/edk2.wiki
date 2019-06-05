@@ -10,7 +10,7 @@ Clang-CL is the driver program for clang that attempts to be compatible with MSV
 https://clang.llvm.org/docs/MSVCCompatibility.html
 
 * 20190213
-
+```
 ~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN= ~/llvm/releaseinstall/bin/
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 cd ~/wksp_efi/edk2
@@ -22,11 +22,11 @@ Shell> reconnect -r
 Shell> map -r
 fs0:
 FS0:\> load UsbBusDxe.efi
-
+```
 * 20190214
 
 1. Meet a problem that the clang-cl see the ssdt.i file as "previously preprocessed input", and always skip its prepossess. This causes the output file, ssdt.iii, be a empty file.
-
+```
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m OvmfPkg/AcpiTables/AcpiTables.inf
 Building ... /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables/AcpiTables.inf [X64]
 Trim --asl-file -o /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.i -i /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/inc.lst /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/AcpiTables/Ssdt.asl
@@ -46,18 +46,21 @@ clang-8: warning: argument unused during compilation: '-I /home/jshi19/wksp_efi/
 "iasl"  -p/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.aml /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/OvmfPkg/AcpiTables/AcpiTables/OUTPUT/./Ssdt.iiii
 
 Error    6126 -  Input file does not appear to be an ASL or data table source file
-
+```
 This problem is solved by add /TC in ASLPP flag as below to force treat all source files as C 
+```
 *_CLANGCL8_*_ASLPP_FLAGS            = /nologo /E /C /TC /FIAutoGen.h
-
+```
 2. Meet another problem that the clang-cl preprocess output is different from MSVC, and VfrCompile cannot support it.
 
 The clang-cl and MSVC prepreocess difference:
+```
 msvc:     #line 1 "d:\\project\\edk2git\\workspace\\edk2\\MdeModulePkg\\Library\\BootManagerUiLib\\BootManagerVfr.Vfr"
 clang-cl: # 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
 clang-cl: # 1 "<built-in>" 1
-
+```
 You can see there are two differences. The first is the #line and #. The second is clang-cl has one more number "1" at the end of some # strings. And VfrCompile doesn't support it and report error as below:
+```
 "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /nologo /E /TC /DVFRCOMPILE /FIBootManagerUiLibStrDefs.h -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib -I/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/DEBUG -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64 -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Include /home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr > /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerVfr.i
 "VfrCompile" -l -n --string-db /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerUiLibStrDefs.hpk --output-directory /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/DEBUG/. /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Library/BootManagerUiLib/BootManagerUiLib/OUTPUT/BootManagerVfr.i
 unrecognized input 'invalid token'
@@ -72,17 +75,18 @@ unrecognized input 'invalid token'
 unrecognized input 'invalid token'
 unrecognized input 'invalid token'
 unrecognized input 'invalid token'
-
+```
 If change the above two clang-cl strings as below, the VfrCompile pass build.
+```
 clang-cl: #line 1 "/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Library/BootManagerUiLib/BootManagerVfr.Vfr"
 clang-cl: #line 1 "<built-in>"
-
+```
 * 20190215
 
 1. Vfrcompiler  cannot recognize the comment format of clang-cl preprocess output.
 Talked with Vfrcomipler owner, the Vfrcompiler parse the token through edk2\BaseTools\Source\C\VfrCompile\Pccts\antlr tool. Did some quick try to change the antlr tool (e.g. antlr.g), but still failed to let Vfrcompiler recognize the comment format of clang-cl preprocess. 
 Add a work around in dsc and fdf as below to skip the three build fail Vfr modules. Will back to investigate a total solution after solving other issues.
-
+```
 +#  FileExplorerLib|MdeModulePkg/Library/FileExplorerLib/FileExplorerLib.inf
 
 +#  MdeModulePkg/Application/UiApp/UiApp.inf {
@@ -97,8 +101,9 @@ Add a work around in dsc and fdf as below to skip the three build fail Vfr modul
 +#  }
 
 +#  MdeModulePkg/Universal/Disk/RamDiskDxe/RamDiskDxe.inf
-
+```
 2. lld-link report many undefined symbol when build CpuMpPei module.
+```
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m UefiCpuPkg/CpuMpPei/CpuMpPei.inf
 "/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/IA32/UefiCpuPkg/CpuMpPei/CpuMpPei/DEBUG/CpuMpPei.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/IA32/UefiCpuPkg/CpuMpPei/CpuMpPei/OUTPUT/static_library_files.lst
 lld-link: error: undefined symbol: _AsmReadEflags
@@ -108,23 +113,26 @@ lld-link: error: undefined symbol: _AsmReadEflags
 >>>               lto.tmp:(__ModuleEntryPoint)
 >>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Library/PeimEntryPoint/PeimEntryPoint.c:52
 >>>               lto.tmp:(__ModuleEntryPoint)
-
+```
 * 20190218
 
 1. The CpuMpPei module build failure with clang-cl
 This issue looks a common issue for all 32bit module build, even the UsbBusDxe module on IA32:
+```
 $ build -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 lld-link: error: undefined symbol: _IoWriteFifo8
 >>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Library/PlatformDebugLibIoPort/DebugLib.c:82
 >>>               lto.tmp:(_DebugPrint)
 >>> referenced by /home/jshi19/wksp_efi/lgao4/edk2/OvmfPkg/Library/PlatformDebugLibIoPort/DebugLib.c:128
 >>>               lto.tmp:(_DebugAssert)
-
+```
 All the undefined symbols are the nasm assembly functions. E.g. the missing functions:
+```
 IoReadFifo8: edk2\MdePkg\Library\BaseIoLibIntrinsic\Ia32\IoFifoSev.nasm
 InternalMemSetMem: edk2\MdePkg\Library\BaseMemoryLibRepStr\Ia32\SetMem.nasm
-
+```
 It is easy to check these "undefined symbol" real source code definitions in MSVS build .map file, e.g. UsbBusDxe.map
+```
 edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe\OUTPUT\UsbBusDxe.map
  0001:00000000       InternalMemCopyMem         00000000000002c0     BaseMemoryLibRepStr:CopyMem.obj
  0001:00000040       InternalMemZeroMem         0000000000000300     BaseMemoryLibRepStr:ZeroMem.obj
@@ -139,10 +147,11 @@ edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Bus\Usb\UsbBusDxe\UsbBusDxe
  0001:0000018b       IoWriteFifo8               000000000000044b     BaseIoLibIntrinsicSev:IoFifoSev.obj
  0001:000001ad       IoWriteFifo16              000000000000046d     BaseIoLibIntrinsicSev:IoFifoSev.obj
  0001:000001d3       IoWriteFifo32              0000000000000493     BaseIoLibIntrinsicSev:IoFifoSev.obj
-
+```
 OK, so it is a problem of 32bits nasm functions cannot be linked by lld-link. But the 64bits nasm functions works well with lld-link. It is weird. 
 
 Below is a simplified example to reproduce the problem. There are two source code files: main.c and foo.nasm
+```
 ~/llvm/wrongcode/lld-link$ cat foo.nasm
     SECTION .text
 global Foo
@@ -161,40 +170,43 @@ int main()
   Foo();
   return 0;
 }
-
+```
 32bits linking fails with error of Foo assembly function is a undefined symbol:
+```
 * ~/llvm/wrongcode/lld-link$ nasm foo.nasm -Ox -f win32 -g -o foo.obj
 * ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/clang-cl main.c  /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /EHs-c- /GR- /GF /Gy /Zi /Gw -m32
 * ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/lld-link main.obj foo.obj /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /DLL /ENTRY:main /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG:GHASH /MACHINE:X86 
 lld-link: error: undefined symbol: _Foo
 >>> referenced by /home/jshi19/llvm/wrongcode/lld-link/main.c:6
 >>>               main.obj:(_main)
-
+```
 64bits linking is successful:
+```
 * ~/llvm/wrongcode/lld-link$ nasm foo.nasm -Ox -f win64 -g -o foo.obj 
 * ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/clang-cl main.c /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2s /EHs-c- /GR- /GF /Gy /Zi /Gw -m64
 * ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/lld-link main.obj foo.obj /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /DLL /ENTRY:main /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG:GHASH /Machine:X64
-
+```
 Have written to the lld-link owner for the suggestion:
 "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html
 
 Suggestion from the community ("http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html) that my preprocessor not set right target. After double check my clangcl38 option, I find I missed below two important TARGET option.
-
+```
 DEFINE CLANGCL8_IA32_TARGET          = --target=i686-pc-win32-coff
 DEFINE CLANGCL8_X64_TARGET           = --target=x86_64-pc-win32-coff
-
+```
 And I update the PP, VFRPP, APP, ASLCC, ASLPP and CC with the correct Arch TARGET macro. Below is some IA32 example:
+```
 * *_CLANGCL8_IA32_PP_FLAGS            = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /FIAutoGen.h -m32
 * *_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
 * *_CLANGCL8_IA32_APP_FLAGS           = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC
 * *_CLANGCL8_IA32_ASLCC_FLAGS         = DEF(CLANGCL8_IA32_TARGET) DEF(MSFT_ASLCC_FLAGS)
 * *_CLANGCL8_IA32_ASLPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /C /TC /FIAutoGen.h
 * DEBUG_CLANGCL8_IA32_CC_FLAGS        = DEF(CLANGCL8_IA32_TARGET) /nologo -m32 /c /WX /GS- /W4 /Gs32768 /D UNICODE /O1b2 /FIAutoGen.h /EHs-c- /GR- /GF /Gy /Zi /Gw -Wno-error=unused-parameter -Wno-error=sign-compare -Wno-error=missing-field-initializers -flto
-
+```
 After the above update, the undefined symbol linker error disappear. But I meet a new problem: the linker crash!
 
 2. The lld-link crash when linking the 32bits module
-
+```
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32.dsc -a IA32 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
 "/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /lldmap /DEBUG   @/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/OUTPUT/static_library_files.lst
 lld-link: /home/jshi19/llvm/llvm/lib/DebugInfo/CodeView/MergingTypeTableBuilder.cpp:98: llvm::codeview::TypeIndex llvm::codeview::MergingTypeTableBuilder::insertRecordAs(llvm::hash_code, llvm::ArrayRef<unsigned char>&): Assertion `Record.size() % 4 == 0 && "Record is not aligned to 4 bytes!"' failed.
@@ -224,19 +236,18 @@ Stack dump:
 Aborted (core dumped)
 GNUmakefile:385: recipe for target '/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll' failed
 make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfIa32/DEBUG_CLANGCL8/IA32/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.dll] Error 134
-
+```
 * 20190222
 1. Fix the issue that Vfrcompiler cannot recognize the comment format of clang-cl preprocess output.
 Liming suggest to use /EP instead of /P in the *_VFRPP_FLAGS as below to disable the linemarker comments output in the prepreocess result. The linemarker comment format is different in clang-cl and MSVC. Because Edk2 VfrCompile don't need these linemarker comment. So we can just disable the linemarker comment for all. 
-
+```
 BaseTools/Conf/tools_def.template
 -*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
 +*_CLANGCL8_IA32_VFRPP_FLAGS         = DEF(CLANGCL8_IA32_TARGET) /nologo /EP /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h
-
+```
 * 20190225
 1. Build the SnpDxe module cause the lld-link crash as below. But if remove the /O1b2s in CC_FLAGS, build pass. And NOOPT build also pass. It looks like a lld-link linker bug.
-
-
+```
 ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Universal/Network/SnpDxe/SnpDxe.inf
 "/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /Machine:X64 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /lldmap /DEBUG:GHASH   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/static_library_files.lst
 Stack dump:
@@ -253,11 +264,12 @@ Stack dump:
  #9 0x00005561c885d8fa _start (/home/jshi19/llvm/releaseinstall/bin/lld-link+0x24f8fa)
 Segmentation fault (core dumped)
 make: *** [/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll] Error 139
-
+```
 * 20190226
 1. For the issue of lld-link crash when build SnpDxe module, I suspect it is a lld-link bug, and I'm trying to narrow down the SnpDxe code, and figure out a simpler and reproducible code snippet.
 
 change file content as below:
+```
 * /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/object_files.lst:
 
 /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/MemoryIntrinsics.obj
@@ -291,19 +303,21 @@ _SnpUndi32Start (
 
   return 0;
 }
-
-Then run build command after ~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Universal/Network/SnpDxe/SnpDxe.inf
+```
+Then run build command after 
+```
+~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGCL8 -b DEBUG -m MdeModulePkg/Universal/Network/SnpDxe/SnpDxe.inf
 
 rm /home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib
 "/home/jshi19/llvm/releaseinstall/bin/llvm-lib" /NOLOGO /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/object_files.lst
 "/home/jshi19/llvm/releaseinstall/bin/clang-cl" /Fo/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/./Start.obj /nologo /c /WX /GS- /W4 /Gs32768 /D UNICODE /Gy /FIAutoGen.h /EHs-c- /GR- /GF /Z7 -Wno-error=unused-parameter -Wno-error=sign-compare -Wno-error=missing-field-initializers -Wno-tautological-pointer-compare -Wno-microsoft-enum-forward-reference -gcodeview --target=x86_64-pc-win32-coff -m64 /O1b2s /Gw -flto /D DISABLE_NEW_DEPRECATED_INTERFACES -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Universal/Network/SnpDxe -I/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include -I/home/jshi19/wksp_efi/lgao4/edk2/MdePkg/Include/X64 -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg -I/home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Include /home/jshi19/wksp_efi/lgao4/edk2/MdeModulePkg/Universal/Network/SnpDxe/Start.c
 "/home/jshi19/llvm/releaseinstall/bin/llvm-lib" /NOLOGO /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/SnpDxe.lib @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/object_files.lst
 "/home/jshi19/llvm/releaseinstall/bin/lld-link" /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/DEBUG/SnpDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /DLL /ENTRY:_SnpUndi32Start /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /lldmap /Machine:X64 /DEBUG:GHASH   @/home/jshi19/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANGCL8/X64/MdeModulePkg/Universal/Network/SnpDxe/SnpDxe/OUTPUT/static_library_files.lst
-
+```
 Need to continue simplify above files.
 
 2. Confirm current CLANGCL8 tool chain can pass build with NOOPT and boot into shell on all three OVMF platforms. Below is the testing steps. But the DEBUG build still has the lld-link crash issue.
-
+```
 git clone https://github.com/lgao4/edk2.git
 C:\steven\lgao4\edk2>git checkout Clang
 C:\steven\lgao4\edk2>set CLANGCL8_BIN=C:\steven\LLVM\LLVM_InstallRel\bin\
@@ -314,11 +328,11 @@ C:\steven\lgao4\edk2>build -t CLANGCL8 -p OvmfPkg\OvmfPkgX64.dsc -a X64 -b NOOPT
 C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\Ovmfx64\NOOPT_CLANGCL8\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
 C:\steven\lgao4\edk2>build -t CLANGCL8 -p OvmfPkg\OvmfPkgIa32.dsc -a IA32 -b NOOPT
 C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfIa32\NOOPT_CLANGCL8\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
-
+```
 * 20190227
 
 1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice: "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html
-
+```
 $ cat main.c
 typedef struct {
   struct MAP_LIST {
@@ -375,7 +389,7 @@ InstalledDir: /home/jshi19/llvm/releaseinstall/bin
 
 $ "/home/jshi19/llvm/releaseinstall/bin/lld-link" --version
 LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f83a16378f5f)
-
+```
 * 20190228
 
 1. For the issue of lld-link crash when build SnpDxe module, the lld-link owner confirm it is a linker bug and will fix it: "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130632.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130632.html
