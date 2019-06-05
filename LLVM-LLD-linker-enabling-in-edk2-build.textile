@@ -29,6 +29,7 @@ $ make -j 20
 ```
 2. If you want, you can build and install GNU Binutils 2.31 as below steps (this step is not necessary at all)
 in Ubuntu:
+```
 $sudo apt-get install bison
 $sudo apt-get install flex
 Install other necessary binutils build tools if missing
@@ -39,15 +40,16 @@ $ cd binutils-2.31build
 $ ../binutils-2.31/configure --enable-gold --enable-plugins --disable-werror --prefix=/usr
 $ make -j 4
 $ sudo make install
-
+```
 
 Status:
 The lld 7 doesn't support to discard the .dynamic sections, which is required by /edk2/BaseTools/Scripts/GccBase.lds, and have below link failure:
+```
 ld.lld: error: discarding .dynsym section is not allowed
 ld.lld: error: discarding .dynstr section is not allowed
 ld.lld: error: discarding .dynamic section is not allowed
 clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-
+```
 But latest lld trunk happen to support it in this month, see below code review. Have verified the lld latest version in trunk can solve the .dynamic sections discard problem.
 "https://reviews.llvm.org/D55211":https://reviews.llvm.org/D55211
 
@@ -61,13 +63,14 @@ There are two options to enable the lld in windows:
 
 Build and debug commands to reproduce the crash in Linux:
 Windows:
+```
 D:\Project\Edk2Git\workspace\lgao4\edk2>set CLANG38_BIN=D:\Project\LLVM\LLVM_Rel_20190121\bin\
 D:\Project\Edk2Git\workspace\lgao4\edk2>build -p OvmfPkg\OvmfPkgX64.dsc -a X64 -t CLANG38 -b DEBUG
 D:\Project\Edk2Git\workspace\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Build\OvmfX64\DEBUG_CLANG38\FV\OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402
-
+```
 Linux:
 1. Apply below patch to add function pointer list code:
-
+```
 +++ b/MdeModulePkg/Application/HelloWorld/HelloWorld.c
 @@ -28,6 +28,35 @@
  //
@@ -124,8 +127,9 @@ Linux:
    //
    // Three PCD type (FeatureFlag, UINT32 and String) are used as the sample.
    //
-
+```
 2. Build the HelloWorld and run
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG38_BIN=~/llvm/releaseinstall/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgX64.dsc -a X64 -t GCC5 -b NOOPT
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgX64.dsc -a X64 -t CLANG38 -b NOOPT -m MdeModulePkg/Application/HelloWorld/HelloWorld.inf
@@ -164,11 +168,11 @@ IDTR - 00000000072E2018 0000000000000FFF,   TR - 0000000000000000
 FXSAVE_STATE - 0000000007EA61F0
 !!!! Find image based on IP(0x68220B2) /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/DEBUG_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll (ImageBase=0000000006822000, EntryPoint=000000000682357C) !!!!
 QEMU 2.11.1 monitor - type 'help' for more information
-
+```
 You can see the HelloWorld.efi mTestFunctionList[Index]= 0x6822000 is not correct, which means a relocation is not correctly resolved.
 
 3. Read the HelloWorld relocation type as below, you will see there are many R_X86_64_PLT32 are emitted which might not be correctly converted by BaseTools\Source\C\GenFw\Elf64Convert.c.
-
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r Build/OvmfX64/DEBUG_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.debug
 ... ...
 Relocation section '.rela.text' at offset 0x2968 contains 204 entries:
@@ -185,8 +189,9 @@ Relocation section '.rela.text' at offset 0x2968 contains 204 entries:
 0000000004c3  000000000002 R_X86_64_PC32                        -4
 0000000004ca  000000000002 R_X86_64_PC32                        -4
 ... ..
-
+```
 If you compare GCC5 built relocations, there is also R_X86_64_PLT32 emitted, but very few. Need continue to investigate the R_X86_64_PLT32 covert rule.
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r Build/OvmfX64/DEBUG_GCC5/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.debug
 
 Relocation section '.rela.text' at offset 0xc8b0 contains 147 entries:
@@ -202,15 +207,16 @@ Relocation section '.rela.text' at offset 0xc8b0 contains 147 entries:
 000000000337  000100000002 R_X86_64_PC32     0000000000000240 .text + 2b
 000000000347  002c00000002 R_X86_64_PC32     00000000000016ba .LC1 - 4
 00000000034e  002d00000002 R_X86_64_PC32     00000000000016dd .LC2 - 4
-
+```
 * Investigations on 20190126
-
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll | grep mTestFunctionList
 00000000319f  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 0000000031c0  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
 0000000031f5  00d900000002 R_X86_64_PC32     0000000000005040 mTestFunctionList - 4
-
+```
 The mTestFunctionList three relocations look correct, and they all point to the relocation whose offset is 0x5040 through the symbol item 0x00d9 which is Num 217. You can check the symbol Num 217, readelf find the 0x5040 offset value through the Num 217 in symbol table.
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -s /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
    217: 0000000000005040    16 OBJECT  LOCAL  HIDDEN     2 mTestFunctionList
 
@@ -221,8 +227,9 @@ jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -r /home/jshi19/wksp_efi/lgao
 And you can see the TestFunction1 symbol as the Num 0xd6/214
    214: 0000000000003130    17 FUNC    LOCAL  HIDDEN     1 TestFunction1
    215: 0000000000003150    17 FUNC    LOCAL  HIDDEN     1 TestFunction2
-
+```
 OK, the TestFunction1 is a function which has the offset 0x3130 in the object file. You can check the TestFunction1 real offset like this:
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ objdump -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
 CHAR16 *
 TestFunction1 (
@@ -240,13 +247,14 @@ TestFunction1 (
     3140:       c3                      retq
     3141:       cc                      int3
     3142:       cc                      int3
-
+```
 OK, it is correct!
 Current problem is "GenFw" not correctly convert the R_X86_64_64 0x5040 relocation in PE/COFF, need continue to investigate.
 
 
 other useful command:
 We can check the '.data' content like this:
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -S /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
 There are 16 section headers, starting at offset 0x5ee80:
 Section Headers:
@@ -264,8 +272,9 @@ readelf: Warning: [ 3]: Link field (0) should index a symtab section.
   [ 4] .debug_str        PROGBITS         0000000000000000  000053e8
        00000000000194c4  0000000000000001  MS       0     0     1
 ... ...
-
+```
 From the section info we know the '.data' section Num is 2. OK, then
+```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ readelf -x2 /home/jshi19/wksp_efi/lgao4/edk2/Build/OvmfX64/NOOPT_CLANG38/X64/MdeModulePkg/Application/HelloWorld/HelloWorld/DEBUG/HelloWorld.dll
 Hex dump of section '.data':
  NOTE: This section has relocations against it, but these have NOT been applied to this dump.
@@ -294,7 +303,7 @@ Hex dump of section '.data':
   0x00005060 00000000 00000000 00000000 00000000 ................
   0x00005070 00000000 00000000 00000000 00000000 ................
   0x00005080 00000000 00000000 00000000 00000000 ................
-
+```
 Caution! the offset 0x5040 value is 0, which looks wrong!!! It should contain the offset of TestFunction1, which is 0x3130 ?
 
 The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" section. If I change the -Wl,-pie to -fpie in *_CLANG38_X64_DLINK_FLAGS, the R_X86_64_64 vales appear in ".data" section, and the OvmfPkgX64 NOOPT target works and can boot to shell! But for DEBUG target, the lld will emit a R_X86_64_32S relocation item which is not supported by current Elf64convert. See R_X86_64_32S comments between lines 1199 ~ 1220 in edk2\BaseTools\Source\C\GenFw\Elf64Convert.c
@@ -307,7 +316,7 @@ Good news. I’ve enabled the ld.lld and the Clang38 toolchain can work in both 
 All edk2 OvmfPkgX64, OvmfPkgIa32X64 and OvmfPkgIa32 platforms can pass build in window and successfully boot Qemu now. 
 Need to add --apply-dynamic-relocs to force ld.lld write relocation. Below is the enabling patch.
 Details see below mail discussion: "http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html":http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
-
+```
 From e1bf50c14d2175579c962d793623dd24cd3d919e Mon Sep 17 00:00:00 2001
 From: "Shi, Steven" <steven.shi@intel.com>
 Date: Tue, 29 Jan 2019 14:36:47 +0800
@@ -349,4 +358,4 @@ index 017e476b96..db8854b592 100755
  ##################
 -- 
 2.17.1
-
+```
