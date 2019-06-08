@@ -941,3 +941,11 @@ https://github.com/tianocore/edk2-platforms/tree/master/Platform/Intel
 
 [PATCH v3 1/1] BaseTools:Extend the binary cache to support library cache:
 https://edk2.groups.io/g/devel/topic/patch_v3_1_1/31843505?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31843505
+
+### 20190603
+
+Build cache cannot store the cache files for library package: https://bugzilla.tianocore.org/show_bug.cgi?id=1867
+ 
+Build Cache need output notification message if module cache miss & cache hit happen: https://bugzilla.tianocore.org/show_bug.cgi?id=1868
+
+### 20190608
