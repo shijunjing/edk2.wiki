@@ -948,4 +948,71 @@ Build cache cannot store the cache files for library package: https://bugzilla.t
  
 Build Cache need output notification message if module cache miss & cache hit happen: https://bugzilla.tianocore.org/show_bug.cgi?id=1868
 
+```
+diff --git a/BaseTools/Source/Python/AutoGen/AutoGen.py b/BaseTools/Source/Python/AutoGen/AutoGen.py
+@@ -26,6 +26,7 @@ from io import BytesIO
+ from .StrGather import *
+ from .BuildEngine import BuildRule
+ import shutil
++import filecmp
+ from Common.LongFilePathSupport import CopyLongFilePath
+ from Common.BuildToolError import *
+ from Common.DataType import *
+@@ -3571,6 +3572,10 @@ class ModuleAutoGen(AutoGen):
+ 
+         # Skip the following code for libraries
+         if self.IsLibrary:
++            try:
++                self.CopyModuleToCache()
++            except:
++                pass
+             return
+ 
+         # Skip the following code for modules with no source files
+@@ -3916,6 +3921,7 @@ class ModuleAutoGen(AutoGen):
+             Ma = self.BuildDatabase[self.MetaFile, self.Arch, self.BuildTarget, self.ToolChain]
+             self.OutputFile = Ma.Binaries
+         if self.OutputFile:
++            EdkLogger.quiet("Cache store ... %s[%s]" % (self.MetaFile.Path,self.Arch))
+             for File in self.OutputFile:
+                 File = str(File)
+                 if not os.path.isabs(File):
+@@ -3926,6 +3932,7 @@ class ModuleAutoGen(AutoGen):
+                     destination_dir = os.path.dirname(destination_file)
+                     CreateDirectory(destination_dir)
+                     shutil.copy2(File, destination_dir)
++                    EdkLogger.quiet("Store file ... %s\\%s" % (destination_dir,File))
+ 
+     def AttemptModuleCacheCopy(self):
+         # If library or Module is binary do not skip by hash
+@@ -3947,17 +3954,23 @@ class ModuleAutoGen(AutoGen):
+                     for root, dir, files in os.walk(FileDir):
+                         for f in files:
+                             if self.Name + '.hash' in f:
+-                                shutil.copy(HashFile, self.BuildDir)
++                                dst = path.join(self.BuildDir, self.Name + '.hash')
++                                if not os.path.exists(dst) or not filecmp.cmp(HashFile, dst):
++                                    shutil.copy(HashFile, self.BuildDir)
++                                    EdkLogger.quiet("Cache hit&restore ... %s[%s]" % (self.MetaFile.Path,self.Arch))
+                             else:
+                                 File = path.join(root, f)
+                                 sub_dir = os.path.relpath(File, FileDir)
+                                 destination_file = os.path.join(self.OutputDir, sub_dir)
+                                 destination_dir = os.path.dirname(destination_file)
+-                                CreateDirectory(destination_dir)
+-                                shutil.copy(File, destination_dir)
++                                if not os.path.exists(destination_file) or not filecmp.cmp(File, destination_file):
++                                    CreateDirectory(destination_dir)
++                                    shutil.copy(File, destination_dir)
++                                    EdkLogger.quiet("Cache hit&restore ... %s[%s]" % (self.MetaFile.Path,self.Arch))
+                     if self.Name == "PcdPeim" or self.Name == "PcdDxe":
+                         CreatePcdDatabaseCode(self, TemplateString(), TemplateString())
+                     return True
++        EdkLogger.quiet("Cache miss ... %s[%s]" % (self.MetaFile.Path, self.Arch))
+         return False
+ 
+     ## Create makefile for the module and its dependent libraries
+
+```
+
 ### 20190608
