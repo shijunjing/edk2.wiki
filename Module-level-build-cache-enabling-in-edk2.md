@@ -1015,3 +1015,11 @@ diff --git a/BaseTools/Source/Python/AutoGen/AutoGen.py b/BaseTools/Source/Pytho
 ```
 
 ### 20190608
+
+Found new issue that the library build cache is not complete for both arches. When build with multipul arch, e.g. IA32 and X64, the same name libray cache can only be gnerated in one arch. Below is the reproduce steps:
+
+Build the OvmfPkgIa32X64 platform with build cache enabled:
+```
+D:\Project\Edk2Git\workspace\edk2>build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 --hash --binary-destination=BinCache -y buildreport_ia32x64.txt
+```
+Check the BinCache folder that only BinCache\Build\OvmfIa32\DEBUG_VS2015x86\IA32\MdePkg\Library\BaseLib exist and the BinCache\Build\OvmfIa32\DEBUG_VS2015x86\X64\MdePkg\Library\BaseLib is missing.
