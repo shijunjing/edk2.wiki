@@ -252,3 +252,16 @@ Be working on porting the D:\Project\LLVM\compiler-rt\lib\profile\GCDAProfiling.
 \home\jshi19\wksp_efi\edk2-fork\MdeModulePkg\Library\GcdaCovLib\GcdaCovLib.c
 
 These call back routines instrumentation are implemented in llvm\lib\Transforms\Instrumentation\GCOVProfiling.cpp
+
+Some example to understand how clang gcov works:
+```
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/coverage$ cat readme.txt
+http://logan.tw/posts/2015/04/28/check-code-coverage-with-clang-and-lcov/
+https://github.com/shijunjing/edk2/wiki/Clang-based-code-coverage-tool-enabling-on-edk2
+
+clang -fprofile-arcs -ftest-coverage main.c
+./a.out
+llvm-cov gcov -f -b main.gcda
+lcov --directory .  --base-directory .  --gcov-tool ~/llvm/wrongcode/coverage/llvm-gcov.sh  --capture -o cov.info
+genhtml cov.info -o output
+```
