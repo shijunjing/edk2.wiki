@@ -1028,36 +1028,23 @@ Find above issue is because the set() can only contain single same class path Mo
 
 ```
 diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/build/build.py
-@@ -2186,20 +2186,22 @@ class Build():
+@@ -2271,7 +2271,6 @@ class Build():
              RemoveDirectory(os.path.dirname(GlobalData.gDatabasePath), True)
 
      def CreateAsBuiltInf(self):
 -        all_lib_set = set()
-+        #all_lib_set = set()
          all_mod_set = set()
          for Module in self.BuildModules:
              Module.CreateAsBuiltInf()
-             all_mod_set.add(Module)
--        for Module in self.HashSkipModules:
--            Module.CreateAsBuiltInf(True)
--            all_mod_set.add(Module)
--        for Module in all_mod_set:
--            for lib in Module.LibraryAutoGenList:
+@@ -2282,10 +2281,7 @@ class Build():
+         # Create a list of unique libs to copy
+         for Module in all_mod_set:
+             for lib in Module.LibraryAutoGenList:
 -                all_lib_set.add(lib)
 -        for lib in all_lib_set:
 -            lib.CreateAsBuiltInf(True)
 -        all_lib_set.clear()
-+        if  GlobalData.gBinCacheDest:
-+            for Module in self.HashSkipModules:
-+                #Module.CreateAsBuiltInf(True)
-+                all_mod_set.add(Module)
-+            for Module in all_mod_set:
-+                for lib in Module.LibraryAutoGenList:
-+                    lib.CopyModuleToCache()
-+                    # all_lib_set.add(lib)
-+        # for lib in all_lib_set:
-+            # lib.CreateAsBuiltInf(True)
-+        #all_lib_set.clear()
++                lib.CreateAsBuiltInf(True)^M
          all_mod_set.clear()
          self.BuildModules = []
          self.HashSkipModules = []
