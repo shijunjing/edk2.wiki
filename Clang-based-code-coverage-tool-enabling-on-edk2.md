@@ -245,3 +245,10 @@ OK! Now it looks correct.
       llvm_gcda_emit_function is called,fn address =0x0000000005F81C50
       llvm_gcda_emit_arcs is called,fn address =0x0000000005F81BF0
       ... ...
+
+### 20190607
+
+Be working on porting the D:\Project\LLVM\compiler-rt\lib\profile\GCDAProfiling.c gcov profiling runtime call back routines to 
+\home\jshi19\wksp_efi\edk2-fork\MdeModulePkg\Library\GcdaCovLib\GcdaCovLib.c
+
+These call back routines instrumentation are implemented in llvm\lib\Transforms\Instrumentation\GCOVProfiling.cpp
