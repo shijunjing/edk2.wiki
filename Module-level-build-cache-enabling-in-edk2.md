@@ -1052,12 +1052,10 @@ diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/bu
 
 ### 20190611
 
-* Build cache cannot store the cache files for library package：https://bugzilla.tianocore.org/show_bug.cgi?id=1867
-* patch: https://edk2.groups.io/g/devel/topic/patch_v2_1_1/32013383?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013383
+* Build cache cannot store the cache files for library package：https://bugzilla.tianocore.org/show_bug.cgi?id=1867. FixPatch: https://edk2.groups.io/g/devel/topic/patch_v2_1_1/32013383?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013383
 
 * Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build: https://bugzilla.tianocore.org/show_bug.cgi?id=1894
 
-* Build cache cannot store cache for the same library modules in different arch together: https://bugzilla.tianocore.org/show_bug.cgi?id=1895
-* patch： https://edk2.groups.io/g/devel/topic/patch_basetools_cannot/32013233?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013233
+* Build cache cannot store cache for the same library modules in different arch together: https://bugzilla.tianocore.org/show_bug.cgi?id=1895. FixPatch： https://edk2.groups.io/g/devel/topic/patch_basetools_cannot/32013233?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013233
 
 * Change the build cache option prefix name from --binary- to --cache-: https://bugzilla.tianocore.org/show_bug.cgi?id=1896
