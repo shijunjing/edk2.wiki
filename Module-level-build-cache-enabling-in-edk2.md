@@ -1049,3 +1049,12 @@ diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/bu
          self.BuildModules = []
          self.HashSkipModules = []
 ```
+
+### 20190611
+
+* Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build: https://bugzilla.tianocore.org/show_bug.cgi?id=1894
+
+* Build cache cannot store cache for the same library modules in different arch together: https://bugzilla.tianocore.org/show_bug.cgi?id=1895
+* patch： https://edk2.groups.io/g/devel/topic/patch_basetools_cannot/32013233?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013233
+
+* Change the build cache option prefix name from --binary- to --cache-: https://bugzilla.tianocore.org/show_bug.cgi?id=1896
