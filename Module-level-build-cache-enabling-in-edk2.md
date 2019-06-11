@@ -1052,6 +1052,9 @@ diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/bu
 
 ### 20190611
 
+* Build cache cannot store the cache files for library package：https://bugzilla.tianocore.org/show_bug.cgi?id=1867
+* patch: https://edk2.groups.io/g/devel/topic/patch_v2_1_1/32013383?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013383
+
 * Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build: https://bugzilla.tianocore.org/show_bug.cgi?id=1894
 
 * Build cache cannot store cache for the same library modules in different arch together: https://bugzilla.tianocore.org/show_bug.cgi?id=1895
