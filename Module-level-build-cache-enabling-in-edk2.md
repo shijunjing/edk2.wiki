@@ -1062,8 +1062,7 @@ diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/bu
 
 ### 20190614
 
-* Be working on BZ1894
-Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build: https://bugzilla.tianocore.org/show_bug.cgi?id=1894
+* Be working on BZ1894: Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build (https://bugzilla.tianocore.org/show_bug.cgi?id=1894)
 
 ```
 https://github.com/meteotest/zarr/commit/a5dc7b30350ac04e8b26a928c0d5833bb819de70
