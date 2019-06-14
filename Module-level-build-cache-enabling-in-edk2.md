@@ -1059,3 +1059,21 @@ diff --git a/BaseTools/Source/Python/build/build.py b/BaseTools/Source/Python/bu
 * Build cache cannot store cache for the same library modules in different arch together: https://bugzilla.tianocore.org/show_bug.cgi?id=1895. FixPatch： https://edk2.groups.io/g/devel/topic/patch_basetools_cannot/32013233?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,32013233
 
 * Change the build cache option prefix name from --binary- to --cache-: https://bugzilla.tianocore.org/show_bug.cgi?id=1896
+
+### 20190614
+
+* Be working on BZ1894
+Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build: https://bugzilla.tianocore.org/show_bug.cgi?id=1894
+
+```
+https://github.com/meteotest/zarr/commit/a5dc7b30350ac04e8b26a928c0d5833bb819de70
+avoid race condition during chunk write
+When the chunk file is first removed before the new version
+is moved into place, racing reads may encounter a missing chunk.
+Using rename() or replace() without remove() avoids the issue
+on Posix-Systems as the methods are atomic. The fallback of
+remove() -> rename() is included for Windows pre Python 3.3.
+```
+
+https://github.com/zarr-developers/zarr/issues/263
+
