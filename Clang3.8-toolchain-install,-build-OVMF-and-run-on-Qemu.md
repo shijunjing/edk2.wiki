@@ -73,4 +73,10 @@ $ make -C BaseTools/ clean
 $ make -C BaseTools
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
 ```
-
+### Customized clang build in windows:
+Install Visual Studio VS2017, then
+```
+C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
+C:\steven\LLVM\build_NinjaRel>cmake -GNinja ..\llvm-project\llvm -DCMAKE_INSTALL_PREFIX="C:\steven\LLVM\LLVM_InstallRel" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_ENABLE_PROJECTS=lld;clang -DCMAKE_VERBOSE_MAKEFILE=ON -DLLVM_ENABLE_ASSERTIONS=ON
+C:\steven\LLVM\build_NinjaRel>ninja
+```
