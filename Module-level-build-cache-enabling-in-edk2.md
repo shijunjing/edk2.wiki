@@ -1102,4 +1102,7 @@ diff --git a/Platform/Intel/build_bios.py b/Platform/Intel/build_bios.py
          else:
              config["TOOL_CHAIN_TAG"] = "GCC5"
 ```
-
+or 
+```
+C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardMtOlympus -t VS2015x86
+```
