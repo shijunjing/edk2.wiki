@@ -1089,3 +1089,17 @@ Patch: https://edk2.groups.io/g/devel/message/42436
 BZ: Build cache cannot store cache for the same library modules in different arch together(https://bugzilla.tianocore.org/show_bug.cgi?id=1895)
 Patch: https://edk2.groups.io/g/devel/message/42438 
 ```
+### 20190614
+Follow the PurleyOpenBoardPkg BoardMtOlympus python building steps in https://github.com/tianocore/edk2-platforms/tree/master/Platform/Intel, and found the toolchain default is VS2015, not VS2015x86, which cause build fails with MSVC lib.exe path cannot found error. Need update the build_bios.py as below:
+```
+diff --git a/Platform/Intel/build_bios.py b/Platform/Intel/build_bios.py
+@@ -198,7 +198,7 @@ def pre_build(build_config, build_type="DEBUG", silent=False, toolchain=None):
+         config["TOOL_CHAIN_TAG"] = toolchain
+     elif config.get("TOOL_CHAIN_TAG") is None:
+         if os.name == 'nt':
+-            config["TOOL_CHAIN_TAG"] = "VS2015"
++            config["TOOL_CHAIN_TAG"] = "VS2015x86"
+         else:
+             config["TOOL_CHAIN_TAG"] = "GCC5"
+```
+
