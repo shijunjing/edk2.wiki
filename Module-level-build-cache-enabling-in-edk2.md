@@ -1115,3 +1115,10 @@ C:\steven\edk2-platforms\Platform\Intel>python build_bios.py --cleanall
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -t VS2015x86 -p KabylakeRvp3 --hash --binary-source=BinCache
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -t VS2015x86 -p BoardMtOlympus --hash --binary-source=BinCache
 ```
+
+Just sent two new version patch for BZ 1984 and BZ 1895. Please help to review.
+1. BZ: Basetool need CopyFileOnChange function to avoid cache file writing race in multi-thread build(https://bugzilla.tianocore.org/show_bug.cgi?id=1894)
+V2 Patch: https://edk2.groups.io/g/devel/message/42496 
+ 
+1. BZ: Build cache cannot store cache for the same library modules in different arch together(https://bugzilla.tianocore.org/show_bug.cgi?id=1895)
+V3 Patch: https://edk2.groups.io/g/devel/message/42494 
