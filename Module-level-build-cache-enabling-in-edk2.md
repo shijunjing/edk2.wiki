@@ -1106,7 +1106,7 @@ or
 ```
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardMtOlympus -t VS2015x86
 ```
-Test the build cache as below, and it works!
+Test the build cache on PurleyOpenBoardPkg BoardMtOlympus as below, and it works!
 ```
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py --cleanall
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardMtOlympus -t VS2015x86 --hash --binary-destination=BinCache
