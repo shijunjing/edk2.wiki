@@ -1122,3 +1122,8 @@ V2 Patch: https://edk2.groups.io/g/devel/message/42496
  
 1. BZ: Build cache cannot store cache for the same library modules in different arch together(https://bugzilla.tianocore.org/show_bug.cgi?id=1895)
 V3 Patch: https://edk2.groups.io/g/devel/message/42494 
+
+### 20190618
+1. Change the build cache option prefix name from --binary- to --cache-
+(https://bugzilla.tianocore.org/show_bug.cgi?id=1896).
+Patch: https://edk2.groups.io/g/devel/message/42521
