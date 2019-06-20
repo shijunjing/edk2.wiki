@@ -1127,3 +1127,11 @@ V3 Patch: https://edk2.groups.io/g/devel/message/42494
 1. Change the build cache option prefix name from --binary- to --cache-
 (https://bugzilla.tianocore.org/show_bug.cgi?id=1896).
 Patch: https://edk2.groups.io/g/devel/message/42521
+
+### 20190619
+report below two new BZs:
+1. Build cache cannot store .efi and .pdb files in second incremental build 
+https://bugzilla.tianocore.org/show_bug.cgi?id=1915
+
+1. GenFds multi-thread build fails if enable the build cache
+https://bugzilla.tianocore.org/show_bug.cgi?id=1923
