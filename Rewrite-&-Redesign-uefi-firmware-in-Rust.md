@@ -8,6 +8,7 @@
 * Introduce fearless concurrency in Uefi Rust firmware
 * Binary package management, distribution and Rust firmware update
 ### Rust background and useful links:
+* Coreboot developers exploring Rust rewrite (oreboot -“fork of coreboot, with C removed”):https://github.com/oreboot/oreboot 
 * https://www.rust-lang.org/
 * https://www.rust-lang.org/what/embedded
 * Stanford Seminar The Rust Programming Language: https://www.youtube.com/watch?v=SZvs15hC81U
