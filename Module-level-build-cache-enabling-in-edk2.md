@@ -1135,3 +1135,17 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1915
 
 1. GenFds multi-thread build fails if enable the build cache
 https://bugzilla.tianocore.org/show_bug.cgi?id=1923
+
+### 20190624
+report below three new BZs:
+1. Build cache need more comprehensive info to explain why cache miss
+https://bugzilla.tianocore.org/show_bug.cgi?id=1925
+
+1. Build Cache very easily miss because of monolithic platform hash
+https://bugzilla.tianocore.org/show_bug.cgi?id=1927
+
+1. Windows debug build is not reproducible even in the same path workspace
+https://bugzilla.tianocore.org/show_bug.cgi?id=1933
+
+Bob's wiki, very useful for the build cache missing (BZ 1927) solution:
+https://github.com/BobCF/edk2/wiki/Multiple-thread-AutoGen
