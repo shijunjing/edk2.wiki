@@ -1176,3 +1176,4 @@ Be working on the BZ 1925 to print more info for cache miss. Meet a unstable fil
   WindowsError: [Error 32] The process cannot access the file because it is being used by another process 
 ```
 After some investigation, I found it is related to the file access through windows share folder in network (e.g. \\10.239.219.158\jshi19\wksp_efi) . This issue is very easy to happen when I use beyondcompare to sync the remote code between the local WhitleyRp and linux VM. If I keep the beyondcompare opened to compare some Basetool python files in share folder (\\10.239.219.158\jshi19\wksp_efi\edk2-2\BaseTools) and build the WhitleyRp at the same time, the WindowsError: [Error 32] issue will rais easily. If I close the beyondcompare and build the WhitleyRp, then the build will pass.
+* so, a suggestion to build WhiteyRp is don't access the share folder in network when WhiteyRp is building!
