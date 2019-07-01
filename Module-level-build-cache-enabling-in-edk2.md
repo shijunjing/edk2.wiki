@@ -1149,3 +1149,30 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1933
 
 Bob's wiki, very useful for the build cache missing (BZ 1927) solution:
 https://github.com/BobCF/edk2/wiki/Multiple-thread-AutoGen
+
+### 20190626
+Be working on the BZ 1925 to print more info for cache miss. Meet a unstable file copy exception that CopyFileOnChange sometimes will fail with message: "WindowsError: [Error 32] The process cannot access the file because it is being used by another process". Below is the exception call stack:
+```
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\build\build.py", line 2119, in _MultiThreadBuildPlatform
+  Ma.CreateMakeFile(True)
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\Common\caching.py", line 24, in CallMeHere
+  Value = self._function(obj, *args,**kwargs)
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\AutoGen.py", line 3996, in CreateMakeFile
+  if Makefile.Generate():
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\GenMake.py", line 192, in Generate
+  FileContent = self._TEMPLATE_.Replace(self._TemplateDict)
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\GenMake.py", line 473, in _TemplateDict
+  self.ProcessDependentLibrary()
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\GenMake.py", line 1088, in ProcessDependentLibrary
+  if not LibraryAutoGen.IsBinaryModule and not LibraryAutoGen.CanSkipbyHash():
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\AutoGen.py", line 4174, in CanSkipbyHash
+  if GlobalData.gBinCacheSource and self.AttemptModuleCacheCopy():
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\AutoGen\AutoGen.py", line 3947, in AttemptModuleCacheCopy
+  CopyFileOnChange(File, destination_dir)
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\Common\Misc.py", line 548, in CopyFileOnChange
+  os.rename(tempname, DstFile)
+  File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\Common\LongFilePathOs.py", line 49, in rename
+  return os.rename(LongFilePath(old), LongFilePath(new))
+  WindowsError: [Error 32] The process cannot access the file because it is being used by another process 
+```
+After some investigation, I found it is related to the file access through windows share folder in network (e.g. \\10.239.219.158\jshi19\wksp_efi) . This issue is very easy to happen when I use beyondcompare to sync the remote code between the local WhitleyRp and linux VM. If I keep the beyondcompare opened to compare some Basetool python files in share folder (\\10.239.219.158\jshi19\wksp_efi\edk2-2\BaseTools) and build the WhitleyRp at the same time, the WindowsError: [Error 32] issue will rais easily. If I close the beyondcompare and build the WhitleyRp, then the build will pass.
