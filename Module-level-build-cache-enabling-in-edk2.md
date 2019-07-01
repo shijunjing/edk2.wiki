@@ -1150,7 +1150,7 @@ https://bugzilla.tianocore.org/show_bug.cgi?id=1933
 Bob's wiki, very useful for the build cache missing (BZ 1927) solution:
 https://github.com/BobCF/edk2/wiki/Multiple-thread-AutoGen
 
-### 20190626
+### 20190628
 Be working on the BZ 1925 to print more info for cache miss. Meet a unstable file copy exception that CopyFileOnChange sometimes will fail with message: "WindowsError: [Error 32] The process cannot access the file because it is being used by another process". Below is the exception call stack:
 ```
   File "C:\steven\edkrepo\WhitleyRp\edk2\BaseTools\Source\Python\build\build.py", line 2119, in _MultiThreadBuildPlatform
