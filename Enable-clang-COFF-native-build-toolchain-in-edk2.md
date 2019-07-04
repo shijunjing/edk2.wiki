@@ -398,7 +398,7 @@ LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f8
 
 Andrew's suggestion: https://edk2.groups.io/g/devel/message/41091
 
-* 20190704
+### 20190704
 Build clang, lld and other llvm tools in linux:
 ```
 jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/llvm/llvm-project.git
