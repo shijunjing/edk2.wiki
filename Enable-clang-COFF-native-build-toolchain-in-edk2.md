@@ -443,5 +443,5 @@ jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ source edksetup.sh
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN=~/llvm/llvm-project/releaseinstall/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG7WIN_BIN=~/llvm/llvm-project/releaseinstall/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ ./edksetup.sh --reconfig
-jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN -DDEBUG_ON_SERIAL_PORT
 ```
