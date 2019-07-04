@@ -452,4 +452,11 @@ Build clang, lld and other llvm tools in windows with Ninja + Visual Studio 2017
 Open "Developer command Prompt for VS2017"  with administrator permission
 C:\steven\LLVM\llvm-project\releasebuild>cmake -GNinja ..\llvm -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DLLVM_OPTIMIZED_TABLEGEN=ON  -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=..\releaseinstall\ -DLLVM_ENABLE_PROJECTS="lld;clang;compiler-rt;clang-tools-extra"
 C:\steven\LLVM\llvm-project\releasebuild>ninja
+C:\steven\LLVM\llvm-project\releasebuild>ninja install
+```
+Build the edk2 ovmf with the latest clang and lld in windows:
+```
+C:\steven\lgao4\edk2>edksetup.bat ForceRebuild
+C:\steven\lgao4\edk2>set CLANG7WIN_BIN=C:\steven\LLVM\llvm-project\releaseinstall\bin\
+C:\steven\lgao4\edk2>build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN -DDEBUG_ON_SERIAL_PORT
 ```
