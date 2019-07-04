@@ -399,6 +399,7 @@ LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f8
 Andrew's suggestion: https://edk2.groups.io/g/devel/message/41091
 
 * 20190704
+Build clang, lld and other llvm tools in linux:
 ```
 jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/llvm/llvm-project.git
 jshi19@ub2-uefi-b01:~/llvm$ cd llvm-project/releasebuild/
@@ -445,4 +446,10 @@ jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG7WIN_BIN=~/llvm/llvm-proj
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ ./edksetup.sh --reconfig
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN -DDEBUG_ON_SERIAL_PORT
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/lgao4/edk2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/OVMF.fd -global e1000.romfile=""  -machine q35 -serial mon:stdio -display none
+```
+Build clang, lld and other llvm tools in windows with Ninja + Visual Studio 2017 build:
+```
+Open "Developer command Prompt for VS2017"  with administrator permission
+C:\steven\LLVM\llvm-project\releasebuild>cmake -GNinja ..\llvm -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DLLVM_OPTIMIZED_TABLEGEN=ON  -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=..\releaseinstall\ -DLLVM_ENABLE_PROJECTS="lld;clang;compiler-rt;clang-tools-extra"
+C:\steven\LLVM\llvm-project\releasebuild>ninja
 ```
