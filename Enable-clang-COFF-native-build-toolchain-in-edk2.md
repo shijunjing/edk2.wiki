@@ -424,6 +424,21 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make install -j 4
 ```
 Build the edk2 ovmf with the latest clang and lld:
 ```
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ git diff
+diff --git a/BaseTools/Conf/tools_def.template b/BaseTools/Conf/tools_def.template
+@@ -5089,9 +5089,9 @@ NOOPT_CLANGxVS15_X64_DLINK_FLAGS    = /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:RE
+ ####################################################################################
+ *_CLANG7WIN_*_*_FAMILY                = GCC
+ *_CLANG7WIN_*_*_BUILDRULEFAMILY       = CLANGWIN
+-*_CLANG7WIN_*_MAKE_PATH               = nmake
++*_CLANG7WIN_*_MAKE_PATH               = make
+ *_CLANG7WIN_*_*_DLL                   = ENV(CLANG7WIN_DLL)
+-*_CLANG7WIN_*_ASL_PATH                = DEF(DEFAULT_WIN_ASL_BIN)
++*_CLANG7WIN_*_ASL_PATH                = DEF(UNIX_IASL_BIN)
+
+ *_CLANG7WIN_*_APP_FLAGS               =
+ *_CLANG7WIN_*_ASL_FLAGS               = DEF(DEFAULT_WIN_ASL_FLAGS)
+
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ source edksetup.sh
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN=~/llvm/llvm-project/releaseinstall/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG7WIN_BIN=~/llvm/llvm-project/releaseinstall/bin/
