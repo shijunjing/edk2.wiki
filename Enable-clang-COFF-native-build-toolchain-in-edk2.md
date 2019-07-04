@@ -397,3 +397,12 @@ LLD 9.0.0 (https://github.com/llvm-mirror/lld.git aa7adc0ec804b689771f11d52e39f8
 * 20190521
 
 Andrew's suggestion: https://edk2.groups.io/g/devel/message/41091
+
+* 20190704
+```
+jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/llvm/llvm-project.git
+jshi19@ub2-uefi-b01:~/llvm$ cd llvm-project/releasebuild/
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_CXX_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/g++" -DCMAKE_C_COMPILER="/home/jshi19/wksp_efi/distcc/distcc_ln/gcc" -DLLVM_OPTIMIZED_TABLEGEN=ON -DLLVM_BINUTILS_INCDIR=/home/jshi19/llvm/binutils-2.31/include -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=../releaseinstall/ -DLLVM_ENABLE_PROJECTS="lld;clang;compiler-rt;clang-tools-extra"
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make -j 24
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make install
+```
