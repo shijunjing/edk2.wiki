@@ -423,7 +423,7 @@ diff --git a/lld/COFF/Config.h b/lld/COFF/Config.h
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make -j 24
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make install -j 4
 ```
-Build the edk2 ovmf with the latest clang and lld:
+Build the edk2 ovmf with the latest clang and lld in linux, and boot qemu in linux successfully!
 ```
 jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ git diff
 diff --git a/BaseTools/Conf/tools_def.template b/BaseTools/Conf/tools_def.template
@@ -454,9 +454,10 @@ C:\steven\LLVM\llvm-project\releasebuild>cmake -GNinja ..\llvm -DCMAKE_BUILD_TYP
 C:\steven\LLVM\llvm-project\releasebuild>ninja
 C:\steven\LLVM\llvm-project\releasebuild>ninja install
 ```
-Build the edk2 ovmf with the latest clang and lld in windows:
+Build the edk2 ovmf with the latest clang and lld in windows, and boot qemu in windows successfully!
 ```
 C:\steven\lgao4\edk2>edksetup.bat ForceRebuild
 C:\steven\lgao4\edk2>set CLANG7WIN_BIN=C:\steven\LLVM\llvm-project\releaseinstall\bin\
 C:\steven\lgao4\edk2>build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN -DDEBUG_ON_SERIAL_PORT
+C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe" -m 5120 -smp 1 -bios c:\steven\lgao4\edk2\Build\Ovmf3264\DEBUG_CLANG7WIN\FV\OVMF.fd -global e1000.romfile=""  -machine q35 -serial mon:stdio
 ```
