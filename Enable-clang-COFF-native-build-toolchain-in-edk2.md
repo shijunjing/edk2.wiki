@@ -1,5 +1,5 @@
 We've enabled the windows version clang tool-chain through the CLANG38 in edk2, which is based on ld.lld and has GCC style build options. The new CLANG38+ld.lld can pass edk2 build in both windows and Linux now. The enabling details: 
-"https://github.com/shijunjing/edk2/wiki/LLVM-LLD-linker-enabling-in-edk2-build":https://github.com/shijunjing/edk2/wiki/LLVM-LLD-linker-enabling-in-edk2-build
+https://github.com/shijunjing/edk2/wiki/LLVM-LLD-linker-enabling-in-edk2-build
 
 The Clang38 is good, but it need two link steps to generate Uefi executable binary: EFL binary firstly, then convert EFL to COFF with GenFw tool. Because the llvm linker offer a native COFF linker, lld-link, which can directly produce the COFF executable DLL binary for efi module. We don't need generate EFL binary firstly then convert EFL to COFF actually. 
 
@@ -187,9 +187,9 @@ lld-link: error: undefined symbol: _Foo
 * ~/llvm/wrongcode/lld-link$ ~/llvm/releaseinstall/bin/lld-link main.obj foo.obj /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /DLL /ENTRY:main /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER: /DEBUG:GHASH /Machine:X64
 ```
 Have written to the lld-link owner for the suggestion:
-"http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html
+http://lists.llvm.org/pipermail/llvm-dev/2019-February/130282.html
 
-Suggestion from the community ("http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html) that my preprocessor not set right target. After double check my clangcl38 option, I find I missed below two important TARGET option.
+Suggestion from the community (http://lists.llvm.org/pipermail/llvm-dev/2019-February/130285.html) that my preprocessor not set right target. After double check my clangcl38 option, I find I missed below two important TARGET option.
 ```
 DEFINE CLANGCL8_IA32_TARGET          = --target=i686-pc-win32-coff
 DEFINE CLANGCL8_X64_TARGET           = --target=x86_64-pc-win32-coff
@@ -331,7 +331,7 @@ C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe"  -pflash Bui
 ```
 * 20190227
 
-1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice: "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html
+1. For the issue of lld-link crash when build SnpDxe module, figure out a simplified reproduce example and sent it to the lld-link owner for advice: http://lists.llvm.org/pipermail/llvm-dev/2019-February/130593.html
 ```
 $ cat main.c
 typedef struct {
