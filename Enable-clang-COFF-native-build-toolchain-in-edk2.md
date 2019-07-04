@@ -422,3 +422,11 @@ diff --git a/lld/COFF/Config.h b/lld/COFF/Config.h
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make -j 24
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/releasebuild$ make install -j 4
 ```
+Build the edk2 ovmf with the latest clang and lld:
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ source edksetup.sh
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANGCL8_BIN=~/llvm/llvm-project/releaseinstall/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ export CLANG7WIN_BIN=~/llvm/llvm-project/releaseinstall/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ ./edksetup.sh --reconfig
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN
+```
