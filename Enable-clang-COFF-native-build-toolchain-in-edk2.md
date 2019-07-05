@@ -476,5 +476,41 @@ jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinsta
 jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X86 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
 lld-link: error: undefined symbol: __fltused
 >>> referenced by lto.tmp
+```
+Have asked above issue in llvm dev forum and got feedback: http://lists.llvm.org/pipermail/llvm-dev/2019-July/133656.html. Then figure out a solution as below to add the symbol _fltused.
+```
+diff --git a/CryptoPkg/Library/IntrinsicLib/MemoryIntrinsics.c b/CryptoPkg/Library/IntrinsicLib/MemoryIntrinsics.c
+@@ -21,7 +21,16 @@ typedef UINTN  size_t;
 
+ /* OpenSSL will use floating point support, and C compiler produces the _fltused
+    symbol by default. Simply define this symbol here to satisfy the linker. */
+-int _fltused = 1;
++volatile int _fltused = 0;
++RETURN_STATUS
++EFIAPI
++IntrinsicLibConstructor (
++  VOID
++  )
++{
++  _fltused = 0;
++  return RETURN_SUCCESS;
++}
+```
+Now the NetworkPkg X64 can build pass, but IA32 build fails with lld crash at TlsDxe.inf:
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p NetworkPkg/NetworkPkg.dsc -a X64 -t CLANG7WIN
+jshi19@ub2-uefi-b01:~/wksp_efi/lgao4/edk2$ build -p NetworkPkg/NetworkPkg.dsc -a IA32 -t CLANG7WIN
+Stack dump:
+0.      Program arguments: /home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link /OUT:/home/jshi19/wksp_efi/lgao4/edk2/Build/NetworkPkg/DEBUG_CLANG7WIN/IA32/NetworkPkg/TlsDxe/TlsDxe/DEBUG/TlsDxe.dll /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /MACHINE:X86 /DLL /ENTRY:_ModuleEntryPoint /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DEBUG:GHASH @/home/jshi19/wksp_efi/lgao4/edk2/Build/NetworkPkg/DEBUG_CLANG7WIN/IA32/NetworkPkg/TlsDxe/TlsDxe/OUTPUT/static_library_files.lst
+ #0 0x000055557fc3468a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x29068a)
+ #1 0x000055557fc32364 llvm::sys::RunSignalHandlers() (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x28e364)
+ #2 0x000055557fc324a2 SignalHandler(int) (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x28e4a2)
+ #3 0x00007fcf50f6a890 __restore_rt (/lib/x86_64-linux-gnu/libpthread.so.0+0x12890)
+ #4 0x000055557fc8c6a5 lld::coff::markLive(llvm::ArrayRef<lld::coff::Chunk*>) (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x2e86a5)
+ #5 0x000055557fc68a9b lld::coff::LinkerDriver::link(llvm::ArrayRef<char const*>) (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x2c4a9b)
+ #6 0x000055557fc696a8 lld::coff::link(llvm::ArrayRef<char const*>, bool, llvm::raw_ostream&) (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x2c56a8)
+ #7 0x000055557fba4b6c main (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x200b6c)
+ #8 0x00007fcf4fa41b97 __libc_start_main /build/glibc-OTsEL5/glibc-2.27/csu/../csu/libc-start.c:344:0
+ #9 0x000055557fc0080a _start (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x25c80a)
+Segmentation fault (core dumped)
 ```
