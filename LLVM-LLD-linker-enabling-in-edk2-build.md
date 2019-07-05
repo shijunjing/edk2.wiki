@@ -315,7 +315,7 @@ OK, next work should be to investigate why the lld don't write the R_X86_64_64 v
 Good news. I’ve enabled the ld.lld and the Clang38 toolchain can work in both linux windows now! 
 All edk2 OvmfPkgX64, OvmfPkgIa32X64 and OvmfPkgIa32 platforms can pass build in window and successfully boot Qemu now. 
 Need to add --apply-dynamic-relocs to force ld.lld write relocation. Below is the enabling patch.
-Details see below mail discussion: "http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html":http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
+Details see below mail discussion: http://lists.llvm.org/pipermail/llvm-dev/2019-January/129679.html
 ```
 From e1bf50c14d2175579c962d793623dd24cd3d919e Mon Sep 17 00:00:00 2001
 From: "Shi, Steven" <steven.shi@intel.com>
