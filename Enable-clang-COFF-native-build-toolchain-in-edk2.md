@@ -467,14 +467,13 @@ C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe" -m 5120 -smp
 
 ```
 jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/clang -c -Oz -flto -target x86_64-unknown-windows main.c -o main.obj
-jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/llvm-lib main.obj /OUT:main.lib 
 jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X64 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
 :mainfunction main.obj /OUT:main.dll
 lld-link: error: undefined symbol: _fltused
 >>> referenced by lto.tmp
 
 jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/clang -c -Oz -flto -target i686-unknown-windows main.c -o main.obj
-jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/llvm-lib main.obj /OUT:main.lib  jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X86 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X86 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
 lld-link: error: undefined symbol: __fltused
 >>> referenced by lto.tmp
 
