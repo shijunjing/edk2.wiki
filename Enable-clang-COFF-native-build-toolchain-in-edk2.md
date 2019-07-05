@@ -462,3 +462,20 @@ C:\steven\lgao4\edk2>set CLANG7WIN_BIN=C:\steven\LLVM\llvm-project\releaseinstal
 C:\steven\lgao4\edk2>build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN -DDEBUG_ON_SERIAL_PORT
 C:\steven\lgao4\edk2>"C:\Program Files\qemu\qemu-system-x86_64.exe" -m 5120 -smp 1 -bios c:\steven\lgao4\edk2\Build\Ovmf3264\DEBUG_CLANG7WIN\FV\OVMF.fd -global e1000.romfile=""  -machine q35 -serial mon:stdio
 ```
+
+### 20190705
+
+```
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/clang -c -Oz -flto -target x86_64-unknown-windows main.c -o main.obj
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/llvm-lib main.obj /OUT:main.lib 
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X64 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
+:mainfunction main.obj /OUT:main.dll
+lld-link: error: undefined symbol: _fltused
+>>> referenced by lto.tmp
+
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/clang -c -Oz -flto -target i686-unknown-windows main.c -o main.obj
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/llvm-lib main.obj /OUT:main.lib  jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link2$ ~/llvm/llvm-project/releaseinstall/bin/lld-link /machine:X86 /DLL /ENTRY:mainfunction main.obj /OUT:main.dll
+lld-link: error: undefined symbol: __fltused
+>>> referenced by lto.tmp
+
+```
