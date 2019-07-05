@@ -310,7 +310,7 @@ The -Wl,-pie option cause the lld don't write the R_X86_64_64 values in ".data" 
 
 OK, next work should be to investigate why the lld don't write the R_X86_64_64 values in ".data" section if -Wl,-pie option is used.
 
-* Status in 20190129:
+### Status in 20190129:
 
 Good news. I’ve enabled the ld.lld and the Clang38 toolchain can work in both linux windows now! 
 All edk2 OvmfPkgX64, OvmfPkgIa32X64 and OvmfPkgIa32 platforms can pass build in window and successfully boot Qemu now. 
