@@ -1177,3 +1177,8 @@ Be working on the BZ 1925 to print more info for cache miss. Meet a unstable fil
 ```
 After some investigation, I found it is related to the file access through windows share folder in network (e.g. \\10.239.219.158\jshi19\wksp_efi) . This issue is very easy to happen when I use beyondcompare to sync the remote code between the local WhitleyRp and linux VM. If I keep the beyondcompare opened to compare some Basetool python files in share folder (\\10.239.219.158\jshi19\wksp_efi\edk2-2\BaseTools) and build the WhitleyRp at the same time, the WindowsError: [Error 32] issue will rais easily. If I close the beyondcompare and build the WhitleyRp, then the build will pass.
 * so, a suggestion to build WhiteyRp is don't access the share folder in network when WhiteyRp is building!
+
+### 20190708
+Need to cherry-pick two below patches from edk2 to support "INF RuleOverride = MICROCODE $(PLATFORM_SI_BIN_PACKAGE)/Microcode/MicrocodeUpdates.inf"
+* 04797875d1d53e53e31eca4fa01bc3cf6929f39c    
+* 6b74ccf0f8b53256b696ce921d50b873f6f9db57
