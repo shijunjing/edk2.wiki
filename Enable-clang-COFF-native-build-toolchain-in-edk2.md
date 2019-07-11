@@ -514,3 +514,26 @@ Stack dump:
  #9 0x000055557fc0080a _start (/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link+0x25c80a)
 Segmentation fault (core dumped)
 ```
+### 20190711
+I narrow down the below code snippet from openssl which can reproduce the lld-link crash. I’ve simplified the TlsDxe module and create a new branch: lldcrash_TlsDxe for our further narrow.
+```
+unsigned char *ssl_add_serverhello_tlsext_new(unsigned char *buf)
+{
+    unsigned char *ret = buf;
+    const unsigned char cryptopro_ext[36] = {
+        0xfd, 0xe8,         /* 65000 */
+        0x00, 0x20,         /* 32 bytes length */
+        0x30, 0x1e, 0x30, 0x08, 0x06, 0x06, 0x2a, 0x85,
+        0x03, 0x02, 0x02, 0x09, 0x30, 0x08, 0x06, 0x06,
+        0x2a, 0x85, 0x03, 0x02, 0x02, 0x16, 0x30, 0x08,
+        0x06, 0x06, 0x2a, 0x85, 0x03, 0x02, 0x02, 0x17
+    };
+    CopyMem(ret, cryptopro_ext, sizeof(cryptopro_ext));
+    return ret;
+}
+```
+Please try the below command to build the TlsDxe module in the lldcrash_TlsDxe branch and continue to simplify it and figure out a minimal test case.
+```
+$ git checkout lldcrash_TlsDxe
+$ build -p NetworkPkg/NetworkPkg.dsc -a IA32 -t CLANG7WIN  -m NetworkPkg/TlsDxe/TlsDxe.inf
+```
