@@ -1253,7 +1253,20 @@ Make cache greatly improve the cache hit rate. But it depends on the makefile an
 Build cache need to work in multiple process way
 https://bugzilla.tianocore.org/show_bug.cgi?id=1975
 
-Add GenLibHashChainInChildProcess to build all lib in parallel. Now  build all modules as library in child process. Still need a build  process queue to do the module final hash value and check in  parallel way.
+Add GenLibHashChainInChildProcess to build all lib in parallel. Now build all modules as library in child process succussfully. But still need a build  process queue to do the module final hash value and check in  parallel way. 
+```
+\\10.239.219.158\jshi19\wksp_efi\bfeng1\edk2\BaseTools\Source\Python\AutoGen\AutoGenWorker.py
+    def test_run(self):
+            ... ...
+            Ma = ModuleAutoGen(self.Wa,module_metafile,target,toolchain,arch,PlatformMetaFile,self.data_pipe)
+            Ma.IsLibrary = IsLib
+            Ma.CreateCodeFile()
+            Ma.CreateMakeFile(GenFfsList=FfsCmd.get((Ma.MetaFile.File, Ma.Arch),[]))
+            #print(str(Ma))
+            #EdkLogger.quiet("EdkLogger.quiet: %s" % str(Ma))
+            Ma.GenLibHashChainInChildProcess(self.share_data)
+```
+I've push the code to my repository as below.
 ```
 jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git push steven MAuto2_buildcache
 jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git remote show steven
