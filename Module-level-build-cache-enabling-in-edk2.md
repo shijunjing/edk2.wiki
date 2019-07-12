@@ -1252,3 +1252,18 @@ Make cache greatly improve the cache hit rate. But it depends on the makefile an
 * Have submitted a feature request BZ:
 Build cache need to work in multiple process way
 https://bugzilla.tianocore.org/show_bug.cgi?id=1975
+
+Add GenLibHashChainInChildProcess to build all lib in parallel. Now  build all modules as library in child process. Still need a build  process queue to do the module final hash value and check in  parallel way.
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git push steven MAuto2_buildcache
+jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git remote show steven
+* remote steven
+  Fetch URL: https://github.com/shijunjing/edk2.git
+  Push  URL: https://github.com/shijunjing/edk2.git
+  HEAD branch: master
+  Remote branches:
+    GCC61_v1             new (next fetch will store in remotes/steven)
+    MAuto2               tracked
+    MAuto2_buildcache    tracked
+  ...
+```
