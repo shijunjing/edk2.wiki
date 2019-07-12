@@ -1246,3 +1246,5 @@ def GenModuleHash(self):
                 #m.update(GlobalData.gModuleHash[Lib].encode('utf-8'))
 ...
 ```
+### 20190712
+Make cache greatly improve the cache hit rate. But it depends on the makefile and have to wait for the whole autogen GenC/GenMake finish. In my test, it causes the build cache become slow when the most build modules can cache hit. And the make cache module hash is generated and checked one by one now which bring significant overhead into the autogen (4+ min in whitley). So, we need to enhance the autogen from single process to multipul process. Bob already offer a multipul process autogen solution in the branch: https://github.com/BobCF/edk2/tree/MAuto2. I'm working on porting the make cache to this branch.
