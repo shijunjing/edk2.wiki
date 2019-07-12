@@ -1266,7 +1266,7 @@ Add GenLibHashChainInChildProcess to build all lib in parallel. Now build all mo
             #EdkLogger.quiet("EdkLogger.quiet: %s" % str(Ma))
             Ma.GenLibHashChainInChildProcess(self.share_data)
 ```
-I've push the code to my repository as below.
+I've pushed the code to my edk2 repository branch MAuto2_buildcache as below.
 ```
 jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git push steven MAuto2_buildcache
 jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git remote show steven
