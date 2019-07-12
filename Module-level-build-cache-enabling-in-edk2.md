@@ -1182,3 +1182,67 @@ After some investigation, I found it is related to the file access through windo
 Need to cherry-pick two below patches from edk2 to support "INF RuleOverride = MICROCODE $(PLATFORM_SI_BIN_PACKAGE)/Microcode/MicrocodeUpdates.inf"
 * 04797875d1d53e53e31eca4fa01bc3cf6929f39c    
 * 6b74ccf0f8b53256b696ce921d50b873f6f9db57
+
+### 20190710
+Current binary cache bases on the '--hash' featrue which depends on the monolithic platform and package meta files （dsc, fdf, dec), and cause the cache is very easy to miss. I collect some build cache data about current module dependency files number and percentage on WhitleyRp and Ovmf platform. Overall, Ovmf module depends on 30~35% of all the platform build files, and WhitleyRp module depends on **~70% ** of all the platform build files which is very bad. We should find a better way to more accurately collect the WhitleyRp module dependency files.
+* Original
+1. WhitleyRp:
+all module number and dependency files number:   "modules number: 1215",   "files number: 18488",
+PciBus module dependency files number: ~13000, 13000/18488= 70.31%
+DxeCore module dependency files number: ~13000, 13000/18488= 70.31%
+1. OvmfPkgIa32X64:
+all module number and dependency files number:   "modules number:265",   "files number:3049",
+PciBus module dependency files number and percentage: ~925, 925/3049= 30.33%
+DxeCore module dependency files number and percentage: ~1075, 1075/3049= 35.25%
+* Add header files filter as below to only keep ('.h', '.inc', '.in') as pakcage interface files:
+                for Root, Dirs, Files in os.walk(str(inc)):
+                    for File in sorted(Files, key=lambda x: str(x)):
+                        if not File.lower().endswith(('.h', '.inc', '.in')):
+                            continue
+
+1. WhitleyRp:
+all module number and dependency files number:   "modules number: 1215",   "files number: 17140",
+PciBus module dependency files number: ~11500, 11500/17140= 67.9%
+DxeCore module dependency files number: ~11500, 11500/17140= 67.9%
+
+1. OvmfPkgIa32X64:
+all module number and dependency files number:   "modules number:265",   "files number: 3048",
+PciBus module dependency files number and percentage: ~925, 925/3048= 30.34%
+DxeCore module dependency files number and percentage: ~1075, 1075/3048= 35.26%
+
+
+So, to solve the high rate cahce missing issue, rewrite the module hash algorithms to implement the Make Cache: https://github.com/shijunjing/edk2/tree/buildcache. This make cache only depends on the module Makefile information which much more fine-grain.
+
+```
+def GenModuleHash(self):
+...
+        # Add Makefile
+        if self.Makefile is not None:
+            MakefileType = self.Makefile._FileType
+            MakefileName = self.Makefile._FILE_NAME_[MakefileType]
+            MakefilePath = os.path.join(self.MakeFileDir, MakefileName)
+            DependencyFileSet.add(MakefilePath)
+            # Add header files
+            if self.Makefile.DependencyHeaderFileSet:
+                for File in self.Makefile.DependencyHeaderFileSet:
+                    DependencyFileSet.add(File)
+        # Add AutoGen files
+        if self.AutoGenFileList:
+            for File in set(self.AutoGenFileList):
+                DependencyFileSet.add(File)
+        # Add Module Meta file
+        DependencyFileSet.add(self.MetaFile)
+        # Add Module's source files
+        if self.SourceFileList:
+            for File in set(self.SourceFileList):
+                DependencyFileSet.add(File)
+        # Add all Library dependency files
+        if self.LibraryAutoGenList:
+            for Lib in self.LibraryAutoGenList:
+                if Lib not in GlobalData.gModuleHash:
+                    Lib.GenModuleHash()
+                for (File, Hash) in GlobalData.gModuleHashChain[Lib]:
+                    DependencyFileSet.add(File)
+                #m.update(GlobalData.gModuleHash[Lib].encode('utf-8'))
+...
+```
