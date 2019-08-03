@@ -597,4 +597,9 @@ Optional/Image header
     Alignment of sections:           0x1000
     Alignment factor:                0x20
 ...
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link4$ ll main.dll
+-rwxrwxr-x 1 jshi19 jshi19 544 Aug  3 20:10 main.dll*
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link4$ "/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link" /OUT:main.dll /MACHINE:X86 /DLL /ENTRY:main /ALIGN:32 main.obj /FILEALIGN:4096
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link4$ ll main.dll
+-rwxrwxr-x 1 jshi19 jshi19 8192 Aug  3 20:14 main.dll*
 ```
