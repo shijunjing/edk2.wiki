@@ -537,3 +537,9 @@ Please try the below command to build the TlsDxe module in the lldcrash_TlsDxe b
 $ git checkout lldcrash_TlsDxe
 $ build -p NetworkPkg/NetworkPkg.dsc -a IA32 -t CLANG7WIN  -m NetworkPkg/TlsDxe/TlsDxe.inf
 ```
+### 20190715
+lld owner confirmed above crash issue is a lld coff bug: http://lists.llvm.org/pipermail/llvm-dev/2019-July/133969.html
+
+I've submitted the BZ for this issue:
+Bug 42626 - lld-link crash when build openssl with LTO
+https://bugs.llvm.org/show_bug.cgi?id=42626
