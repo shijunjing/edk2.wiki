@@ -543,3 +543,58 @@ lld owner confirmed above crash issue is a lld coff bug: http://lists.llvm.org/p
 I've submitted the BZ for this issue:
 Bug 42626 - lld-link crash when build openssl with LTO
 https://bugs.llvm.org/show_bug.cgi?id=42626
+
+###20190803
+
+Debug the lld-link section alignment option doesn't work issue.
+Install the readpe command from http://pev.sourceforge.net/ in both linux and windows:
+```
+$ sudo apt install pev
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link4$ make
+"/home/jshi19/llvm/llvm-project/releaseinstall/bin/clang" -target i686-unknown-windows -fno-builtin -c -o main.obj  main.c
+"/home/jshi19/llvm/llvm-project/releaseinstall/bin/lld-link" /OUT:main.dll /MACHINE:X86 /DLL /ENTRY:main /ALIGN:32 /FILEALIGN:32 main.obj
+jshi19@ub2-uefi-b01:~/llvm/wrongcode/lld-link4$ readpe main.dll
+DOS Header
+    Magic number:                    0x5a4d (MZ)
+    Bytes in last page:              120
+    Pages in file:                   1
+    Relocations:                     0
+    Size of header in paragraphs:    4
+    Minimum extra paragraphs:        0
+    Maximum extra paragraphs:        0
+    Initial (relative) SS value:     0
+    Initial SP value:                0
+    Initial IP value:                0
+    Initial (relative) CS value:     0
+    Address of relocation table:     0x40
+    Overlay number:                  0
+    OEM identifier:                  0
+    OEM information:                 0
+    PE header offset:                0x78
+COFF/File header
+    Machine:                         0x14c IMAGE_FILE_MACHINE_I386
+    Number of sections:              1
+    Date/time stamp:                 1564834257 (Sat, 03 Aug 2019 12:10:57 UTC)
+    Symbol Table offset:             0
+    Number of symbols:               0
+    Size of optional header:         0xe0
+    Characteristics:                 0x2102
+    Characteristics names
+                                         IMAGE_FILE_EXECUTABLE_IMAGE
+                                         IMAGE_FILE_32BIT_MACHINE
+                                         IMAGE_FILE_DLL
+Optional/Image header
+    Magic number:                    0x10b (PE32)
+    Linker major version:            14
+    Linker minor version:            0
+    Size of .text section:           0x20
+    Size of .data section:           0
+    Size of .bss section:            0
+    Entrypoint:                      0x1000
+    Address of .text section:        0x1000
+    Address of .data section:        0
+    ImageBase:                       0x10000000
+    Alignment of sections:           0x1000
+    Alignment factor:                0x20
+...
+```
