@@ -544,7 +544,7 @@ I've submitted the BZ for this issue:
 Bug 42626 - lld-link crash when build openssl with LTO
 https://bugs.llvm.org/show_bug.cgi?id=42626
 
-###20190803
+### 20190803
 
 Debug the lld-link section alignment option doesn't work issue.
 Install the readpe command from http://pev.sourceforge.net/ in both linux and windows:
