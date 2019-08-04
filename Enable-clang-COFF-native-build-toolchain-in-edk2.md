@@ -618,3 +618,4 @@ lld\COFF\Writer.cpp
   pe->SectionAlignment = pageSize;
   pe->FileAlignment = config->fileAlign;
 ```
+Have sent mail to lld owner for this issue: http://lists.llvm.org/pipermail/llvm-dev/2019-August/134351.html
