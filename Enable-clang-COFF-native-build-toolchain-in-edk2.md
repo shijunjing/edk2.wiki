@@ -618,6 +618,15 @@ lld\COFF\Writer.cpp
   pe->SectionAlignment = pageSize;
   pe->FileAlignment = config->fileAlign;
 ```
+Use the readpe command to see the PE/COFF header info in windows:
+```
+C:\steven\pev-0.80-win32>readpe.exe c:\steven\edk2-fork\Build\Ovmf3264\NOOPT_VS2015x86\IA32\PeiCore.efi -H
+...
+    Alignment of sections:           0x20
+    Alignment factor:                0x20
+...
+```
+
 Have sent mail to lld owner for this issue: http://lists.llvm.org/pipermail/llvm-dev/2019-August/134351.html
 
 ### 20190805
