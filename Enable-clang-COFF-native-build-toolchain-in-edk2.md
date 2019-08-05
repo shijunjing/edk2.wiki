@@ -619,3 +619,7 @@ lld\COFF\Writer.cpp
   pe->FileAlignment = config->fileAlign;
 ```
 Have sent mail to lld owner for this issue: http://lists.llvm.org/pipermail/llvm-dev/2019-August/134351.html
+
+### 20190805
+
+lld owner confirmed it is a bug and can be enhanced to not hard-coded the /ALIGN option. The owner filed this bug as https://reviews.llvm.org/D65736 and created a patch for me to test.
