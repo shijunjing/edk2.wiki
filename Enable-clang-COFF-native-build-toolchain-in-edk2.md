@@ -632,3 +632,16 @@ Have sent mail to lld owner for this issue: http://lists.llvm.org/pipermail/llvm
 ### 20190805
 
 lld owner confirmed it is a bug and can be enhanced to not hard-coded the /ALIGN option. The owner filed this bug as https://reviews.llvm.org/D65736 and created a patch for me to test.
+Have verified the patch can fix the /ALIGN option issue.
+
+### 20190806
+
+Now, the GenFv has a crash problem with the new /ALIGN:32  and /FILEALIGN:32 option. We need debug it and fix it. 
+
+```
+$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANG7WIN
+… 
+Segmentation fault (core dumped)
+### ['GenFv', '-a', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/Ffs/PEIFV.inf', '-o', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/PEIFV.Fv', '-i', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/PEIFV.inf']
+
+```
