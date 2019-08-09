@@ -40,3 +40,11 @@ Redundant definitions in NetworkPkg
 
 A potential better solution is based on the linker to dump dependency graph, the LLVM LLD community is discussing how to support it. We might change our current implementation (based IR level call graph and symbols info which doesn't support assembly code info) when the LLD dependency graph is ready(details see below link).
 "http://lists.llvm.org/pipermail/llvm-dev/2019-February/130649.html":http://lists.llvm.org/pipermail/llvm-dev/2019-February/130649.html
+
+
+### 20190730
+
+The lld is expected to support the file-level dependency output very soon. And I’ve asked the lld owner to add function and global variable level dependency support as well. The lld owner has agreed to support it in the future. I suggest we enable the module dependency feature in our new llvm/lld 10 toolchain in the feature.
+
+Auto-generating build dependency file from lld
+http://lists.llvm.org/pipermail/llvm-dev/2019-July/134268.html
