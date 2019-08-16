@@ -651,3 +651,6 @@ The latest lld have solved the BaseOfCode issue with /ALIGN option. All the thre
 
 ### 20190816
 GenFw release build issue is fixed. Now all the three OVMF IA32 X64 IA32X64 platforms, both release and debug, in ClangRebase2 branch can pass build with latest lld and  boot into shell!
+
+OK, only last blocking issue left:
+* Bug 42626 - lld-link crash when build openssl with LTO:  https://bugs.llvm.org/show_bug.cgi?id=42626 
