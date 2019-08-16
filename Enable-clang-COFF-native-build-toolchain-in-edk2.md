@@ -645,3 +645,9 @@ Segmentation fault (core dumped)
 ### ['GenFv', '-a', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/Ffs/PEIFV.inf', '-o', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/PEIFV.Fv', '-i', '/home/jshi19/wksp_efi/lgao4/edk2-2/Build/Ovmf3264/DEBUG_CLANG7WIN/FV/PEIFV.inf']
 
 ```
+
+### 20190809
+The latest lld have solved the BaseOfCode issue with /ALIGN option. All the three OVMF IA32 X64 IA32X64 platforms in ClangRebase2 branch can pass build with latest lld and  boot into shell with /ALIGN:32  and /FILEALIGN:32 option together.  I’ve added lld link option /FILEALIGN:32 in ClangRebase2 CLANG7WIN toolchain.
+
+### 20190816
+GenFw release build issue is fixed. Now all the three OVMF IA32 X64 IA32X64 platforms, both release and debug, in ClangRebase2 branch can pass build with latest lld and  boot into shell!
