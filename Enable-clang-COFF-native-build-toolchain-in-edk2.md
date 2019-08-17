@@ -654,3 +654,11 @@ GenFw release build issue is fixed. Now all the three OVMF IA32 X64 IA32X64 plat
 
 OK, only last blocking issue left:
 * Bug 42626 - lld-link crash when build openssl with LTO:  https://bugs.llvm.org/show_bug.cgi?id=42626 
+
+### 20190817
+Good news!! Google Amy offered me a patch and now the lld can pass the NetworkPkg build. The lld final patch is expected to check-in in next week. Now, both two lld blocking issues as below are solved. All OVMF platforms (RELEASE/DEBUG, IA32, X64, IA32X64) in the branch ClangRebase2 can pass build with CLANG7WIN and boot into shell.
+
+* Bug 42626 - lld-link crash when build openssl with LTO
+https://bugs.llvm.org/show_bug.cgi?id=42626
+* Bug 42887 - lld/COFF does not handle /align 
+https://bugs.llvm.org/show_bug.cgi?id=42887
