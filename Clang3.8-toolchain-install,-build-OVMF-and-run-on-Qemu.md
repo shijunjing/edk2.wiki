@@ -74,9 +74,9 @@ $ make -C BaseTools
 $ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
 ```
 ### Customized clang build in windows:
-Install Visual Studio VS2017, then
+Install Visual Studio VS2017, then Open "Developer command Prompt for VS2017"  with administrator permission
 ```
 C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
-C:\steven\LLVM\build_NinjaRel>cmake -GNinja ..\llvm-project\llvm -DCMAKE_INSTALL_PREFIX="C:\steven\LLVM\LLVM_InstallRel" -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_ENABLE_PROJECTS=lld;clang;compiler-rt;clang-tools-extra -DCMAKE_VERBOSE_MAKEFILE=ON -DLLVM_ENABLE_ASSERTIONS=ON
-C:\steven\LLVM\build_NinjaRel>ninja
+C:\steven\LLVM\llvm-project\releasebuild>cmake -GNinja ..\llvm -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON -DLLVM_OPTIMIZED_TABLEGEN=ON  -DLLVM_INSTALL_UTILS=ON -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_C_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_CXX_FLAGS=-DLLVM_ENABLE_DUMP -DCMAKE_INSTALL_PREFIX=..\releaseinstall\ -DLLVM_ENABLE_PROJECTS="lld;clang;compiler-rt;clang-tools-extra"
+C:\steven\LLVM\llvm-project\releasebuild>ninja
 ```
