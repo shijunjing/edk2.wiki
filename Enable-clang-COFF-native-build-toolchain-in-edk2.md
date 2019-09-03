@@ -662,3 +662,27 @@ Good news!! Google Amy offered me a patch and now the lld can pass the NetworkPk
 https://bugs.llvm.org/show_bug.cgi?id=42626
 * Bug 42887 - lld/COFF does not handle /align 
 https://bugs.llvm.org/show_bug.cgi?id=42887
+
+### 20190826
+Google Hans, Wennborg confirms the fix of Bug 42626 and Bug 42887 already been merged in LLVM9.0 release! It's great!!
+
+### 20190902
+working on the across-host reproducible build (https://reproducible-builds.org) toolchain enabling which is based on LLVM9 clang + lld. This means to use single toolchain (e.g. LLVM9) can generate exactly same self-contained firmware binary from same source code in different OS (e.g. windows and Linux). There is very big value behind this capablity for firmware. You only need build once then get exactly same bianry for all OS platforms. And the binary itself can be the fingerprint of your toolchain + source code, which is very useful for security and bug reproducing.
+
+But current edk2 AutoGen does not support it. The AutoGen.h and AutoGen.c are generated differently for same module in windows and linux. This problem is common for all toolchains actually, and you can even reproduce this issue through VS2015x86 and GCC5 toolchain. Have submitted a BZ to require enhance it as below:
+
+AutoGen need generate same AutoGen.h and AutoGen.c for same module across different OS
+https://bugzilla.tianocore.org/show_bug.cgi?id=2147
+
+### 20190903
+
+C:\steven\lgao4\edk2>git diff
+diff --git a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h b/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
+@@ -129,7 +129,7 @@ typedef int Bool;
+ #define MY_FORCE_INLINE __forceinline
+
+ #define MY_CDECL __cdecl
+-#define MY_FAST_CALL __fastcall
++#define MY_FAST_CALL^M
+
+ #else
