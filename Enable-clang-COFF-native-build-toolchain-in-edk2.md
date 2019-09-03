@@ -686,9 +686,6 @@ static int __fastcall LzmaDec_DecodeReal2(CLzmaDec *p, SizeT limit, const Byte *
 Liming offer a patch to fix it:
 ```
 diff --git a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h b/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
-index a5fcb50bae..3ce087ecf7 100644
---- a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
-+++ b/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
 @@ -118,7 +118,7 @@ typedef int Bool;
  #define MY_STD_CALL
  #endif
