@@ -675,14 +675,27 @@ AutoGen need generate same AutoGen.h and AutoGen.c for same module across differ
 https://bugzilla.tianocore.org/show_bug.cgi?id=2147
 
 ### 20190903
-
-C:\steven\lgao4\edk2>git diff
+Continue the across-host reproducible build work. The SecMain.efi is different because the LzmaDec_DecodeReal2() has a
+MY_FAST_CALL macro which is expanded to the different tokens on Windows and Linux as below.
+```
+Linux:
+static int LzmaDec_DecodeReal2(CLzmaDec *p, SizeT limit, const Byte *bufLimit)
+Windows:
+static int __fastcall LzmaDec_DecodeReal2(CLzmaDec *p, SizeT limit, const Byte *bufLimit)
+```
+Liming offer a patch to fix it:
+```
 diff --git a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h b/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
-@@ -129,7 +129,7 @@ typedef int Bool;
- #define MY_FORCE_INLINE __forceinline
-
- #define MY_CDECL __cdecl
--#define MY_FAST_CALL __fastcall
-+#define MY_FAST_CALL^M
-
- #else
+index a5fcb50bae..3ce087ecf7 100644
+--- a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
++++ b/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h
+@@ -118,7 +118,7 @@ typedef int Bool;
+ #define MY_STD_CALL
+ #endif
+ 
+-#ifdef _MSC_VER
++#if defined(_MSC_VER) && !defined(__clang__)
+ 
+ #if _MSC_VER >= 1300
+ #define MY_NO_INLINE __declspec(noinline)
+```
