@@ -8,6 +8,9 @@
 * Introduce fearless concurrency in Uefi Rust firmware
 * Binary package management, distribution and Rust firmware update
 ### Rust background and useful links:
+* Intel and Rust: the Future of Systems Programming: Josh Triplett: https://www.youtube.com/watch?v=l9hM0h6IQDo
+* “Rust is the future of systems programming, C is the new Assembly”: Intel principal engineer, Josh Triplett: https://hub.packtpub.com/rust-is-the-future-of-systems-programming-c-is-the-new-assembly-intel-principal-engineer-josh-triplett/
+* According to posts on LWN.net, they are willing to investigate a framework for the Linux kernel to load drivers that are written in Rust.: https://lwn.net/Articles/797828/
 * Coreboot developers exploring Rust rewrite (oreboot -“fork of coreboot, with C removed”):https://github.com/oreboot/oreboot
 * Facebook Libra (block chain project) is written in Rust: https://github.com/libra/libra
 * https://www.rust-lang.org/
