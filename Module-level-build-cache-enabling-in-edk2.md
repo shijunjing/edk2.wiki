@@ -1280,3 +1280,8 @@ jshi19@ub2-uefi-b01:~/wksp_efi/bfeng1/edk2$ git remote show steven
     MAuto2_buildcache    tracked
   ...
 ```
+### 20190912
+The build cache has a problem that when the cache source folder path is too long, the windows cannot get the cache file. This problem can be solved by enable the win32 long paths option as below: https://superuser.com/questions/1119883/windows-10-enable-ntfs-long-paths-policy-option-missing 
+
+
+
