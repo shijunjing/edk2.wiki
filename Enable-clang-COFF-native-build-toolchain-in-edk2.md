@@ -696,3 +696,9 @@ diff --git a/MdeModulePkg/Library/LzmaCustomDecompressLib/Sdk/C/7zTypes.h b/MdeM
  #if _MSC_VER >= 1300
  #define MY_NO_INLINE __declspec(noinline)
 ```
+
+
+### 20190927
+Done and introduce the new CLANG9 toolchain: https://github.com/lgao4/edk2/tree/CLANG9
+
+We also enabled the "Cross OS/Host Reproducible Build": https://github.com/lgao4/edk2/tree/CLANG9#cross-oshost-reproducible-build 
