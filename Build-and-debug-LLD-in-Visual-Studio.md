@@ -11,7 +11,7 @@ C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017
 ```
 
 ## Build edk2 with CLANGPDB:
-Pls refer to 
+Pls refer to https://github.com/lgao4/edk2/tree/CLANG9
 ```
 C:\steven>git clone https://github.com/tianocore/edk2.git
 C:\steven>cd edk2
