@@ -1,5 +1,6 @@
 ## Debug the CLANGPDB toolchain debug issue
-
+Please note to keep the debug version lld same version (llvm 9.0) as the release one which use to build edk2. The different version LLVM tools (e.g. clang and lld) cannot be mixed to use and debug.
+ 
 ### Build LLVM9.0 LLD in Visual Studio 2017
 ```
 C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
@@ -21,6 +22,8 @@ clang version 9.0.0 (tags/RELEASE_900/final)
 Target: x86_64-pc-windows-msvc
 Thread model: posix
 InstalledDir: C:\Program Files\LLVM\bin
+C:\steven\edk2>lld-link --version
+LLD 9.0.0
 
 C:\steven\edk2>edksetup.bat ForceRebuild
 C:\steven\edk2>set CLANG_HOST_BIN=n
