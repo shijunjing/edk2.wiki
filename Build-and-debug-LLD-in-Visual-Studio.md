@@ -34,6 +34,7 @@ C:\steven\edk2>build -a IA32 -a X64 -p OvmfPkg\OvmfPkgIa32X64.dsc -t CLANGPDB > 
 
 ### Build Simics BoardX58Ich10 via CLANGPDB toolchain with LLVM9.0:
 ```
+C:\steven>rmdir Build /s /q
 C:\steven>rmdir Conf /s /q
 C:\steven\edk2>cd C:\steven\edk2-platforms\Platform\Intel
 C:\steven\edk2-platforms\Platform\Intel>set CLANG_HOST_BIN=n
