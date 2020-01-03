@@ -13,7 +13,7 @@ C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017
 click the C:\steven\LLVM\llvm-project>_build_debug\LLVM.sln to launch the Visual Studio 2017
 ```
 
-### Build edk2 via CLANGPDB toolchain with LLVM9.0:
+### Build edk2 OVMF via CLANGPDB toolchain with LLVM9.0:
 Pls refer to https://github.com/lgao4/edk2/tree/CLANG9
 ```
 C:\steven>git clone https://github.com/tianocore/edk2.git
