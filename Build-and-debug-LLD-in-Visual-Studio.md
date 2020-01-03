@@ -39,6 +39,6 @@ C:\steven>rmdir Conf /s /q
 C:\steven\edk2>cd C:\steven\edk2-platforms\Platform\Intel
 C:\steven\edk2-platforms\Platform\Intel>set CLANG_HOST_BIN=n
 C:\steven\edk2-platforms\Platform\Intel>set IASL_PREFIX=C:\Asl\
-C:\steven\edk2-platforms\Platform\Intel>set CLANGPDB_BIN=C:\Program Files\LLVM\bin\
+C:\steven\edk2-platforms\Platform\Intel>set CLANG_BIN=C:\Program Files\LLVM\bin\
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardX58Ich10 -t CLANGPDB
 ```
