@@ -44,4 +44,5 @@ C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardX58Ich10 -t
 ```
 
 ### The PDB File Format
-https://llvm.org/docs/PDB/index.html
+* https://llvm.org/docs/PDB/index.html
+* https://github.com/Microsoft/microsoft-pdb
