@@ -24,7 +24,7 @@ build -p EmulatorPkg\EmulatorPkg.dsc -a X64 -DWIN_HOST_BUILD=TRUE -t CLANGPDB
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_NMake_ReBuildAllCommandLine.jpg)
 * Add the Command and Working Directory in the Debugging page:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_Debugging.jpg)
-* Un-select the Build option to debug without build
+* Right click the Solution property and un-select the Build option to debug without build. Solution-->Property-->Configuration Properties-->Configuration-->Project-->Unselect Build option
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/debug_without_build.jpg)
 
 ### reference
