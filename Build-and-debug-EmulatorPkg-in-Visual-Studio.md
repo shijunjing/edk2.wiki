@@ -11,6 +11,17 @@
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/Create_Makefile_Project.jpg)
 * Right click the Project and select the Properties to open the Project Property Pages menu, then select Configuration Properties-->NMake.
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_NMake.jpg)
+* Add the commands in the Build Command Line, Clean Command Line and ReBuild All Command Line as below:
+```
+cd /D C:\steven\edk2
+call edksetup.bat
+set CLANG_HOST_BIN=n
+set CLANG_BIN=C:\Program Files\LLVM\bin\
+build -p EmulatorPkg\EmulatorPkg.dsc -a X64 -DWIN_HOST_BUILD=TRUE -t CLANGPDB
+```
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_NMake_BuildCommandLine.jpg)
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_NMake_CleanCommandLine.jpg)
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_EmulatorPkg/EmulatorPkg_CLANGPDB_project_property_NMake_ReBuildAllCommandLine.jpg)
 
 
 
