@@ -55,6 +55,33 @@ build -p EmulatorPkg\EmulatorPkg.dsc -a X64 -DWIN_HOST_BUILD=TRUE -t CLANGPDB
 * https://llvm.org/docs/PDB/index.html
 * https://github.com/Microsoft/microsoft-pdb
 
+### How to read the PDB file
+* https://stackoverflow.com/questions/2040132/reading-a-pdb-file
+
+### Use microsoft cvdump.exe to read the PDB file
+```
+c:\steven>git clone https://github.com/microsoft/microsoft-pdb.git
+C:\steven\LLVM\wrongcode\lld-link5>C:\steven\microsoft-pdb\cvdump\cvdump.exe main.pdb
+...
+*** LINES
+
+** Module: "assembly.obj" from "C:\steven\LLVM\wrongcode\lld-link5\assembly.lib"
+
+Mod::GetEnumLines failed
+
+** Module: "C:\steven\LLVM\wrongcode\lld-link5\lto.tmp"
+
+  C:\steven\LLVM\wrongcode\lld-link5\main.c (MD5: 7C0C6D8EEF4BCA5B3DB38473E587E625), 0001:00000004-0000001E, line/addr pairs = 5
+
+      5 00000004      0 00000008      8 0000000D      0 00000012
+     12 00000017
+
+** Module: "* Linker *" from ""
+
+Mod::GetEnumLines failed
+...
+```
+
 ### Use DBH tool (dbh.exe) to see the PDB file info
 * https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/dbh
 * Install Windows 10 SDK from: https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk, then you can find the dbh.exe in C:\Program Files (x86)\Windows Kits\10\Debuggers\x64.
@@ -266,4 +293,4 @@ OBJ:c:\steven\edk2\Build\Ovmf3264\DEBUG_CLANGPDB\IA32\MdeModulePkg\Core\Pei\PeiM
 
 ```
 ### work notes: 20200109
-There is many 0 in above dbh.exe elines command output, which is not correct. These 0 might be caused by NASM assembly code inline optimization. If there is assembly function inline optimization, the PDB file will has lots of 0 in elines command output. If add the -O0 in CC flag to disable the compiler optimization, the PDB file content is fine.
+There is many 0 lines in above cvdump.exe and dbh.exe elines command output, which is not correct. These 0 lines might be caused by NASM assembly code inline optimization. If there is assembly function inline optimization, the PDB file will has lots of 0 in elines command output. If add the -O0 in CC flag to disable the compiler optimization, the PDB file content is fine.
