@@ -55,7 +55,7 @@ build -p EmulatorPkg\EmulatorPkg.dsc -a X64 -DWIN_HOST_BUILD=TRUE -t CLANGPDB
 * https://llvm.org/docs/PDB/index.html
 * https://github.com/Microsoft/microsoft-pdb
 
-### How to read the PDB file
+## How to read the PDB file
 * https://stackoverflow.com/questions/2040132/reading-a-pdb-file
 
 ### Use microsoft cvdump.exe to read the PDB file
@@ -80,6 +80,22 @@ Mod::GetEnumLines failed
 
 Mod::GetEnumLines failed
 ...
+```
+
+### Use llvm-pdbutil.exe to read the PDB file
+```
+C:\steven\LLVM\wrongcode\lld-link5>C:\steven\LLVM\llvm-project\_build_debug\Debug\bin\llvm-pdbutil.exe dump -all main.pdb
+... ...
+                           Lines
+============================================================
+Mod 0000 | `assembly.obj`:
+Mod 0001 | `C:\steven\LLVM\wrongcode\lld-link5\lto.tmp`:
+C:\steven\LLVM\wrongcode\lld-link5\main.c (MD5: 7C0C6D8EEF4BCA5B3DB38473E587E625)
+  0001:00000004-0000001E, line/addr entries = 5
+     5 00000004 !    0 00000008 !    8 0000000D !    0 00000012 !   12 00000017 !
+
+Mod 0002 | `* Linker *`:
+... ...
 ```
 
 ### Use DBH tool (dbh.exe) to see the PDB file info
