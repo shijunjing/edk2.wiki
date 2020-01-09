@@ -257,3 +257,5 @@ OBJ:c:\steven\edk2\Build\Ovmf3264\DEBUG_CLANGPDB\IA32\MdeModulePkg\Core\Pei\PeiM
       1706 1712 1723 1724 1727 1730
 
 ```
+### work notes: 20200109
+There is many 0 in above dbh.exe elines command output, which is not correct. These 0 might be caused by NASM assembly code.
