@@ -42,6 +42,14 @@ C:\steven\edk2-platforms\Platform\Intel>set IASL_PREFIX=C:\Asl\
 C:\steven\edk2-platforms\Platform\Intel>set CLANG_BIN=C:\Program Files\LLVM\bin\
 C:\steven\edk2-platforms\Platform\Intel>python build_bios.py -p BoardX58Ich10 -t CLANGPDB
 ```
+### Build EmulatorPkg via CLANGPDB toolchain with LLVM9.0:
+```
+cd /D C:\steven\edk2
+call edksetup.bat
+set CLANG_HOST_BIN=n
+set CLANG_BIN=C:\Program Files\LLVM\bin\
+build -p EmulatorPkg\EmulatorPkg.dsc -a X64 -DWIN_HOST_BUILD=TRUE -t CLANGPDB
+```
 
 ### The PDB File Format
 * https://llvm.org/docs/PDB/index.html
