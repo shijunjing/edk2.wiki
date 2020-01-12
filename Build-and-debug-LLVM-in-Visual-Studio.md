@@ -344,4 +344,7 @@ static cl::opt<DefaultOnOff> UnknownLocations(
     if (UnknownLocations == Disable)
       return;
 ```
-Need to ask the LLVM developers help to port the -use-unknown-locations option and its related logic into C:\steven\LLVM\llvm-project2\llvm\lib\CodeGen\AsmPrinter\CodeViewDebug.cpp as well
+Need to ask the LLVM developers help to port the -use-unknown-locations option and its related logic into C:\steven\LLVM\llvm-project2\llvm\lib\CodeGen\AsmPrinter\CodeViewDebug.cpp as well. Have submitted a BZ for this option support missing issue:
+* http://lists.llvm.org/pipermail/llvm-dev/2020-January/138173.html
+* https://bugs.llvm.org/show_bug.cgi?id=44522
+
