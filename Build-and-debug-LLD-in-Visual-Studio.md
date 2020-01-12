@@ -18,6 +18,9 @@ Click the C:\steven\LLVM\llvm-project2\_build_debug\LLVM.sln to launch the Visua
 Firstly, install the Microsoft Child Process Debugging Power Tool, which is a plugin of VS to automatically debug child processes (new processes spawned from a process that you are already debugging). The clang driver (main.cpp) creates child process (cc1_main.cpp) in the compilation. This VS plugin can let breakpoint works in the child process.
 * https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool
 
+To avoid rebuild projects before debug every time, right click the Solution 'LLVM' to select property and deselect all projects in the Configuration Build column as below:
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_LLVM/LLVM_Solution_Property_Pages.jpg)
+
 ### Build edk2 OVMF via CLANGPDB toolchain with LLVM9.0:
 Pls refer to https://github.com/lgao4/edk2/tree/CLANG9
 ```
