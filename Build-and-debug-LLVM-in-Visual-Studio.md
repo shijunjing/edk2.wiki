@@ -327,3 +327,22 @@ OBJ:c:\steven\edk2\Build\Ovmf3264\DEBUG_CLANGPDB\IA32\MdeModulePkg\Core\Pei\PeiM
 ```
 ### work notes: 20200109
 There is many 0 lines in above llvm-pdbutil.exe, cvdump.exe and dbh.exe elines command output, which is not correct. These 0 lines might be caused by NASM assembly code inline optimization. If there is assembly function inline optimization, the PDB file will has lots of 0 in elines command output. If add the -O0 in CC flag to disable the compiler optimization, the PDB file content is fine.
+### work notes: 20200110
+Asked LLVM developers about the PDB issue of Lines zero number in DEBUG_S_LINES subsection. I've gotten some advice from LLVM guys as below links but the suggested "-mllvm -use-unknown-locations=Disable" option only work for Dwarf debug info and not work for Codeview.
+* http://lists.llvm.org/pipermail/llvm-dev/2020-January/138130.html
+### work notes: 20200112
+I checked the LLVM code and confirm that the -use-unknown-locations option and its related logic is only supported in DwarfDebug.
+```
+C:\steven\LLVM\llvm-project2\llvm\lib\CodeGen\AsmPrinter\DwarfDebug.cpp
+static cl::opt<DefaultOnOff> UnknownLocations(
+    "use-unknown-locations", cl::Hidden,
+    cl::desc("Make an absence of debug location information explicit."),
+    cl::values(clEnumVal(Default, "At top of block or after label"),
+               clEnumVal(Enable, "In all cases"), clEnumVal(Disable, "Never")),
+    cl::init(Default));
+...
+    // If user said Don't Do That, don't do that.
+    if (UnknownLocations == Disable)
+      return;
+```
+
