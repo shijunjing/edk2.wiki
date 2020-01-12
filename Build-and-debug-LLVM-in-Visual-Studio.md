@@ -1,6 +1,3 @@
-## Debug the CLANGPDB toolchain debug issue
-Please note to keep the debug version lld same version (llvm 9.0) as the release one which use to build edk2. The different version LLVM tools (e.g. clang and lld) cannot be mixed to use and debug.
- 
 ### Build LLVM9.0 Clang and LLD in Visual Studio 2017
 ```
 C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
@@ -325,6 +322,8 @@ OBJ:c:\steven\edk2\Build\Ovmf3264\DEBUG_CLANGPDB\IA32\MdeModulePkg\Core\Pei\PeiM
       1706 1712 1723 1724 1727 1730
 
 ```
+## Debug the CLANGPDB toolchain debug issue
+Please note to keep the debug version lld same version (llvm 9.0) as the release one which use to build edk2. The different version LLVM tools (e.g. clang and lld) cannot be mixed to use and debug.
 ### work notes: 20200109
 There is many 0 lines in above llvm-pdbutil.exe, cvdump.exe and dbh.exe elines command output, which is not correct. These 0 lines might be caused by NASM assembly code inline optimization. If there is assembly function inline optimization, the PDB file will has lots of 0 in elines command output. If add the -O0 in CC flag to disable the compiler optimization, the PDB file content is fine.
 ### work notes: 20200110
