@@ -1,7 +1,7 @@
 ## Debug the CLANGPDB toolchain debug issue
 Please note to keep the debug version lld same version (llvm 9.0) as the release one which use to build edk2. The different version LLVM tools (e.g. clang and lld) cannot be mixed to use and debug.
  
-### Build LLVM9.0 LLD in Visual Studio 2017
+### Build LLVM9.0 Clang and LLD in Visual Studio 2017
 ```
 C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
 C:\steven\LLVM>cd llvm-project
@@ -12,6 +12,10 @@ C:\steven\LLVM\llvm-project>cd _build_debug
 C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;lld  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug
 click the C:\steven\LLVM\llvm-project>_build_debug\LLVM.sln to launch the Visual Studio 2017
 ```
+
+### Debug Clang in Visual Studio 2017
+Firstly, install the Microsoft Child Process Debugging Power Tool, which is a plugin of VS to automatically debug child processes (new processes spawned from a process that you are already debugging). The clang driver (main.cpp) creates child process (cc1_main.cpp) in the compilation. This VS plugin can let breakpoint works in the child process.
+* https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool
 
 ### Build edk2 OVMF via CLANGPDB toolchain with LLVM9.0:
 Pls refer to https://github.com/lgao4/edk2/tree/CLANG9
