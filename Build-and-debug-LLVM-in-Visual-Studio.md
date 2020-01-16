@@ -347,4 +347,7 @@ static cl::opt<DefaultOnOff> UnknownLocations(
 Need to ask the LLVM developers help to port the -use-unknown-locations option and its related logic into C:\steven\LLVM\llvm-project2\llvm\lib\CodeGen\AsmPrinter\CodeViewDebug.cpp as well. Have submitted a BZ for this option support missing issue:
 * http://lists.llvm.org/pipermail/llvm-dev/2020-January/138173.html
 * https://bugs.llvm.org/show_bug.cgi?id=44522
+### work notes: 20200115
+The LLVM developers offer a fix for the zero line issue in the clang PDB file and now the master branch version LLVM/Clang can generate the correct PDB file without zero line.
+* http://lists.llvm.org/pipermail/llvm-dev/2020-January/138269.html
 
