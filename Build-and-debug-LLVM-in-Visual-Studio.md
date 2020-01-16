@@ -351,3 +351,7 @@ Need to ask the LLVM developers help to port the -use-unknown-locations option a
 The LLVM developers offer a fix for the zero line issue in the clang PDB file and now the master branch version LLVM/Clang can generate the correct PDB file without zero line.
 * http://lists.llvm.org/pipermail/llvm-dev/2020-January/138269.html
 
+Current problem is the only 32bits bios part (e.g. PEI) can fully be functional for the Simics debugger,  but the 64bits part (e.g. DXE) still not correctly show the source location and call stack info. Will continue to debug the 64bits clang build options.
+
+### work notes: 20200116
+
