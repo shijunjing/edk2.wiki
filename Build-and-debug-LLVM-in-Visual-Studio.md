@@ -354,4 +354,9 @@ The LLVM developers offer a fix for the zero line issue in the clang PDB file an
 Current problem is the only 32bits bios part (e.g. PEI) can fully be functional for the Simics debugger,  but the 64bits part (e.g. DXE) still not correctly show the source location and call stack info. Will continue to debug the 64bits clang build options.
 
 ### work notes: 20200116
+There is only one frame source location info shown in current Call Stack windows which is just current execution address. There is no any other caller function' info. And this issue only happen in 64bits (x64) code. Have tried that the Frame Pointer Omission is not the reason and this issue still exist even with -fno-omit-frame-pointer and -mno-omit-leaf-frame-pointer build options. Suspect that there is still somthing wrong in PDB file or __chkstk implementation.
+* https://stackoverflow.com/questions/45714943/how-do-symbols-solve-walking-the-stack-with-fpo-in-x86-debugging
+* https://docs.microsoft.com/en-us/cpp/build/prolog-and-epilog?view=vs-2019
+* https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64
+* https://docs.microsoft.com/zh-cn/archive/blogs/ntdebugging/x64-manual-stack-reconstruction-and-stack-walking
 
