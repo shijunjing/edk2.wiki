@@ -8,6 +8,9 @@ C:\steven\LLVM\llvm-project>mkdir _install_debug
 C:\steven\LLVM\llvm-project>cd _build_debug
 C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;lld  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug
 click the C:\steven\LLVM\llvm-project>_build_debug\LLVM.sln to launch the Visual Studio 2017
+
+c:\steven\LLVM\llvm-project\_build_release>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;lld  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_release
+click the C:\steven\LLVM\llvm-project>_build_release\LLVM.sln to launch the Visual Studio 2017
 ```
 Click the C:\steven\LLVM\llvm-project2\_build_debug\LLVM.sln to launch the Visual Studio 2017, then select project ALL_BUILD and right click to build:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_LLVM/ALL_BUILD.jpg)
