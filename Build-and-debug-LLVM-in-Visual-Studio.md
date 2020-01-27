@@ -363,3 +363,58 @@ There is only one frame source location info shown in current Call Stack windows
 * https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64
 * https://docs.microsoft.com/zh-cn/archive/blogs/ntdebugging/x64-manual-stack-reconstruction-and-stack-walking
 
+### work notes: 20200126
+After remove the -fno-asynchronous-unwind-tables option in CLANGPDB_ALL_CC_FLAGS, the .dll file can contain the stack unwind information, but the GenFW will deliberately discard them in the .efi file. So the unwind RuntimeFunction missing in .efi is not the root cause of the only-single-callstack-frame issue.
+```
+C:\steven\edk2\Build\EmulatorX64\DEBUG_CLANGPDB\X64\MdeModulePkg\Core\Pei\PeiMain\DEBUG>C:\steven\LLVM\llvm-project\_install_release\bin\llvm-readobj.exe --unwind PeiCore.dll
+
+File: PeiCore.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+UnwindInformation [
+  RuntimeFunction {
+    StartAddress: (0x11040)
+    EndAddress: (0x1105E)
+    UnwindInfoAddress: (0x24E78)
+    UnwindInfo {
+      Version: 1
+      Flags [ (0x0)
+      ]
+      PrologSize: 4
+      FrameRegister: -
+      FrameOffset: -
+      UnwindCodeCount: 1
+      UnwindCodes [
+        0x04: ALLOC_SMALL size=56
+      ]
+    }
+  }
+  RuntimeFunction {
+    StartAddress: (0x11060)
+    EndAddress: (0x11072)
+    UnwindInfoAddress: (0x24E80)
+    UnwindInfo {
+      Version: 1
+      Flags [ (0x0)
+      ]
+      PrologSize: 4
+      FrameRegister: -
+      FrameOffset: -
+      UnwindCodeCount: 1
+      UnwindCodes [
+        0x04: ALLOC_SMALL size=16
+      ]
+    }
+  }
+... ...
+
+C:\steven\edk2\Build\EmulatorX64\DEBUG_CLANGPDB\X64\MdeModulePkg\Core\Pei\PeiMain\DEBUG>C:\steven\LLVM\llvm-project\_install_release\bin\llvm-readobj.exe --unwind PeiCore.efi
+
+File: PeiCore.efi
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+UnwindInformation [
+]
+```
