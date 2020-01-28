@@ -419,5 +419,5 @@ UnwindInformation [
 ]
 ```
 ### work notes: 20200127
-why the pdata and xdata are important to unwind the call stack:
+why the pdata and xdata sections are important to unwind the call stack:
 https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view=vs-2019#unwindability
