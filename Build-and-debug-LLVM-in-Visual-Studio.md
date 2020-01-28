@@ -423,7 +423,7 @@ why the pdata and xdata sections are important to unwind the call stack:
 https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view=vs-2019#unwindability
 
 ### work notes: 20200128
-Figure out a patch as below to fix this issue.
+Done. Figure out a patch as below to fix this issue.
 ```
 From c22dc0008ba0758ef0c4b41b8e47547887cf7746 Mon Sep 17 00:00:00 2001
 From: Steven <steven.shi@intel.com>
@@ -501,3 +501,11 @@ index feee2bbf16..55988a2da1 100755
 -- 
 2.16.1.windows.4
 ```
+* Before apply above patch, only 32bits bios part (e.g. PEI) can fully be functional for the Simics debugger,  but the 64bits part (e.g. DXE) still not correctly unwind and show the call stack frames. There is only one frame source location info shown in the Call Stack windows which is just current IP execution address:
+![](https://github.com/shijunjing/WikiDoc/blob/master/StackUnwind/SimicsDebugger_DxeMain.c_GetNextGuidHob.jpg)
+![](https://github.com/shijunjing/WikiDoc/blob/master/StackUnwind/SimicsDebugger_hoblib.c_GetNextGuidHob.jpg)
+* After apply above patch:
+![]( https://github.com/shijunjing/WikiDoc/blob/master/StackUnwind/SimicsDebugger_DxeMain.c_GetNextGuidHob_fixed.jpg)
+The break point at the GetNextGuidHob() in the DxeMain() function body of C:\steven\edk2\MdeModulePkg\Core\Dxe\DxeMain\DxeMain.c. It is in 64bit DXE code and the debugger can show all stack frames source location in the call stack view.
+![](https://github.com/shijunjing/WikiDoc/blob/master/StackUnwind/SimicsDebugger_hoblib.c_GetNextGuidHob_fixed.jpg)
+If I step into the above GetNextGuidHob() in the DxeMain() function body,  the debugger can correctly show all callers IP address source location in the call stack view.
