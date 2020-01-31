@@ -17,6 +17,7 @@ C:\steven\LLVM\llvm-project\_build_release>cmake ..\llvm -G "Visual Studio 15 20
 
 * If need build "MinSizeRel" binary, Click the C:\steven\LLVM\llvm-project>_build_release\LLVM.sln to launch the Visual Studio 2017, then select the "MinSizeRel" in the Solution Configuration menu as below picture, next select project ALL_BUILD and right click to build as above picture.
 
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_LLVM/MinSizeRel_ConfigSelect.jpg)
 ### Debug Clang in Visual Studio 2017
 Firstly, install the Microsoft Child Process Debugging Power Tool, which is a plugin of VS to automatically debug child processes (new processes spawned from a process that you are already debugging). The clang driver (main.cpp) creates child process (cc1_main.cpp) in the compilation. This VS plugin can let breakpoint works in the child process.
 * https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool
