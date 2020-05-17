@@ -13,3 +13,29 @@ FS0:\> load TestModuleDxe.efi
 ~/wksp_efi/edk2$ python UbsanLogCheck.py Build/rootfs/serial.txt Build/Ovmf3264/NOOPT_CLANGSAN40/
 Done!
 ```
+Failure Test case：
+```
+EFI_STATUS
+EFIAPI
+TestModuleDxeEntryPoint (
+  IN EFI_HANDLE           ImageHandle,
+  IN EFI_SYSTEM_TABLE     *SystemTable
+  )
+{
+  char a1[2];
+  char a2[3];
+  SerialOutput ("CopyMem Test begin \n");
+  a1[0] = 'a';
+  a1[1] = 'b';
+  a2[0] = 'c';
+  a2[1] = 'd';
+  a2[2] = 'e';
+  a1[2] = 'f';
+  a2[3] = 'g';
+  CopyMem(a1, a2, 3);
+  CopyMem(a2, a1, 3);
+  SetMem(a1, 10, 0xFF);
+  SetMem(a2, 10, 0xFF);  
+  return EFI_SUCCESS;
+}
+```
