@@ -39,3 +39,4 @@ TestModuleDxeEntryPoint (
   return EFI_SUCCESS;
 }
 ```
+Current issue is the CopyMem and SetMem libraries are implemented in assembly code in the BaseMemoryLib|MdePkg/Library/BaseMemoryLibRepStr/BaseMemoryLibRepStr.inf, but the Asan cannot do the instrumentation in the assembly code. So, the CopyMem and SetMem assembly function's buffer overflow access cannot be detected by Asan.
