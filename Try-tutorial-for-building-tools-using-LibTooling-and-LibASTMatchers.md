@@ -156,7 +156,22 @@ ForStmt 0x55cd8b712e58
 
 ```
 * Also build and test in windows VM w10-uefi-b01
+
+Generate VS2017 meta files:
 ```
 C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;clang-tools-extra  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_TARGETS_TO_BUILD="X86"
 ```
+
+click C:\steven\LLVM\llvm-project\_build_debug\LLVM.sln and open the VS2017 to build the loop-convert target:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/LLVM_tutorial/LoopConvert_build_vs.jpg)
+
+Test the loop-convert tool on above same cc file::
+```
+C:\steven\LLVM\llvm-project\_build_debug>Debug\bin\loop-convert.exe C:\steven\LLVM\wrongcode\loop-convert\simple-loops.cc
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "C:\steven\LLVM\wrongcode\loop-convert\simple-loops.cc"
+No compilation database found in C:\steven\LLVM\wrongcode\loop-convert or any parent directory
+fixed-compilation-database: Error while opening fixed database: no such file or directory
+json-compilation-database: Error while opening JSON database: no such file or directory
+Running without flags.
+```
