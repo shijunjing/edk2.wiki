@@ -54,7 +54,7 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja install
 
 ```
 
-### Meet the ld link cannot find the libstdc++ issue after configure CMAKE_CXX_COMPILER
+### Meet the ld link cannot find the libstdc++ issue after configure CMAKE_CXX_COMPILER (optional, even waste time...)
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ccmake ../llvm/
 ```
