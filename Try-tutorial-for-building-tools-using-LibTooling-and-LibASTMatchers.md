@@ -1,10 +1,10 @@
 ## Tutorial link: 
 [https://clang.llvm.org/docs/LibASTMatchersTutorial.html](https://clang.llvm.org/docs/LibASTMatchersTutorial.html)
 
-### Step0:
+### Step0: (note: build "MinSizeRel" type)
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir LibASTMatchersTutorial/ && cd LibASTMatchersTutorial/
-jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DLLVM_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../releaseinstall/ -DLLVM_ENABLE_Z3_SOLVER=OFF
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../minsizerelinstall/ -DLLVM_ENABLE_Z3_SOLVER=OFF
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja
 ```
 
@@ -78,4 +78,9 @@ Solve above issue by creating the soft link for libstdc++.so as below. Details s
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ sudo ln -s /usr/lib32/libstdc++.so.6 /usr/lib32/libstdc++.so
 ```
 
-
+### Step 1: Create a ClangTool
+```
+mkdir clang-tools-extra/loop-convert
+echo 'add_subdirectory(loop-convert)' >> clang-tools-extra/CMakeLists.txt
+vim clang-tools-extra/loop-convert/CMakeLists.txt
+```
