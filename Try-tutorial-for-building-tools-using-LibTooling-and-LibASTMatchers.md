@@ -80,7 +80,11 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ sudo ln -s /usr/
 
 ### Step 1: Create a ClangTool
 ```
-mkdir clang-tools-extra/loop-convert
-echo 'add_subdirectory(loop-convert)' >> clang-tools-extra/CMakeLists.txt
-vim clang-tools-extra/loop-convert/CMakeLists.txt
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir clang-tools-extra/loop-convert
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ echo 'add_subdirectory(loop-convert)' >> clang-tools-extra/CMakeLists.txt
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ vim clang-tools-extra/loop-convert/CMakeLists.txt
+... ...
+
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../minsizerelinstall/ -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_CCACHE_BUILD=ON
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja
 ```
