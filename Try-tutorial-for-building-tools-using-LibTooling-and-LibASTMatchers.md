@@ -175,3 +175,4 @@ fixed-compilation-database: Error while opening fixed database: no such file or 
 json-compilation-database: Error while opening JSON database: no such file or directory
 Running without flags.
 ```
+No AST string output, need to debug it in VS2017.
