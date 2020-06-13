@@ -155,7 +155,8 @@ ForStmt 0x55cd8b712e58
     `-IntegerLiteral 0x55cd8b712d50 'int' 256
 
 ```
-Also test in windows VM w10-uefi-b01
+* Also build and test in windows VM w10-uefi-b01
 ```
 C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;clang-tools-extra  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_TARGETS_TO_BUILD="X86"
 ```
+![](https://github.com/shijunjing/WikiDoc/blob/master/LLVM_tutorial/LoopConvert_build_vs.jpg)
