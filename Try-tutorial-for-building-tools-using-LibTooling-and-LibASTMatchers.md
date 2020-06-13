@@ -174,5 +174,30 @@ No compilation database found in C:\steven\LLVM\wrongcode\loop-convert or any pa
 fixed-compilation-database: Error while opening fixed database: no such file or directory
 json-compilation-database: Error while opening JSON database: no such file or directory
 Running without flags.
+ForStmt 0x1a51816f898
+|-DeclStmt 0x1a51816f490
+| `-VarDecl 0x1a51816f400  used i 'int' cinit
+|   `-IntegerLiteral 0x1a51816f468 'int' 0
+|-<<<NULL>>>
+|-BinaryOperator 0x1a51816f508 '_Bool' '<'
+| |-ImplicitCastExpr 0x1a51816f4f0 'int' <LValueToRValue>
+| | `-DeclRefExpr 0x1a51816f4a8 'int' lvalue Var 0x1a51816f400 'i' 'int'
+| `-IntegerLiteral 0x1a51816f4c8 'int' 5
+|-UnaryOperator 0x1a51816f548 'int' postfix '++'
+| `-DeclRefExpr 0x1a51816f528 'int' lvalue Var 0x1a51816f400 'i' 'int'
+`-CompoundStmt 0x1a51816f878
+  |-CallExpr 0x1a51816f6b8 'int'
+  | |-ImplicitCastExpr 0x1a51816f6a0 'int (*)(const char *const, ...) __attribute__((cdecl))' <FunctionToPointerDecay>
+  | | `-DeclRefExpr 0x1a51816f680 'int (const char *const, ...) __attribute__((cdecl))':'int (const char *const, ...)' lvalue Function 0x1a5181d7000 'printf' 'int (const char *const, ...) __attribute__((cdecl))':'int (const char *const, ...)'
+  | |-ImplicitCastExpr 0x1a51816f6e8 'const char *' <ArrayToPointerDecay>
+  | | `-StringLiteral 0x1a51816f630 'const char [20]' lvalue "buffer address=%p \n"
+  | `-ImplicitCastExpr 0x1a51816f700 'int *' <ArrayToPointerDecay>
+  |   `-DeclRefExpr 0x1a51816f660 'int [256]' lvalue Var 0x1a51816f368 'buffer' 'int [256]'
+  `-CallExpr 0x1a51816f818 'void'
+    |-ImplicitCastExpr 0x1a51816f800 'void (*)(void *, int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x1a51816f7a8 'void (void *, int)' lvalue Function 0x1a518171a30 'DMA_Read' 'void (void *, int)'
+    |-ImplicitCastExpr 0x1a51816f860 'void *' <BitCast>
+    | `-ImplicitCastExpr 0x1a51816f848 'int *' <ArrayToPointerDecay>
+    |   `-DeclRefExpr 0x1a51816f760 'int [256]' lvalue Var 0x1a51816f368 'buffer' 'int [256]'
+    `-IntegerLiteral 0x1a51816f780 'int' 256
 ```
-No AST string output, need to debug it in VS2017.
