@@ -78,7 +78,7 @@ Solve above issue by creating the soft link for libstdc++.so as below. Details s
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ sudo ln -s /usr/lib32/libstdc++.so.6 /usr/lib32/libstdc++.so
 ```
 
-### Step 1: Create a ClangTool
+### Step 1: Create a ClangTool, Step 2: Using AST matchers
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir clang-tools-extra/loop-convert
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ echo 'add_subdirectory(loop-convert)' >> clang-tools-extra/CMakeLists.txt
@@ -87,6 +87,73 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project$ vim clang-tools-extra/loop-convert/CMak
 
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../minsizerelinstall/ -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_CCACHE_BUILD=ON
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja
+```
+Test the loop-convert tool on a simple cc file:
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cat ~/llvm/wrongcode/loop-convert/simple-loops.cc
+#include <stdio.h>
+
+#define Log(str) printf(#str)
+#define IO_LEN_ADDR 0x7ffe10015710;
+
+void DMA_Read(void * buffer, int size){
+  //assert(addr_check(buffer, size)==TRUE);
+  int datalen = *(volatile int*)IO_LEN_ADDR;
+  printf("datalen=%d \n", datalen);
+  if(size >= datalen){
+    printf("Start reading DMA\n");
+    //DMAStart(buffer, datalen);
+    printf("DMA transfer is triggered\n");
+  }else{
+    printf("Buffer is too small.\n");
+    //... //exception handling
+  }
+}
+
+int main()
+{
+  int buffer[0x100];
+  for (int i = 0; i < 5; i++){
+    printf("buffer address=%p \n", buffer);
+    DMA_Read(buffer, 0x100);
+  }
+
+  return 0;
+}
+
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ bin/loop-convert ~/llvm/wrongcode/loop-convert/simple-loops.cc
+Could not auto-detect compilation database for file "/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc"
+No compilation database found in /home/jshi19/llvm/wrongcode/loop-convert or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+ForStmt 0x55cd8b712e58
+|-DeclStmt 0x55cd8b712aa8
+| `-VarDecl 0x55cd8b712a20  used i 'int' cinit
+|   `-IntegerLiteral 0x55cd8b712a88 'int' 0
+|-<<<NULL>>>
+|-BinaryOperator 0x55cd8b712b18 '_Bool' '<'
+| |-ImplicitCastExpr 0x55cd8b712b00 'int' <LValueToRValue>
+| | `-DeclRefExpr 0x55cd8b712ac0 'int' lvalue Var 0x55cd8b712a20 'i' 'int'
+| `-IntegerLiteral 0x55cd8b712ae0 'int' 5
+|-UnaryOperator 0x55cd8b712b58 'int' postfix '++'
+| `-DeclRefExpr 0x55cd8b712b38 'int' lvalue Var 0x55cd8b712a20 'i' 'int'
+`-CompoundStmt 0x55cd8b712e38
+  |-CallExpr 0x55cd8b712c88 'int'
+  | |-ImplicitCastExpr 0x55cd8b712c70 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
+  | | `-DeclRefExpr 0x55cd8b712c50 'int (const char *__restrict, ...)' lvalue Function 0x55cd8b6fec80 'printf' 'int (const char *__restrict, ...)'
+  | |-ImplicitCastExpr 0x55cd8b712cb8 'const char *' <ArrayToPointerDecay>
+  | | `-StringLiteral 0x55cd8b712c00 'const char [20]' lvalue "buffer address=%p \n"
+  | `-ImplicitCastExpr 0x55cd8b712cd0 'int *' <ArrayToPointerDecay>
+  |   `-DeclRefExpr 0x55cd8b712c30 'int [256]' lvalue Var 0x55cd8b712988 'buffer' 'int [256]'
+  `-CallExpr 0x55cd8b712dd8 'void'
+    |-ImplicitCastExpr 0x55cd8b712dc0 'void (*)(void *, int)' <FunctionToPointerDecay>
+    | `-DeclRefExpr 0x55cd8b712d70 'void (void *, int)' lvalue Function 0x55cd8b710e40 'DMA_Read' 'void (void *, int)'
+    |-ImplicitCastExpr 0x55cd8b712e20 'void *' <BitCast>
+    | `-ImplicitCastExpr 0x55cd8b712e08 'int *' <ArrayToPointerDecay>
+    |   `-DeclRefExpr 0x55cd8b712d30 'int [256]' lvalue Var 0x55cd8b712988 'buffer' 'int [256]'
+    `-IntegerLiteral 0x55cd8b712d50 'int' 256
+
 ```
 Also test in windows VM w10-uefi-b01
 ```
