@@ -3,7 +3,7 @@
 
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir LibASTMatchersTutorial/ && cd LibASTMatchersTutorial/
-jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DLLVM_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../releaseinstall/
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra" -DLLVM_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE="Release" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_INSTALL_PREFIX=../releaseinstall/ -DLLVM_ENABLE_Z3_SOLVER=OFF
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja
 
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja check
@@ -50,3 +50,29 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ninja install
 -- Up-to-date: /home/jshi19/llvm/llvm-project/releaseinstall/lib/cmake/llvm/./CheckCompilerVersion.cmake
 
 ```
+
+### Meet the ld link cannot find the libstdc++ issue after configure CMAKE_CXX_COMPILER
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ ccmake ../llvm/
+```
+![](https://github.com/shijunjing/WikiDoc/blob/master/LLVM_tutorial/CMAKE_CXX_COMPILER_1.jpg)
+```
+     Change Dir: /home/jshi19/llvm/llvm-project/LibASTMatchersTutorial/CMakeFiles/CMakeTmp
+
+     Run Build Command(s):/usr/bin/ninja cmTC_13757 && [1/2] Building CXX object
+ CMakeFiles/cmTC_13757.dir/testCXXCompiler.cxx.o
+     [2/2] Linking CXX executable cmTC_13757
+     FAILED: cmTC_13757
+     : && /home/jshi19/llvm/llvm-project/releaseinstall/bin/clang++
+ CMakeFiles/cmTC_13757.dir/testCXXCompiler.cxx.o  -o cmTC_13757   && :
+     /usr/bin/ld: cannot find -lstdc++
+     clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+     ninja: build stopped: subcommand failed.
+```
+
+Solve above issue by creating the soft link for libstdc++.so as below. Details see: [https://ubuntuforums.org/archive/index.php/t-15120.html](https://ubuntuforums.org/archive/index.php/t-15120.html)
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ sudo ln -s /usr/lib32/libstdc++.so.6 /usr/lib32/libstdc++.so
+```
+
+
