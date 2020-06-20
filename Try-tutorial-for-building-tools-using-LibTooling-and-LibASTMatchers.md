@@ -203,3 +203,15 @@ ForStmt 0x1a51816f898
     |   `-DeclRefExpr 0x1a51816f760 'int [256]' lvalue Var 0x1a51816f368 'buffer' 'int [256]'
     `-IntegerLiteral 0x1a51816f780 'int' 256
 ```
+### Step 3.5: More Complicated Matchers, Step 4: Retrieving Matched Nodes
+Continue add code as [https://github.com/shijunjing/llvm-project/commit/5bd5f0f915424c3822f8f9613403b7826689dd6f ](https://github.com/shijunjing/llvm-project/commit/5bd5f0f915424c3822f8f9613403b7826689dd6f ). Then run again:
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ bin/loop-convert ~/llvm/wrongcode/loop-convert/simple-loops.cc
+Error while trying to load a compilation database:
+Could not auto-detect compilation database for file "/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc"
+No compilation database found in /home/jshi19/llvm/wrongcode/loop-convert or any parent directory
+fixed-compilation-database: Error while opening fixed database: No such file or directory
+json-compilation-database: Error while opening JSON database: No such file or directory
+Running without flags.
+Potential array-based loop discovered.
+```
