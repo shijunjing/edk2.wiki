@@ -172,6 +172,9 @@ CallExpr 0x55fd1926c9e0 'void'
 ### Windows Build:
 ```
 C:\steven\LLVM\llvm-project-fork\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS=clang;clang-tools-extra  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project-fork\_install_debug -DLLVM_ENABLE_Z3_SOLVER=OFF -DLLVM_TARGETS_TO_BUILD="X86"
-
+```
+click C:\steven\LLVM\llvm-project-fork\_build_debug\LLVM.sln and open the VS2017 to build the edk2-ast-parster target (Solution'LLVM'-->Clang executables-->edk2-ast-parster)
+```
+C:\steven\LLVM\llvm-project-fork\_build_debug>Debug\bin\edk2-ast-parser.exe C:\steven\LLVM\wrongcode\loop-convert\simple-loops.cc
 ```
 
