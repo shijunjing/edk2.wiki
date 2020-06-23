@@ -2,6 +2,7 @@
 * [https://clang.llvm.org/docs/LibASTMatchersTutorial.html](https://clang.llvm.org/docs/LibASTMatchersTutorial.html)
 * [https://github.com/shijunjing/llvm-project/tree/tutorial](https://github.com/shijunjing/llvm-project/tree/tutorial)
 * [CppCon 2018: James Bennett “Refactoring Legacy Codebases with LibTooling”](https://www.youtube.com/watch?v=tUBUqJSGr54)
+* [Fred Tingaud “How to Refactor Millions of Line of Code Without Alienating your Colleagues”](https://www.youtube.com/watch?v=JPnN2c2odNY)
 
 ### Step0: (note: build "MinSizeRel" type instead, turn on ccache)
 ```
