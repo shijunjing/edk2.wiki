@@ -1,6 +1,7 @@
-## Tutorial link: 
+## Tutorial and useful links: 
 * [https://clang.llvm.org/docs/LibASTMatchersTutorial.html](https://clang.llvm.org/docs/LibASTMatchersTutorial.html)
 * [https://github.com/shijunjing/llvm-project/tree/tutorial](https://github.com/shijunjing/llvm-project/tree/tutorial)
+* [https://www.youtube.com/watch?v=tUBUqJSGr54](https://www.youtube.com/watch?v=tUBUqJSGr54)
 
 ### Step0: (note: build "MinSizeRel" type instead, turn on ccache)
 ```
