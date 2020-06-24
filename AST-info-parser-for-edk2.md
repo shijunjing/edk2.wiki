@@ -70,7 +70,7 @@ FunctionDecl 0x55fd1926a680 </home/jshi19/llvm/wrongcode/loop-convert/simple-loo
 Useful link:
 [Exploring Clang Tooling Part 2: Examining the Clang AST with clang-query](https://devblogs.microsoft.com/cppblog/exploring-clang-tooling-part-2-examining-the-clang-ast-with-clang-query/)
 
-* Match the function callee and its caller:
+* The sample c code
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cat ~/llvm/wrongcode/loop-convert/simple-loops.cc       
 #include <stdio.h>
@@ -114,7 +114,9 @@ int main()
 
   return 0;
 }
-
+```
+* Match all the function callee which are referred in a function definition:
+```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ bin/clang-query ~/llvm/wrongcode/loop-convert/simple-loops.cc
 clang-query> set bind-root false
 clang-query> m callExpr(hasAncestor(functionDecl().bind("caller"))).bind("callee")
@@ -147,6 +149,31 @@ Match #9:
 int main()
 ^~~~~~~~~~
 9 matches.
+```
+
+* Match the function which has callee:
+```
+clang-query> m functionDecl(hasDescendant(compoundStmt(has(callExpr().bind("callee"))))).bind("caller")
+
+Match #1:
+
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:9:3: note: "callee" binds here
+  printf("datalen=%d \n", datalen);
+  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:6:1: note: "caller" binds here
+int DMA_Read(void * buffer, int size){
+^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Match #2:
+
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:34:5: note: "callee" binds here
+    printf("buffer address=%p \n", buffer);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:29:1: note: "caller" binds here
+int main()
+^~~~~~~~~~
+2 matches.
+
 ```
 
 ### Windows Build:
