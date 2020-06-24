@@ -64,109 +64,89 @@ FunctionDecl 0x55fd1926a680 </home/jshi19/llvm/wrongcode/loop-convert/simple-loo
         | `-DeclRefExpr 0x55fd1926bf70 <col:5> 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
         `-ImplicitCastExpr 0x55fd1926bfd0 <col:12> 'const char *' <ArrayToPointerDecay>
           `-StringLiteral 0x55fd1926bf40 <col:12> 'const char [22]' lvalue "Buffer is too small.\n"
-FunctionPrinter is called:119times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:printf:9:3
-CallExpr 0x55fd1926aa48 'int'
-|-ImplicitCastExpr 0x55fd1926aa30 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926a9a8 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-|-ImplicitCastExpr 0x55fd1926aa78 'const char *' <ArrayToPointerDecay>
-| `-StringLiteral 0x55fd1926a960 'const char [13]' lvalue "datalen=%d \n"
-`-ImplicitCastExpr 0x55fd1926aa90 'int' <LValueToRValue>
-  `-DeclRefExpr 0x55fd1926a988 'int' lvalue Var 0x55fd1926a748 'datalen' 'int'
-FunctionPrinter is called:120times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:printf:11:5
-CallExpr 0x55fd1926ac68 'int'
-|-ImplicitCastExpr 0x55fd1926ac50 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926ac30 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-`-ImplicitCastExpr 0x55fd1926ac90 'const char *' <ArrayToPointerDecay>
-  `-StringLiteral 0x55fd1926ac00 'const char [19]' lvalue "Start reading DMA\n"
-FunctionPrinter is called:121times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:printf:13:5
-CallExpr 0x55fd1926ade0 'int'
-|-ImplicitCastExpr 0x55fd1926adc8 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926ada8 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-`-ImplicitCastExpr 0x55fd1926ae08 'const char *' <ArrayToPointerDecay>
-  `-StringLiteral 0x55fd1926ad70 'const char [27]' lvalue "DMA transfer is triggered\n"
-FunctionPrinter is called:122times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:printf:15:5
-CallExpr 0x55fd1926bfa8 'int'
-|-ImplicitCastExpr 0x55fd1926bf90 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926bf70 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-`-ImplicitCastExpr 0x55fd1926bfd0 'const char *' <ArrayToPointerDecay>
-  `-StringLiteral 0x55fd1926bf40 'const char [22]' lvalue "Buffer is too small.\n"
-FunctionPrinter is called:123times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:main:27:5
-FunctionDecl 0x55fd1926c2b0 </home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:27:1, line:38:1> line:27:5 main 'int ()'
-`-CompoundStmt 0x55fd1926cad0 <line:28:1, line:38:1>
-  |-DeclStmt 0x55fd1926c460 <line:29:3, col:20>
-  | `-VarDecl 0x55fd1926c3f8 <col:3, col:19> col:7 used buffer 'int [256]'
-  |-DeclStmt 0x55fd1926c558 <line:30:3, col:30>
-  | `-VarDecl 0x55fd1926c4b8 <col:3, col:22> col:12 used fun_ptr 'FUN_CALL':'void (*)(void *, int)' cinit
-  |   `-ImplicitCastExpr 0x55fd1926c540 <col:22> 'void (*)(void *, int)' <FunctionToPointerDecay>
-  |     `-DeclRefExpr 0x55fd1926c520 <col:22> 'void (void *, int)' lvalue Function 0x55fd1926a680 'DMA_Read' 'void (void *, int)'
-  |-ForStmt 0x55fd1926ca68 <line:31:3, line:35:3>
-  | |-DeclStmt 0x55fd1926c610 <line:31:8, col:17>
-  | | `-VarDecl 0x55fd1926c588 <col:8, col:16> col:12 used i 'int' cinit
-  | |   `-IntegerLiteral 0x55fd1926c5f0 <col:16> 'int' 0
-  | |-<<<NULL>>>
-  | |-BinaryOperator 0x55fd1926c680 <col:19, col:23> 'bool' '<'
-  | | |-ImplicitCastExpr 0x55fd1926c668 <col:19> 'int' <LValueToRValue>
-  | | | `-DeclRefExpr 0x55fd1926c628 <col:19> 'int' lvalue Var 0x55fd1926c588 'i' 'int'
-  | | `-IntegerLiteral 0x55fd1926c648 <col:23> 'int' 5
-  | |-UnaryOperator 0x55fd1926c6c0 <col:26, col:27> 'int' postfix '++'
-  | | `-DeclRefExpr 0x55fd1926c6a0 <col:26> 'int' lvalue Var 0x55fd1926c588 'i' 'int'
-  | `-CompoundStmt 0x55fd1926ca40 <col:30, line:35:3>
-  |   |-CallExpr 0x55fd1926c7e8 <line:32:5, col:42> 'int'
-  |   | |-ImplicitCastExpr 0x55fd1926c7d0 <col:5> 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-  |   | | `-DeclRefExpr 0x55fd1926c7b0 <col:5> 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-  |   | |-ImplicitCastExpr 0x55fd1926c818 <col:12> 'const char *' <ArrayToPointerDecay>
-  |   | | `-StringLiteral 0x55fd1926c760 <col:12> 'const char [20]' lvalue "buffer address=%p \n"
-  |   | `-ImplicitCastExpr 0x55fd1926c830 <col:36> 'int *' <ArrayToPointerDecay>
-  |   |   `-DeclRefExpr 0x55fd1926c790 <col:36> 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-  |   |-CallExpr 0x55fd1926c908 <line:33:5, col:27> 'void'
-  |   | |-ImplicitCastExpr 0x55fd1926c8f0 <col:5> 'void (*)(void *, int)' <FunctionToPointerDecay>
-  |   | | `-DeclRefExpr 0x55fd1926c8d0 <col:5> 'void (void *, int)' lvalue Function 0x55fd1926a680 'DMA_Read' 'void (void *, int)'
-  |   | |-ImplicitCastExpr 0x55fd1926c950 <col:14> 'void *' <BitCast>
-  |   | | `-ImplicitCastExpr 0x55fd1926c938 <col:14> 'int *' <ArrayToPointerDecay>
-  |   | |   `-DeclRefExpr 0x55fd1926c890 <col:14> 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-  |   | `-IntegerLiteral 0x55fd1926c8b0 <col:22> 'int' 256
-  |   `-CallExpr 0x55fd1926c9e0 <line:34:5, col:27> 'void'
-  |     |-ImplicitCastExpr 0x55fd1926c9c8 <col:5> 'FUN_CALL':'void (*)(void *, int)' <LValueToRValue>
-  |     | `-DeclRefExpr 0x55fd1926c968 <col:5> 'FUN_CALL':'void (*)(void *, int)' lvalue Var 0x55fd1926c4b8 'fun_ptr' 'FUN_CALL':'void (*)(void *, int)'
-  |     |-ImplicitCastExpr 0x55fd1926ca28 <col:14> 'void *' <BitCast>
-  |     | `-ImplicitCastExpr 0x55fd1926ca10 <col:14> 'int *' <ArrayToPointerDecay>
-  |     |   `-DeclRefExpr 0x55fd1926c988 <col:14> 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-  |     `-IntegerLiteral 0x55fd1926c9a8 <col:22> 'int' 1280
-  `-ReturnStmt 0x55fd1926cac0 <line:37:3, col:10>
-    `-IntegerLiteral 0x55fd1926caa0 <col:10> 'int' 0
-FunctionPrinter is called:124times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:printf:32:5
-CallExpr 0x55fd1926c7e8 'int'
-|-ImplicitCastExpr 0x55fd1926c7d0 'int (*)(const char *__restrict, ...)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926c7b0 'int (const char *__restrict, ...)' lvalue Function 0x55fd192584c0 'printf' 'int (const char *__restrict, ...)'
-|-ImplicitCastExpr 0x55fd1926c818 'const char *' <ArrayToPointerDecay>
-| `-StringLiteral 0x55fd1926c760 'const char [20]' lvalue "buffer address=%p \n"
-`-ImplicitCastExpr 0x55fd1926c830 'int *' <ArrayToPointerDecay>
-  `-DeclRefExpr 0x55fd1926c790 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-FunctionPrinter is called:125times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:DMA_Read:33:5
-CallExpr 0x55fd1926c908 'void'
-|-ImplicitCastExpr 0x55fd1926c8f0 'void (*)(void *, int)' <FunctionToPointerDecay>
-| `-DeclRefExpr 0x55fd1926c8d0 'void (void *, int)' lvalue Function 0x55fd1926a680 'DMA_Read' 'void (void *, int)'
-|-ImplicitCastExpr 0x55fd1926c950 'void *' <BitCast>
-| `-ImplicitCastExpr 0x55fd1926c938 'int *' <ArrayToPointerDecay>
-|   `-DeclRefExpr 0x55fd1926c890 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-`-IntegerLiteral 0x55fd1926c8b0 'int' 256
-FunctionPrinter is called:126times
-/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:34:5
-CallExpr 0x55fd1926c9e0 'void'
-|-ImplicitCastExpr 0x55fd1926c9c8 'FUN_CALL':'void (*)(void *, int)' <LValueToRValue>
-| `-DeclRefExpr 0x55fd1926c968 'FUN_CALL':'void (*)(void *, int)' lvalue Var 0x55fd1926c4b8 'fun_ptr' 'FUN_CALL':'void (*)(void *, int)'
-|-ImplicitCastExpr 0x55fd1926ca28 'void *' <BitCast>
-| `-ImplicitCastExpr 0x55fd1926ca10 'int *' <ArrayToPointerDecay>
-|   `-DeclRefExpr 0x55fd1926c988 'int [256]' lvalue Var 0x55fd1926c3f8 'buffer' 'int [256]'
-`-IntegerLiteral 0x55fd1926c9a8 'int' 1280
+```
 
+### clang-query
+Useful link:
+[Exploring Clang Tooling Part 2: Examining the Clang AST with clang-query](https://devblogs.microsoft.com/cppblog/exploring-clang-tooling-part-2-examining-the-clang-ast-with-clang-query/)
+
+* Match the function callee and its caller:
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ cat ~/llvm/wrongcode/loop-convert/simple-loops.cc       
+#include <stdio.h>
+
+#define Log(str) printf(#str)
+#define IO_LEN_ADDR 0x7ffe10015710;
+
+int DMA_Read(void * buffer, int size){
+  //assert(addr_check(buffer, size)==TRUE);
+  int datalen = *(volatile int*)IO_LEN_ADDR;
+  printf("datalen=%d \n", datalen);
+  if(size >= datalen){
+    printf("Start reading DMA\n");
+    //DMAStart(buffer, datalen);
+    printf("DMA transfer is triggered\n");
+  }else{
+    printf("Buffer is too small.\n");
+    //... //exception handling
+  }
+
+  return 1;
+}
+
+typedef
+int
+(*FUN_CALL)(
+  void  *buffer,
+  int   size
+  );
+
+int main()
+{
+  int buffer[0x100];
+  FUN_CALL fun_ptr = DMA_Read;
+  for (int i = 0; i < 5; i++){
+    printf("buffer address=%p \n", buffer);
+    DMA_Read(buffer, 0x100);
+    fun_ptr (buffer, 0x500);
+    printf("buffer address=%x \n", fun_ptr (buffer, 0x500));
+  }
+
+  return 0;
+}
+
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/LibASTMatchersTutorial$ bin/clang-query ~/llvm/wrongcode/loop-convert/simple-loops.cc
+clang-query> set bind-root false
+clang-query> m callExpr(hasAncestor(functionDecl().bind("caller"))).bind("callee")
+... ...
+
+Match #7:
+
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:36:5: note: "callee" binds here
+    fun_ptr (buffer, 0x500);
+    ^~~~~~~~~~~~~~~~~~~~~~~
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:29:1: note: "caller" binds here
+int main()
+^~~~~~~~~~
+
+Match #8:
+
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:37:5: note: "callee" binds here
+    printf("buffer address=%x \n", fun_ptr (buffer, 0x500));
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:29:1: note: "caller" binds here
+int main()
+^~~~~~~~~~
+
+Match #9:
+
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:37:36: note: "callee" binds here
+    printf("buffer address=%x \n", fun_ptr (buffer, 0x500));
+                                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/jshi19/llvm/wrongcode/loop-convert/simple-loops.cc:29:1: note: "caller" binds here
+int main()
+^~~~~~~~~~
+9 matches.
 ```
 
 ### Windows Build:
