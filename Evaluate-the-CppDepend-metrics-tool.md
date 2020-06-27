@@ -162,3 +162,5 @@ C:\STEVEN\METRICS\CPPDEPEND\PROJECT\OVMFPKGIA32X64.DSC.USBKBDXE.VS2015X86.IA32.X
             └───platformdebuglibioport
 ```
 OK, this time all the libraries are found by CppDepend!
+* See the libraries dependency graph here:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/DependencyGraph.jpg)
