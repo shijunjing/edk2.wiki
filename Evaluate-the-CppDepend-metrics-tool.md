@@ -22,3 +22,72 @@ C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe -o
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/AddBuildSpec.jpg)
 
 * Click "Run Full Analysis and Build Report"
+
+### Build Monitor Problems
+* Missing libs and files:
+
+It looks that CppDepend collect all found files in outputdir\SourceFiles.zip. E.g. C:\steven\Metrics\CppDepend\Project\OvmfPkgIa32X64.dsc.UsbKbDxe.VS2015x86.IA32.X64\SourceFiles.zip
+
+Below is the real libs used in the module UsbKbDxe, see it in C:\steven\edk2\Build\Ovmf3264\DEBUG_VS2015x86\X64\MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe\OUTPUT\static_library_files.lst:
+```
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/BaseLib/BaseLib/OUTPUT/BaseLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/DxePcdLib/DxePcdLib/OUTPUT/DxePcdLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/BaseMemoryLibRepStr/BaseMemoryLibRepStr/OUTPUT/BaseMemoryLibRepStr.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/BaseDebugPrintErrorLevelLib/BaseDebugPrintErrorLevelLib/OUTPUT/BaseDebugPrintErrorLevelLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/BaseIoLibIntrinsic/BaseIoLibIntrinsicSev/OUTPUT/BaseIoLibIntrinsicSev.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/BasePrintLib/BasePrintLib/OUTPUT/BasePrintLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/OvmfPkg/Library/PlatformDebugLibIoPort/PlatformDebugLibIoPort/OUTPUT/PlatformDebugLibIoPort.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib/OUTPUT/UefiBootServicesTableLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib/OUTPUT/UefiMemoryAllocationLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiDevicePathLibDevicePathProtocol/UefiDevicePathLibDevicePathProtocol/OUTPUT/UefiDevicePathLibDevicePathProtocol.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib/OUTPUT/UefiRuntimeServicesTableLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdeModulePkg/Library/UefiHiiServicesLib/UefiHiiServicesLib/OUTPUT/UefiHiiServicesLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiLib/UefiLib/OUTPUT/UefiLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint/OUTPUT/UefiDriverEntryPoint.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdeModulePkg/Library/DxeReportStatusCodeLib/DxeReportStatusCodeLib/OUTPUT/DxeReportStatusCodeLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdePkg/Library/UefiUsbLib/UefiUsbLib/OUTPUT/UefiUsbLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdeModulePkg/Library/UefiHiiLib/UefiHiiLib/OUTPUT/UefiHiiLib.lib
+c:/steven/edk2/Build/Ovmf3264/DEBUG_VS2015x86/X64/MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe/OUTPUT/UsbKbDxe.lib
+```
+
+Unzip SourceFiles.zip and show all CppDepend found lib folders:
+```
+C:\steven\Metrics\CppDepend\Project\OvmfPkgIa32X64.dsc.UsbKbDxe.VS2015x86.IA32.X64\SourceFiles>tree steven
+Folder PATH listing for volume XPx64
+Volume serial number is 280A-7EC6
+C:\STEVEN\METRICS\CPPDEPEND\PROJECT\OVMFPKGIA32X64.DSC.USBKBDXE.VS2015X86.IA32.X64\SOURCEFILES\STEVEN
+└───edk2
+    ├───build
+    │   └───ovmf3264
+    │       └───debug_vs2015x86
+    │           └───x64
+    │               └───mdemodulepkg
+    │                   └───bus
+    │                       └───usb
+    │                           └───usbkbdxe
+    │                               └───usbkbdxe
+    │                                   └───debug
+    ├───mdemodulepkg
+    │   ├───bus
+    │   │   └───usb
+    │   │       └───usbkbdxe
+    │   ├───include
+    │   │   └───library
+    │   └───library
+    │       ├───uefihiilib
+    │       └───uefihiiserviceslib
+    └───mdepkg
+        ├───include
+        │   └───library
+        └───library
+            ├───basedebugprinterrorlevellib
+            ├───baseiolibintrinsic
+            ├───baselib
+            │   └───x64
+            ├───basememorylibrepstr
+            ├───baseprintlib
+            ├───dxepcdlib
+            ├───uefilib
+            ├───uefimemoryallocationlib
+            └───uefiusblib
+```
