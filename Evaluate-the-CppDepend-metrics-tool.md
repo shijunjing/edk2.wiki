@@ -92,7 +92,7 @@ C:\STEVEN\METRICS\CPPDEPEND\PROJECT\OVMFPKGIA32X64.DSC.USBKBDXE.VS2015X86.IA32.X
             └───uefiusblib
 ```
 
-After compare above library directories, we can see below libraries are missing in CppDepend:
+After compare above library directories, we can see below 6 libraries are missing in CppDepend, total 6/18= 33% missing rate.
 ```
 OvmfPkg/Library/PlatformDebugLibIoPort/PlatformDebugLibIoPort/OUTPUT/PlatformDebugLibIoPort.lib
 MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib/OUTPUT/UefiBootServicesTableLib.lib
