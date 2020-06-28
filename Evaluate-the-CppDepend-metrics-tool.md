@@ -164,3 +164,14 @@ C:\STEVEN\METRICS\CPPDEPEND\PROJECT\OVMFPKGIA32X64.DSC.USBKBDXE.VS2015X86.IA32.X
 OK, this time all the libraries are found by CppDepend!
 * See the usbkbdxe driver all libraries dependency graph here. More details usage: [Dependency Graph](https://www.cppdepend.com/Doc_VS_Arch)
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/DependencyGraph.jpg)
+
+### Use Build Monitor to collect file build commands with CLANGPDB toolchain (single thread: -n 1)
+Use the BuildMonitor64.exe to clean build the UsbKbDxe module and OvmfPkgIa32X64 platform with CLANGPDB toolchain:
+```
+C:\steven\edk2>set CLANG_HOST_BIN=n 
+C:\steven\edk2>set CLANG_BIN=C:\Program Files\LLVM\bin\
+C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe build -p OvmfPkg\OvmfPkgIa32X64.dsc -t CLANGPDB -a IA32 -a X64 -m MdeModulePkg\Bus\Usb\UsbKbDxe\UsbKbDxe.inf -o OvmfPkgIa32X64.dsc.UsbKbDxe.CLANGPDB.IA32.X64.p1.build -n 1
+C:\steven\edk2>rmdir Build /s /q
+C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe build -p OvmfPkg\OvmfPkgIa32X64.dsc -t CLANGPDB -a IA32 -a X64 -o OvmfPkgIa32X64.dsc.CLANGPDB.IA32.X64.p1.build -n 1   
+```
+Create new CppDepend projects for the UsbKbDxe module and OvmfPkgIa32X64 platform. There are almost no Clang Parsing Error, great!!
