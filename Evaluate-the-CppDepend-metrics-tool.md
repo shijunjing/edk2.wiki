@@ -174,4 +174,6 @@ C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe bu
 C:\steven\edk2>rmdir Build /s /q
 C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe build -p OvmfPkg\OvmfPkgIa32X64.dsc -t CLANGPDB -a IA32 -a X64 -o OvmfPkgIa32X64.dsc.CLANGPDB.IA32.X64.p1.build -n 1   
 ```
-Create new CppDepend projects for the UsbKbDxe module and OvmfPkgIa32X64 platform. There are almost no Clang Parsing Error, great!!
+* Create new CppDepend projects for the UsbKbDxe module and OvmfPkgIa32X64 platform. There are almost no Clang Parsing Error, the CLANGPDB clang build&link commands perfectly match the CppDepend, great!!
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/UsbKbDxe_CLANGPDB.jpg)
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/Ovmf_CLANGPDB.jpg)
