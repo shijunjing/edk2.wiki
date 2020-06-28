@@ -1,8 +1,9 @@
 Evaluate the CppDepend metrics tool: https://www.cppdepend.com/ 
 
+## Collect build commands and generate report
+
 ### Get your 14-day free CppDepend trial Today!
 https://www.cppdepend.com/protected/CppDepend2020.1.zip
-
 
 ### Use Build Monitor to collect file build commands with multi-thread enabled by default
 * Follow the doc steps: https://www.cppdepend.com/BuildMonitor to generate the "build file specification"
