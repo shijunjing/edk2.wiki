@@ -183,5 +183,5 @@ C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe bu
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/Ovmf_CLANGPDB.jpg)
 
 ### Comment Problems:
-The tool report the comment percentage is 57%, which must be wrong.
+The tool report the comment percentage is 57%, which looks very high.
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/CommentProblem.jpg)
