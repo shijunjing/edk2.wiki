@@ -187,6 +187,7 @@ The tool report the comment percentage is 57%, which looks very high.
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/CommentProblem.jpg)
 
 ### Dependency (reference) Query Example:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/MethodDependency.jpg)
 
 Method reference: Select methods that are using me directly:
 ```
@@ -200,12 +201,15 @@ let depth0 = m.DepthOfIsUsing("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/GetGdtr(
 where depth0  >= 0 orderby depth0
 select new { m, depth0 }
 ```
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/GlobalVariableDependency.jpg)
 
 Global Variable reference: Select Types that are using me directly:
 ```
 from t in Types where t.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/mMpServiceHandle")
 select new { t, t.NbLinesOfCode }
 ```
+
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/GlobalVariableDependency2.jpg)
 Global Variable reference: Select methods that is assigning me (directly or indirectly):
 ```
 from m in Methods 
@@ -213,6 +217,9 @@ let depth0 = m.DepthOfAssignField("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/mMpS
 where depth0  >= 0 orderby depth0
 select new { m, depth0 }
 ```
+
+
+![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/FileDependency2.jpg)
 
 File reference: Select files that are using me directly:
 ```
@@ -223,3 +230,4 @@ File reference: Select methods that are using me (directly or indirectly):
 from m in Methods where m.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c")
 select new { m, m.NbLinesOfCode }
 ```
+See more reference query pictures here: https://github.com/shijunjing/WikiDoc/tree/master/CppDepend 
