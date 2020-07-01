@@ -185,3 +185,41 @@ C:\steven\edk2>C:\steven\Metrics\CppDepend\CppDepend2020.1\BuildMonitor64.exe bu
 ### Comment Problems:
 The tool report the comment percentage is 57%, which looks very high.
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CppDepend/CommentProblem.jpg)
+
+### Dependency (reference) Query Example:
+
+Method reference: Select methods that are using me directly:
+```
+from m in Methods where m.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/GetGdtr(void*)")
+select new { m, m.NbLinesOfCode }
+```
+Method reference: Select methods that are using me (directly or indirectly):
+```
+from m in Methods 
+let depth0 = m.DepthOfIsUsing("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/GetGdtr(void*)")
+where depth0  >= 0 orderby depth0
+select new { m, depth0 }
+```
+
+Global Variable reference: Select Types that are using me directly:
+```
+from t in Types where t.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/mMpServiceHandle")
+select new { t, t.NbLinesOfCode }
+```
+Global Variable reference: Select methods that is assigning me (directly or indirectly):
+```
+from m in Methods 
+let depth0 = m.DepthOfAssignField("edk2/UefiCpuPkg/CpuDxe/CpuMp.c/__Globals/mMpServiceHandle")
+where depth0  >= 0 orderby depth0
+select new { m, depth0 }
+```
+
+File reference: Select files that are using me directly:
+```
+from f in Files where f.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c") select new { f, f.NbLinesOfCode }
+```
+File reference: Select methods that are using me (directly or indirectly):
+```
+from m in Methods where m.IsUsing ("edk2/UefiCpuPkg/CpuDxe/CpuMp.c")
+select new { m, m.NbLinesOfCode }
+```
