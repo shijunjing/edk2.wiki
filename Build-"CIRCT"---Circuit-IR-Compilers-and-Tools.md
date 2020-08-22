@@ -43,3 +43,18 @@ jshi19@ub2-uefi-b01:~/llvm/circt/llvm/build ((HEAD detached at c89e46e767e))$ ni
 jshi19@ub2-uefi-b01:~/llvm/circt/llvm/build ((HEAD detached at c89e46e767e))$ ninja check-mlir
 
 ```
+Build and test CIRCT:
+```
+jshi19@ub2-uefi-b01:~/llvm/circt (master)$ mkdir build
+jshi19@ub2-uefi-b01:~/llvm/circt (master)$ cd build/
+jshi19@ub2-uefi-b01:~/llvm/circt/build (master)$ cmake -G Ninja .. -DMLIR_DIR=~/llvm/circt/llvm/build/lib/cmake/mlir -DLLVM_DIR=~/llvm/circt/llvm/build/lib/cmake/llvm -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_BUILD_TYPE=DEBUG
+jshi19@ub2-uefi-b01:~/llvm/circt/build (master)$ ninja
+jshi19@ub2-uefi-b01:~/llvm/circt/build (master)$ ninja check-circt
+... ...
+Testing Time: 3.33s
+  Passed: 124
+  Failed:   1
+FAILED: test/CMakeFiles/check-circt
+cd /home/jshi19/llvm/circt/build/test && /home/jshi19/llvm/circt/llvm/build/./bin/llvm-lit -sv /home/jshi19/llvm/circt/build/test
+ninja: build stopped: subcommand failed.
+```
