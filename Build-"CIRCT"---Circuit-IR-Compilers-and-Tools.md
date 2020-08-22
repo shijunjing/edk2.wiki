@@ -4,6 +4,8 @@ https://github.com/llvm/circt
 ```
 jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/llvm/circt.git
 jshi19@ub2-uefi-b01:~/llvm$ cd circt/
+
+change the submodule url from ssh to https
 jshi19@ub2-uefi-b01:~/llvm/circt (master)$ vim .gitmodules
 [submodule "llvm"]
         path = llvm
