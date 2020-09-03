@@ -69,3 +69,13 @@ Test project /CodeCompass/build
 Total Test time (real) =   6.51 sec
 make: Leaving directory '/CodeCompass/build'
 ```
+### Host machine directly build
+Build ODB with g++-5 :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ wget https://download.build2.org/0.13.0/build2-install-0.13.0.sh
+jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home/jshi19/CodeCompass/build2_install
+```
+Use the Build2 tool-chain to build the ODB compiler and libraries:
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_install/bin:$PATH
+```
