@@ -46,4 +46,12 @@ Successfully built 065dc218961f
 Successfully tagged codecompass:dev
 
 ```
-
+start the docker container from the image:
+```
+jshi19@ub2-uefi-b01:~$ docker run --rm -ti --env DATABASE=sqlite --env BUILD_TYPE=Release --volume ~/CodeCompass:/CodeCompass --volume ~/project:/projects/myproject -p 8001:8080 codecompass:dev /bin/bash
+```
+Build, install and test CodeCompass:
+```
+root@14d1a26dcc63:/# cd CodeCompass/CodeCompass/docker/dev/
+root@14d1a26dcc63:/CodeCompass/CodeCompass/docker/dev# codecompass-build.sh -j16
+```
