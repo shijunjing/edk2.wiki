@@ -75,7 +75,18 @@ Build ODB with g++-5 :
 jshi19@ub2-uefi-b01:~/CodeCompass$ wget https://download.build2.org/0.13.0/build2-install-0.13.0.sh
 jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home/jshi19/CodeCompass/build2_install
 ```
-Use the Build2 tool-chain to build the ODB compiler and libraries:
+Use the Build2 tool-chain to build the ODB compiler and libraries with g++-5 :
 ```
 jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_install/bin:$PATH
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ mkdir odb_build
+jshi19@ub2-uefi-b01:~/CodeCompass$ cd odb_build/
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ sudo apt install  gcc-5-plugin-dev
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=odb_install/lib   config.install.root=odb_install
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg add https://pkg.cppget.org/1/beta --trust-yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg fetch --trust-yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build odb --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-sqlite --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-pgsql --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg install --all --recursive
 ```
