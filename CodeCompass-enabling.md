@@ -111,8 +111,11 @@ Build CodeCompass
 ```
 jshi19@ub2-uefi-b01:~/CodeCompass$ export GTEST_ROOT=~/CodeCompass/gtest_install/
 jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/thrift_install/:$CMAKE_PREFIX_PATH
-jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/odb_build/odb_install/:$CMAKE_PREFIX_PATH
+jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/odb_install/:$CMAKE_PREFIX_PATH
 jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/thrift_install/bin:$PATH
 jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/odb_build/odb_install/bin:$PATH
+
+jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ cmake ..   -DCMAKE_INSTALL_PREFIX=~/CodeCompass/install   -DDATABASE=pgsql   -DCMAKE_BUILD_TYPE=Release   -DLLVM_DIR=/usr/lib/llvm-10/cmake   -DClang_DIR=/usr/lib/cmake/clang-10
+
 
 ```
