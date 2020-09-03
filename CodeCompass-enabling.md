@@ -54,4 +54,18 @@ Build, install and test CodeCompass:
 ```
 root@14d1a26dcc63:/# cd CodeCompass/CodeCompass/docker/dev/
 root@14d1a26dcc63:/CodeCompass/CodeCompass/docker/dev# codecompass-build.sh -j16
+root@14d1a26dcc63:/CodeCompass/CodeCompass/docker/dev# codecompass-build.sh install
+root@14d1a26dcc63:/CodeCompass/CodeCompass/docker/dev# codecompass-build.sh test
+... ...
+Running tests...
+Test project /CodeCompass/build
+    Start 1: cppservice
+1/2 Test #1: cppservice .......................   Passed    3.83 sec
+    Start 2: cppparser
+2/2 Test #2: cppparser ........................   Passed    2.68 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   6.51 sec
+make: Leaving directory '/CodeCompass/build'
 ```
