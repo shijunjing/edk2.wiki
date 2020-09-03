@@ -98,3 +98,12 @@ jshi19@ub2-uefi-b01:~/CodeCompass$ cd thrift-0.13.0
 jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ ./configure --prefix=/home/jshi19/CodeCompass/thrift_install --silent --without-python   --enable-libtool-lock --enable-tutorial=no --enable-tests=no        --with-libevent --with-zlib --without-nodejs --without-lua          --without-ruby --without-csharp --without-erlang --without-perl     --without-php --without-php_extension --without-dart                --without-haskell --without-go --without-rs --without-haxe          --without-dotnetcore --without-d --without-qt4 --without-qt5        --without-java
 jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ make install -j $(nproc)
 ```
+Build GTest/Googletest :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ mkdir gtest
+jshi19@ub2-uefi-b01:~/CodeCompass$ cp -R /usr/src/googletest/* ./gtest
+jshi19@ub2-uefi-b01:~/CodeCompass$ cd gtest/
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ mkdir build
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ cd build/
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest/build$ cmake .. -DCMAKE_INSTALL_PREFIX=~/CodeCompass/gtest_install
+```
