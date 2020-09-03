@@ -12,14 +12,38 @@ jshi19@ub2-uefi-b01:~$ cat /etc/systemd/system/docker.service.d/http-proxy.conf
 Environment="HTTP_PROXY=http://xxx:xxx@xxx-xxx.intel.com:xxx"
 Environment="HTTPS_PROXY=http://xxx:xxx@xxx-xxx.intel.com:xxx"
 ```
-Build the development environment image:
+Clone the CodeCompass repo:
 ```
 jshi19@ub2-uefi-b01:~/CodeCompass$ git clone https://github.com/Ericsson/CodeCompass.git
 jshi19@ub2-uefi-b01:~/CodeCompass$ cd CodeCompass
+```
+Add the proxy in the docker file:
+```
+jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass (master)$ git diff
+diff --git a/docker/dev/Dockerfile b/docker/dev/Dockerfile
+index 6d8c8da..94b41c7 100644
+--- a/docker/dev/Dockerfile
++++ b/docker/dev/Dockerfile
+@@ -6,7 +6,10 @@ FROM ubuntu:20.04
+ ARG DEBIAN_FRONTEND=noninteractive
+
+ # CodeCompass development dependencies.
+-RUN set -x && apt-get update -qq \
++RUN set -x && \
++  export http_proxy=http://xxx-xxx.intel.com:xxx && \
++  export https_proxy=http://xxx-xxx.intel.com:xxx && \
++  apt-get update -qq \
+   && apt-get -y install --no-install-recommends \
+   cmake make \
+   default-jdk \
+
+```
+Build the development environment image:
+```
 jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass (master)$ docker build -t codecompass:dev --file docker/dev/Dockerfile .
 ... ...
-+ apt-get update -qq
-W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/focal/InRelease  Could not connect to archive.ubuntu.com:80 (91.189.88.142), connection timed out Could not connect to archive.ubuntu.com:80 (91.189.88.152), connection timed out
-...
+Successfully built 065dc218961f
+Successfully tagged codecompass:dev
+
 ```
 
