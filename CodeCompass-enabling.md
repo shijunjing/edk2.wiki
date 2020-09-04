@@ -135,3 +135,9 @@ Start the web server:
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
 ```
+Codebites to see the callees and references:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Codebites.jpg)
+InfoTree to show the function basic info:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
+Function call diagram:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
