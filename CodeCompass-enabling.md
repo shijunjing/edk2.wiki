@@ -75,7 +75,8 @@ Start the web server:
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
 ```
-
+Use web browser to access your host machine IP:6251 port
+http://xxx.xxx.xxx.xxx:6251
 
 ### Try the Docker image:
 https://github.com/Ericsson/CodeCompass/tree/master/docker
