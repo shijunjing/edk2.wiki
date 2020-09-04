@@ -124,3 +124,11 @@ jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
 ```
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
 ```
+
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser   -d "pgsql:host=localhost;port=5432;user=compass;password=123456;database=mydatabase"   -w /home/jshi19/CodeCompass/workspace   -n /home/jshi19/wksp_efi/edk2-2   -i /home/jshi19/wksp_efi/edk2-2/build_commands_n1.json   -i /home/jshi19/wksp_efi/edk2-2   -j 16
+```
+
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
+```
