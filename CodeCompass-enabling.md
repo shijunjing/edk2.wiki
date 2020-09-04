@@ -141,3 +141,5 @@ InfoTree to show the function basic info:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
 Function call diagram:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
+Metrics:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
