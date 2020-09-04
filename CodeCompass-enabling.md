@@ -1,4 +1,81 @@
-Try to enable the CodeCompass for edk2: https://github.com/Ericsson/CodeCompass
+### Enable the CodeCompass (https://github.com/Ericsson/CodeCompass) for edk2
+CodeCompass Metrics:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
+CodeCompass Codebites to see the callees and references:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Codebites.jpg)
+CodeCompass InfoTree to show the function basic info:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
+CodeCompass Function call diagram:
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
+
+
+### Host machine directly build
+Build ODB with g++-5 :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ wget https://download.build2.org/0.13.0/build2-install-0.13.0.sh
+jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home/jshi19/CodeCompass/build2_install
+```
+Use the Build2 tool-chain to build the ODB compiler and libraries with g++-5 :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_install/bin:$PATH
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ mkdir odb_build
+jshi19@ub2-uefi-b01:~/CodeCompass$ cd odb_build/
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ sudo apt install  gcc-5-plugin-dev
+jshi19@ub2-uefi-b01:~/CodeCompass$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=/home/jshi19/CodeCompass/odb_install/lib   config.install.root=/home/jshi19/CodeCompass/odb_install
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg add https://pkg.cppget.org/1/beta --trust-yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg fetch --trust-yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build odb --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-sqlite --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-pgsql --yes
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg install --all --recursive
+```
+Build Thrift :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ wget "http://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=thrift/0.13.0/thrift-0.13.0.tar.gz"   -O thrift-0.13.0.tar.gz
+jshi19@ub2-uefi-b01:~/CodeCompass$ tar -xvf ./thrift-0.13.0.tar.gz
+jshi19@ub2-uefi-b01:~/CodeCompass$ cd thrift-0.13.0
+jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ ./configure --prefix=/home/jshi19/CodeCompass/thrift_install --silent --without-python   --enable-libtool-lock --enable-tutorial=no --enable-tests=no        --with-libevent --with-zlib --without-nodejs --without-lua          --without-ruby --without-csharp --without-erlang --without-perl     --without-php --without-php_extension --without-dart                --without-haskell --without-go --without-rs --without-haxe          --without-dotnetcore --without-d --without-qt4 --without-qt5        --without-java
+jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ make install -j $(nproc)
+```
+Build GTest/Googletest :
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ mkdir gtest
+jshi19@ub2-uefi-b01:~/CodeCompass$ cp -R /usr/src/googletest/* ./gtest
+jshi19@ub2-uefi-b01:~/CodeCompass$ cd gtest/
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ mkdir build
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ cd build/
+jshi19@ub2-uefi-b01:~/CodeCompass/gtest/build$ cmake .. -DCMAKE_INSTALL_PREFIX=~/CodeCompass/gtest_install
+```
+Build CodeCompass
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ export GTEST_ROOT=~/CodeCompass/gtest_install/
+jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/thrift_install/:$CMAKE_PREFIX_PATH
+jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/odb_install/:$CMAKE_PREFIX_PATH
+jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/thrift_install/bin:$PATH
+jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/odb_build/odb_install/bin:$PATH
+mkdir Build
+cd Build
+jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ cmake ..   -DCMAKE_INSTALL_PREFIX=~/CodeCompass/install   -DDATABASE=pgsql   -DCMAKE_BUILD_TYPE=Release   -DLLVM_DIR=/usr/lib/llvm-10/cmake   -DClang_DIR=/usr/lib/cmake/clang-10
+jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make -j $(nproc)
+jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
+```
+Create compilation command database via build instrumentation:
+```
+export CLANG_BIN=~/llvm/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ source edksetup.sh
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ make -C BaseTools/
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
+```
+Parse and store the results of the project in a PostgreSQL database:
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser   -d "pgsql:host=localhost;port=5432;user=compass;password=123456;database=mydatabase"   -w /home/jshi19/CodeCompass/workspace   -n /home/jshi19/wksp_efi/edk2-2   -i /home/jshi19/wksp_efi/edk2-2/build_commands_n1.json   -i /home/jshi19/wksp_efi/edk2-2   -j 16
+```
+Start the web server:
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
+```
+
 
 ### Try the Docker image:
 https://github.com/Ericsson/CodeCompass/tree/master/docker
@@ -69,77 +146,3 @@ Test project /CodeCompass/build
 Total Test time (real) =   6.51 sec
 make: Leaving directory '/CodeCompass/build'
 ```
-### Host machine directly build
-Build ODB with g++-5 :
-```
-jshi19@ub2-uefi-b01:~/CodeCompass$ wget https://download.build2.org/0.13.0/build2-install-0.13.0.sh
-jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home/jshi19/CodeCompass/build2_install
-```
-Use the Build2 tool-chain to build the ODB compiler and libraries with g++-5 :
-```
-jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_install/bin:$PATH
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ mkdir odb_build
-jshi19@ub2-uefi-b01:~/CodeCompass$ cd odb_build/
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ sudo apt install  gcc-5-plugin-dev
-jshi19@ub2-uefi-b01:~/CodeCompass$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=/home/jshi19/CodeCompass/odb_install/lib   config.install.root=/home/jshi19/CodeCompass/odb_install
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg add https://pkg.cppget.org/1/beta --trust-yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg fetch --trust-yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build odb --yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb --yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-sqlite --yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build libodb-pgsql --yes
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg install --all --recursive
-```
-Build Thrift :
-```
-jshi19@ub2-uefi-b01:~/CodeCompass$ wget "http://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=thrift/0.13.0/thrift-0.13.0.tar.gz"   -O thrift-0.13.0.tar.gz
-jshi19@ub2-uefi-b01:~/CodeCompass$ tar -xvf ./thrift-0.13.0.tar.gz
-jshi19@ub2-uefi-b01:~/CodeCompass$ cd thrift-0.13.0
-jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ ./configure --prefix=/home/jshi19/CodeCompass/thrift_install --silent --without-python   --enable-libtool-lock --enable-tutorial=no --enable-tests=no        --with-libevent --with-zlib --without-nodejs --without-lua          --without-ruby --without-csharp --without-erlang --without-perl     --without-php --without-php_extension --without-dart                --without-haskell --without-go --without-rs --without-haxe          --without-dotnetcore --without-d --without-qt4 --without-qt5        --without-java
-jshi19@ub2-uefi-b01:~/CodeCompass/thrift-0.13.0$ make install -j $(nproc)
-```
-Build GTest/Googletest :
-```
-jshi19@ub2-uefi-b01:~/CodeCompass$ mkdir gtest
-jshi19@ub2-uefi-b01:~/CodeCompass$ cp -R /usr/src/googletest/* ./gtest
-jshi19@ub2-uefi-b01:~/CodeCompass$ cd gtest/
-jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ mkdir build
-jshi19@ub2-uefi-b01:~/CodeCompass/gtest$ cd build/
-jshi19@ub2-uefi-b01:~/CodeCompass/gtest/build$ cmake .. -DCMAKE_INSTALL_PREFIX=~/CodeCompass/gtest_install
-```
-Build CodeCompass
-```
-jshi19@ub2-uefi-b01:~/CodeCompass$ export GTEST_ROOT=~/CodeCompass/gtest_install/
-jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/thrift_install/:$CMAKE_PREFIX_PATH
-jshi19@ub2-uefi-b01:~/CodeCompass$ export CMAKE_PREFIX_PATH=~/CodeCompass/odb_install/:$CMAKE_PREFIX_PATH
-jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/thrift_install/bin:$PATH
-jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=~/CodeCompass/odb_build/odb_install/bin:$PATH
-mkdir Build
-cd Build
-jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ cmake ..   -DCMAKE_INSTALL_PREFIX=~/CodeCompass/install   -DDATABASE=pgsql   -DCMAKE_BUILD_TYPE=Release   -DLLVM_DIR=/usr/lib/llvm-10/cmake   -DClang_DIR=/usr/lib/cmake/clang-10
-jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make -j $(nproc)
-jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
-```
-Create compilation command database via build instrumentation:
-```
-export CLANG_BIN=~/llvm/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
-jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ source edksetup.sh
-jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ make -C BaseTools/
-jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
-```
-Parse and store the results of the project in a PostgreSQL database:
-```
-jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser   -d "pgsql:host=localhost;port=5432;user=compass;password=123456;database=mydatabase"   -w /home/jshi19/CodeCompass/workspace   -n /home/jshi19/wksp_efi/edk2-2   -i /home/jshi19/wksp_efi/edk2-2/build_commands_n1.json   -i /home/jshi19/wksp_efi/edk2-2   -j 16
-```
-Start the web server:
-```
-jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
-```
-Codebites to see the callees and references:
-![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Codebites.jpg)
-InfoTree to show the function basic info:
-![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
-Function call diagram:
-![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
-Metrics:
-![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
