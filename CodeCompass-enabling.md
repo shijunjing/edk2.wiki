@@ -120,15 +120,18 @@ jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ cmake ..   -DCMAKE
 jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make -j $(nproc)
 jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
 ```
-
+Create compilation command database via build instrumentation:
 ```
+export CLANG_BIN=~/llvm/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ source edksetup.sh
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ make -C BaseTools/
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
 ```
-
+Parse and store the results of the project in a PostgreSQL database:
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser   -d "pgsql:host=localhost;port=5432;user=compass;password=123456;database=mydatabase"   -w /home/jshi19/CodeCompass/workspace   -n /home/jshi19/wksp_efi/edk2-2   -i /home/jshi19/wksp_efi/edk2-2/build_commands_n1.json   -i /home/jshi19/wksp_efi/edk2-2   -j 16
 ```
-
+Start the web server:
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /home/jshi19/CodeCompass/workspace/   -p 6251
 ```
