@@ -10,7 +10,7 @@ clang version 10.0.0
 Target: x86_64-unknown-linux-gnu
 Thread model: posix
 InstalledDir: /usr/bin
-jshi19@ub2-uefi-b01:~/llvm/dg$ cmake .
+jshi19@ub2-uefi-b01:~/llvm/dg$ cmake -DLLVM_DIR=~/llvm/clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04/lib/cmake/llvm/ -DCMAKE_VERBOSE_MAKEFILE=ON .
 jshi19@ub2-uefi-b01:~/llvm/dg$ make -j 16
 jshi19@ub2-uefi-b01:~/llvm/dg$ make check -j 16
 168/168 Test #168: unknown-interproc3
