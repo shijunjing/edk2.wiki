@@ -1,0 +1,20 @@
+## Enable the DG static program slicer for Edk2: https://github.com/mchalupa/dg
+
+### Compiling DG from sources
+```
+jshi19@ub2-uefi-b01:~/llvm$ sudo apt install git cmake make llvm zlib1g-dev clang g++ python3
+jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/mchalupa/dg
+jshi19@ub2-uefi-b01:~/llvm$ cd dg/
+jshi19@ub2-uefi-b01:~/llvm/dg$ clang -v
+clang version 10.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+jshi19@ub2-uefi-b01:~/llvm/dg$ cmake .
+jshi19@ub2-uefi-b01:~/llvm/dg$ make -j 16
+jshi19@ub2-uefi-b01:~/llvm/dg$ make check -j 16
+168/168 Test #168: unknown-interproc3
+86% tests passed, 24 tests failed out of 168
+Total Test time (real) =   4.56 sec
+```
+
