@@ -1,6 +1,6 @@
 ## Enable the DG static program slicer for Edk2: https://github.com/mchalupa/dg
 
-### Compiling DG from sources
+### Compiling Release version DG from sources
 ```
 jshi19@ub2-uefi-b01:~/llvm$ sudo apt install git cmake make llvm zlib1g-dev clang g++ python3
 jshi19@ub2-uefi-b01:~/llvm$ git clone https://github.com/mchalupa/dg
@@ -21,3 +21,9 @@ Total Test time (real) =  25.39 sec
 
 ### Debug DG in Eclipse
 * Setup the Eclipse debug environment as wiki: https://github.com/shijunjing/edk2/wiki/Eclipse-source-level-debug-linux-projects-from-windows-remotely
+* Build the debug version DG with GCC to better co-work with eclipse gdb:
+```
+jshi19@ub2-uefi-b01:~/llvm/dg/tools$ git clean -dfx
+jshi19@ub2-uefi-b01:~/llvm/dg/tools$ cmake -DLLVM_DIR=~/llvm/clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04/lib/cmake/llvm/  -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" .
+jshi19@ub2-uefi-b01:~/llvm/dg/tools$ make -j 16
+```
