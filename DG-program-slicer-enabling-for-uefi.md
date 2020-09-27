@@ -19,7 +19,7 @@ Total Test time (real) =  25.39 sec
 
 ```
 
-### Debug DG in Eclipse
+### Source level debug DG in Eclipse
 * Setup the Eclipse debug environment as wiki steps: https://github.com/shijunjing/edk2/wiki/Eclipse-source-level-debug-linux-projects-from-windows-remotely
 * Build the debug version DG with GCC to better co-work with eclipse gdb:
 ```
