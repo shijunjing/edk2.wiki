@@ -38,3 +38,11 @@ https://stackoverflow.com/questions/13023920/how-to-export-import-putty-sessions
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/VcXsrvShortcut.jpg)
 
+* Double click the shortcut to launch the VcXsrv Windows X service in your windows machine
+
+### Launch the Eclipse
+Remote desktop to your office windows(w10-uefi-b01), then use Putty in office windows to login the linux machine (ub2-uefi-b01) and run the eclispe in linux:
+```
+jshi19@ub2-uefi-b01:~$ ~/eclipse/cpp-oxygen/eclipse/eclipse
+```
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/RemoteWin.jpg)
