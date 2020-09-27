@@ -1,5 +1,6 @@
+## Below is how I remotely do the source level debug on linux project from windows
 
-### Install Eclipse
+### Install Eclipse in Linux machine
 Install the Eclipse in ubuntu 18.04: https://www.hiroom2.com/2018/05/14/ubuntu-1804-eclipse-cdt-en/
 ```
 jshi19@ub2-uefi-b01:~$ URL=https://www.eclipse.org/downloads/download.php
@@ -17,7 +18,7 @@ jshi19@ub2-uefi-b01:~/eclipse-installer$ ./eclipse-inst
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/ProxyHttp.jpg)
 
-# Install Putty
+# Install Putty in windows machine
 * Download and install Putty: https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 * Enable the X11 forwarding:
 
@@ -27,10 +28,11 @@ If you already configured the Putty, you can export and import the configures to
 https://stackoverflow.com/questions/13023920/how-to-export-import-putty-sessions-list
 
 
-# Install VcXsrv Windows X Server
+# Install VcXsrv Windows X Server in windows machine
 * Download and install the VcXsrv: https://sourceforge.net/projects/vcxsrv/ 
 
 * Create shortcut with below command:
 "C:\Program Files\VcXsrv\vcxsrv.exe" :0 -ac -terminate -lesspointer -multiwindow -clipboard -wgl
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/VcXsrvShortcut.jpg)
+
