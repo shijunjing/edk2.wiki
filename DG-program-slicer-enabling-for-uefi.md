@@ -30,3 +30,9 @@ jshi19@ub2-uefi-b01:~$ tar zxf eclipse-inst-linux64.tar.gz
 jshi19@ub2-uefi-b01:~$ cd eclipse-installer/
 jshi19@ub2-uefi-b01:~/eclipse-installer$ ./eclipse-inst
 ```
+* After the installer launch, switch to advanced mode firstly:
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/AdvancedMode.jpg)
+
+* Configure the network as 'manual' mode and set the http proxy:
+
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/ProxyHttp.jpg)
