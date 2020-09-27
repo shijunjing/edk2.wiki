@@ -32,7 +32,9 @@ https://stackoverflow.com/questions/13023920/how-to-export-import-putty-sessions
 * Download and install the VcXsrv: https://sourceforge.net/projects/vcxsrv/ 
 
 * Create shortcut with below command:
+```
 "C:\Program Files\VcXsrv\vcxsrv.exe" :0 -ac -terminate -lesspointer -multiwindow -clipboard -wgl
+```
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/VcXsrvShortcut.jpg)
 
