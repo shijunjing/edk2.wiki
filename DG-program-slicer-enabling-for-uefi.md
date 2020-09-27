@@ -27,3 +27,8 @@ jshi19@ub2-uefi-b01:~/llvm/dg/tools$ git clean -dfx
 jshi19@ub2-uefi-b01:~/llvm/dg/tools$ cmake -DLLVM_DIR=~/llvm/clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04/lib/cmake/llvm/  -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="Debug" .
 jshi19@ub2-uefi-b01:~/llvm/dg/tools$ make -j 16
 ```
+* Create a C/C++ empty project, then set the debug configurations to debug llvm-slicer:
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/DebugConfigDG1.jpg)
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/DebugConfigDG2.jpg)
+* OK, let's begin the source level debug:
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/DebugDGView.jpg)
