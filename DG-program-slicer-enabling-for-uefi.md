@@ -19,3 +19,14 @@ Total Test time (real) =  25.39 sec
 
 ```
 
+### Debug DG in Eclipse
+Install the Eclipse in ubuntu 18.04: https://www.hiroom2.com/2018/05/14/ubuntu-1804-eclipse-cdt-en/
+```
+jshi19@ub2-uefi-b01:~$ URL=https://www.eclipse.org/downloads/download.php
+jshi19@ub2-uefi-b01:~$ ECLIPSE=/oomph/epp/oxygen/R/eclipse-inst-linux64.tar.gz
+jshi19@ub2-uefi-b01:~$ MIRROR=1
+jshi19@ub2-uefi-b01:~$ wget -q -O eclipse-inst-linux64.tar.gz   "${URL}?file=${ECLIPSE}&mirror_id=${MIRROR}"
+jshi19@ub2-uefi-b01:~$ tar zxf eclipse-inst-linux64.tar.gz
+jshi19@ub2-uefi-b01:~$ cd eclipse-installer/
+jshi19@ub2-uefi-b01:~/eclipse-installer$ ./eclipse-inst
+```
