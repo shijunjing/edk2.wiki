@@ -18,7 +18,8 @@ jshi19@ub2-uefi-b01:~/eclipse-installer$ ./eclipse-inst
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/ProxyHttp.jpg)
 
 # Install Putty
-Enable the X11 forwarding:
+* Download and install Putty: https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+* Enable the X11 forwarding:
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/PuttyX11Forwarding.jpg)
 
@@ -27,6 +28,9 @@ https://stackoverflow.com/questions/13023920/how-to-export-import-putty-sessions
 
 
 # Install VcXsrv Windows X Server
-https://sourceforge.net/projects/vcxsrv/ 
-Create shortcut with below command:
+* Download and install the VcXsrv: https://sourceforge.net/projects/vcxsrv/ 
+
+* Create shortcut with below command:
 "C:\Program Files\VcXsrv\vcxsrv.exe" :0 -ac -terminate -lesspointer -multiwindow -clipboard -wgl
+
+![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/VcXsrvShortcut.jpg)
