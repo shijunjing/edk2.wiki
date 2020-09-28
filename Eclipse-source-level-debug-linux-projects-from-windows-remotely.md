@@ -46,3 +46,6 @@ Remote desktop to your office windows(w10-uefi-b01), then use Putty in office wi
 jshi19@ub2-uefi-b01:~$ ~/eclipse/cpp-oxygen/eclipse/eclipse
 ```
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/RemoteWin.jpg)
+
+### Project Source Level Debug Example:
+Debug DG program slicer: https://github.com/shijunjing/edk2/wiki/DG-program-slicer-enabling-for-uefi#source-level-debug-dg-in-eclipse
