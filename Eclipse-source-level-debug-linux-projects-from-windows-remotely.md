@@ -18,7 +18,8 @@ jshi19@ub2-uefi-b01:~/eclipse-installer$ ./eclipse-inst
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/EclipseInstall/ProxyHttp.jpg)
 
-###  Install Putty in windows machine (if you work at home, you'd better use a office windows machine which is close to the linux machine, and remote desktop to login it from your home. Don't try to directly forwarding X11 (need network speed +500Kb) through VPN to your home, which is too slow)
+###  Install Putty in windows machine 
+(if you work at home, you'd better use a office windows machine which is close to the linux machine, and remote desktop to login it from your home. Don't try to directly forwarding X11 (need network speed +500Kb) through VPN to your home, which is too slow)
 * Download and install Putty: https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 * Enable the X11 forwarding:
 
