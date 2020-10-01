@@ -11,6 +11,8 @@ click the C:\steven\LLVM\llvm-project>_build_debug\LLVM.sln to launch the Visual
 
 C:\steven\LLVM\llvm-project\_build_release>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="MinSizeRel" -Thost=x64 -DLLVM_ENABLE_PROJECTS="clang;lld"  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_release
 ```
+* Note: if you set LLVM_ENABLE_PROJECTS to multiple projects with a semicolon-separated list, please don't forget to add quotation “” on the list string, e.g. "clang;lld". Otherwise, the string is empty.
+
 * If need build "Debug" binary, Click the C:\steven\LLVM\llvm-project2\_build_debug\LLVM.sln to launch the Visual Studio 2017, then select project ALL_BUILD and right click to build:
 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_LLVM/ALL_BUILD.jpg)
