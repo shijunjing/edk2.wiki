@@ -26,4 +26,6 @@ MdePkg/Library/PeiPcdLib/CMakeLists.txt
 ~/wksp_efi/edk2-fork2/cmakebuild$ rm * -r -f
 ~/wksp_efi/edk2-fork2/cmakebuild$ cmake .. -DCMAKE_VERBOSE_MAKEFILE=ON -G "Ninja"
 ~/wksp_efi/edk2-fork2/cmakebuild$ ninja -v
+C:\Project\edk2git\edk2-fork\cmakebuild> cmake .. -DCMAKE_VERBOSE_MAKEFILE=ON -G "Visual Studio 14"
+C:\Project\edk2git\edk2-fork\cmakebuild> cmake --build .
 ```
