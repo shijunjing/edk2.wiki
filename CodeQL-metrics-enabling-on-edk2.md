@@ -35,7 +35,9 @@ https://help.semmle.com/codeql/codeql-for-vscode/procedures/using-extension.html
 * FunCyclomaticComplexity metrics result
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/FunCyclomaticResult.jpg)
 
-### evaluation notes
+### Evaluation notes
+* CodeQL is very good for edk2 code metrics, has high qulity code and strong community support.
+* CodeQL license is only free for open source project in github.com, e.g. edk2. "NOT" friendly to close source code, can "NOT" be used for firmware platform and IP code metrics. VERY PITY!
 * CodeQL windows extractor codeql.exe can parse the CLANGPDB tool-chain result better than the VS2015x86 tool-chain.
 * CodeQL database is built based on code AST info, support function and file level info query, but no module level information.
-* CodeQL license is "NOT" friendly to close source code, can "NOT" be used for firmware platform and IP code metrics. VERY PITY!
+
