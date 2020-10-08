@@ -3,6 +3,8 @@
 https://help.semmle.com/codeql/codeql-for-vscode/procedures/setting-up.html
 * Installing the extension
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/vscode-codeql.jpg)
+If you are behind the VPN, please set the network proxy for VS Code. I add the http_proxy and https_proxy environment variables as below for both VS Code and Chrome.
+![](https://github.com/shijunjing/WikiDoc/blob/master/Vs_Code/vscode_proxy.jpg)
 * Using the starter workspace
 ```
 C:\Project\CodeQL>git clone https://github.com/github/vscode-codeql-starter.git
