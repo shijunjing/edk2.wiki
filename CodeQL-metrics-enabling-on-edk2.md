@@ -25,10 +25,11 @@ C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database cr
 ```
 C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create _db_VS2015x86 --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 -n 1"
 ```
-### Choosing a database and run the query
+### Choose the edk2 codeql database 
 https://help.semmle.com/codeql/codeql-for-vscode/procedures/using-extension.html
 * Follow above steps in above link to add edk2 codeQL database
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/AddDB.jpg)
+### Run the code metrics query
 * Select and run the Metrics query of FunCyclomaticComplexity.ql 
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/FunCyclomaticMetrics.jpg)
 * FunCyclomaticComplexity metrics result
