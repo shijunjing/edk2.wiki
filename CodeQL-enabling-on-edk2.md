@@ -1,13 +1,33 @@
 
+### Setting up CodeQL in Visual Studio Code
+https://help.semmle.com/codeql/codeql-for-vscode/procedures/setting-up.html
+* Installing the extension
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/vscode-codeql.jpg)
+* Using the starter workspace
+```
+C:\Project\CodeQL>git clone https://github.com/github/vscode-codeql-starter.git
+C:\Project\CodeQL\vscode-codeql-starter>git submodule init
+C:\Project\CodeQL\vscode-codeql-starter>git submodule sync
+C:\Project\CodeQL\vscode-codeql-starter>git submodule update --recursive
+```
+In VS Code, use the File > Open Workspace option to open the vscode-codeql-starter.code-workspace file from your checkout of the workspace repository.
 ### Download the CodeQL CLI tool package
 https://help.semmle.com/codeql/codeql-cli/procedures/get-started.html
 
-### Generate the CodeQL database
+### Generate the CodeQL database for edk2
 * CLANGPDB database:
 ```
-C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create db_CLANGPDB --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB -n 1"
+C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create _db_CLANGPDB --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB -n 1"
 ```
 * MSVS database:
 ```
-C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create db_VS2015x86 --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 -n 1"
+C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create _db_VS2015x86 --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 -n 1"
 ```
+### Choosing a database and run the query
+https://help.semmle.com/codeql/codeql-for-vscode/procedures/using-extension.html
+* Follow above steps in above link to add edk2 codeQL database
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/AddDB.jpg)
+* Select and run the Metrics query of FunCyclomaticComplexity.ql 
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/FunCyclomaticMetrics.jpg)
+* FunCyclomaticComplexity metrics result
+![](https://github.com/shijunjing/WikiDoc/blob/master/CodeQL/FunCyclomaticResult.jpg)
