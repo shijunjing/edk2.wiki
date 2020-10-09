@@ -22,10 +22,11 @@ diff --git a/clang/tools/CMakeLists.txt b/clang/tools/CMakeLists.txt
 ```
 c:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 15 2017" -A x64 -DCMAKE_VERBOSE_MAKEFILE=ON  -DCMAKE_BUILD_TYPE="RelWithDebInfo" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS="clang;lld"  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug -DLLVM_TARGETS_TO_BUILD="X86"
 ```
-
+click the C:\steven\LLVM\llvm-project\_build_debug\LLVM.sln to launch the VS2017 and set the solution configuration to "RelWithDebInfo". Right click the Solution 'LLVM' to build whole solution.
 ### Build edk2 with new built LLVM/CLANG 10.0
 
 ```
 C:\steven\edk2>edksetup.bat ForceRebuild
-
+C:\steven\edk2>set CLANG_BIN=c:\steven\LLVM\llvm-project\_build_debug\RelWithDebInfo\bin\
+C:\steven\edk2>build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANGPDB -a IA32 -a X64 -b DEBUG -DDEBUG_ON_SERIAL_PORT
 ```
