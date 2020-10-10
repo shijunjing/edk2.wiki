@@ -136,7 +136,7 @@ dojo-boilerplate@1.10.0 /home/jshi19/ci/dojo/dojo-boilerplate
 
 ```
 
-* Run build.sh, which will create an awesome optimised build in dist/
+* Run build.sh, which will create an awesome optimized build in dist/
 ```
 jshi19@ub2-uefi-b01:~/ci/dojo/dojo-boilerplate$ ./build.sh
 ...
@@ -152,3 +152,5 @@ Process finished normally.
         build time: 103.574 seconds
 Build complete
 ```
+* Click the \\xx.xx.xx.xx\jshi19\ci\dojo\dojo-boilerplate\dist\index.html with browser to see the build result:
+![](https://github.com/shijunjing/WikiDoc/blob/master/dojo-boilerplate/HelloWorld.jpg)
