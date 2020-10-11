@@ -1,4 +1,4 @@
-Study the Dojo Boilerplate (https://github.com/csnover/dojo-boilerplate) because the CodeCompass (https://github.com/Ericsson/CodeCompass) use it as the web GUI framework.
+Study the Dojo Boilerplate (https://github.com/csnover/dojo-boilerplate) because the CodeCompass (https://github.com/shijunjing/edk2/wiki/CodeCompass-enabling) use it as the web GUI framework.
 ### Build the Dojo Boilerplate
 Follow the steps in https://github.com/csnover/dojo-boilerplate#quick-start
 * Clone the repository using git clone --recursive.
