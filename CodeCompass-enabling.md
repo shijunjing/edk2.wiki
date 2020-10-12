@@ -25,7 +25,7 @@ jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_i
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ mkdir odb_build
 jshi19@ub2-uefi-b01:~/CodeCompass$ cd odb_build/
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ sudo apt install  gcc-5-plugin-dev
-jshi19@ub2-uefi-b01:~/CodeCompass$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=/home/jshi19/CodeCompass/odb_install/lib   config.install.root=/home/jshi19/CodeCompass/odb_install
+jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=/home/jshi19/CodeCompass/odb_install/lib   config.install.root=/home/jshi19/CodeCompass/odb_install
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg add https://pkg.cppget.org/1/beta --trust-yes
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg fetch --trust-yes
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg build odb --yes
