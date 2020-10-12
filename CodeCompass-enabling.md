@@ -12,7 +12,7 @@ CodeCompass Function call diagram:
 ### Host machine directly build
 Build ODB with g++-5 :
 ```
-jshi19@ub2-uefi-b01:~/CodeCompass$ sudo vim /etc/apt/sources.list
+jshi19@ub2-uefi-b01:~/CodeCompass$ sudo vim /etc/apt/sources.list (ubuntu20.04 only) 
 append bionic distribution repo: deb http://archive.ubuntu.com/ubuntu/ bionic  main universe
 jshi19@ub2-uefi-b01:~/CodeCompass$ sudo apt-get update
 jshi19@ub2-uefi-b01:~/CodeCompass$ sudo apt-get install g++-5 gcc-5
