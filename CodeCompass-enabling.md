@@ -66,7 +66,7 @@ jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
 ```
 Create compilation command database via build instrumentation:
 ```
-export CLANG_BIN=~/llvm/clang+llvm-9.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2$ export CLANG_BIN=~/llvm/clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ source edksetup.sh
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ make -C BaseTools/
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
