@@ -19,7 +19,7 @@ https://help.semmle.com/codeql/codeql-cli/procedures/get-started.html
 ### Generate the CodeQL database for edk2
 * CLANGPDB database:
 ```
-C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create _db_CLANGPDB --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB -n 1"
+C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\codeql\codeql.exe database create _db_CLANGPDB --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB -n 1"
 ```
 * MSVS database:
 ```
