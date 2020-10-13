@@ -103,6 +103,46 @@ jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /hom
 Use web browser to access your host machine IP:6251 port
 http://xxx.xxx.xxx.xxx:6251
 
+### Problem
+The cppfunction-odb.sql indexing crash during codebase parsing:
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16 -f
+...
+[INFO] Recursive directory iteration: visited 45681 files in 3922 directories so far.
+[INFO] Indexed 22,577 file(s)
+[INFO] Modified 0 file(s)
+[INFO] Indexer finished!
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppenum-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppfriendship-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildlog-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/metrics-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpprecord-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/filecontent-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/statistics-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpptype-odb.sql
+[WARNING] Exception when running SQL command: 42P07: ERROR:  relation "CppMemberType_memberAstNode_i" already exists
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/file-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/position-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppmacroexpansion-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppheaderinclusion-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppnamespace-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildaction-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppvariable-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppinheritance-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpprelation-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppentity-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppdoccomment-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpptypedef-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppedge-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppastnode-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/fileloc-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildsourcetarget-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppmacro-odb.sql
+[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppfunction-odb.sql
+Segmentation fault (core dumped)
+```
+
+
 ### Try the Docker image:
 https://github.com/Ericsson/CodeCompass/tree/master/docker
 
