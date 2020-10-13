@@ -23,7 +23,7 @@ C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database cr
 ```
 * MSVS database:
 ```
-C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\CLI\codeql\codeql.exe database create _db_VS2015x86 --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 -n 1"
+C:\Project\edk2git\edk2-fork>C:\Project\CodeQL\codeql\codeql.exe database create _db_VS2015x86 --language=cpp --command="build -p OvmfPkg\OvmfPkgIa32X64.dsc -a IA32 -a X64 -t VS2015x86 -n 1"
 ```
 ### Choose the edk2 codeql database 
 https://help.semmle.com/codeql/codeql-for-vscode/procedures/using-extension.html
