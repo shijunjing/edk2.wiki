@@ -104,7 +104,7 @@ Use web browser to access your host machine IP:6251 port
 http://xxx.xxx.xxx.xxx:6251
 
 ### Problem
-The cppfunction-odb.sql indexing crash during codebase parsing:
+The cppfunction-odb.sql indexing crash during codebase parsing (https://github.com/Ericsson/CodeCompass/issues/476):
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16 -f
 ...
