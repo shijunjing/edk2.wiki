@@ -71,6 +71,27 @@ jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ source edksetup.sh
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ make -C BaseTools/
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2 (master)$ ~/CodeCompass/install/bin/CodeCompass_logger build_commands.json "build -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 -t CLANGPDB"
 ```
+Install the postgresql database
+```
+jshi19@ub2-uefi-b01:~$ sudo apt-get install postgresql-all
+Success. You can now start the database server using:
+
+    pg_ctlcluster 12 main start
+
+Ver Cluster Port Status Owner    Data directory              Log file
+12  main    5433 down   postgres /var/lib/postgresql/12/main /var/log/postgresql/postgresql-12-main.log
+```
+Please note the postgresql default port 5432 already be used in my ubuntu 20.04, so it uses the 5433 as default port!
+Add new PG DB user by psql on port 5433 with 'postgres' owner
+```
+jshi19@ub2-uefi-b01:~$ sudo su postgres
+postgres@ub2-uefi-b01:/home/jshi19$ psql -p 5433
+postgres=# CREATE USER compass WITH SUPERUSER LOGIN PASSWORD '123456';
+CREATE ROLE
+\q
+postgres@ub2-uefi-b01:/home/jshi19$ exit
+```
+
 Parse and store the results of the project in a PostgreSQL database:
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser   -d "pgsql:host=localhost;port=5432;user=compass;password=123456;database=mydatabase"   -w /home/jshi19/CodeCompass/workspace   -n /home/jshi19/wksp_efi/edk2-2   -i /home/jshi19/wksp_efi/edk2-2/build_commands_n1.json   -i /home/jshi19/wksp_efi/edk2-2   -j 16
