@@ -9,7 +9,7 @@ Codename:       focal
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2$ gcc --version
 gcc (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0
 ```
-### Problem
+### Problems
 * Build failure 1
 ```
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2$ git clean -dfx
