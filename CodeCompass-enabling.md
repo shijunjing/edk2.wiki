@@ -104,8 +104,8 @@ jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /hom
 Use web browser to access your host machine IP:6251 port
 http://xxx.xxx.xxx.xxx:6251
 
-### Problem
-The cppfunction-odb.sql indexing crash during codebase parsing (https://github.com/Ericsson/CodeCompass/issues/476):
+### Problems
+1.  The cppfunction-odb.sql indexing crash during codebase parsing (https://github.com/Ericsson/CodeCompass/issues/476):
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16 -f
 ...
@@ -139,7 +139,29 @@ jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:ho
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppfunction-odb.sql
 Segmentation fault (core dumped)
 ```
-
+2.  If continue to do the incremental parsing, database_exception happen as below:
+```
+jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16
+[INFO] Project already exists, incremental parsing in action.
+[INFO] [cppparser] started to mark modified files!
+[INFO] Indexer started! Mode: CREATE
+[INFO] [dummyparser] started to mark modified files!
+[INFO] [gitparser] started to mark modified files!
+[INFO] [metricsparser] started to mark modified files!
+[INFO] [searchparser] started to mark modified files!
+[INFO] [cppparser] cleanup started!
+... ...
+[INFO] [searchparser] cleanup started!
+[INFO] Database cleanup: /usr/include/modes_local.h
+[INFO] Database cleanup: /usr/include/Library/RngLib.h
+[INFO] Database cleanup: /usr/include/internal/refcount.h
+[INFO] Database cleanup: /home/jshi19/wksp_efi/edk2-2/CryptoPkg/Library/OpensslLib/openssl/crypto/x509v3/v3_lib.c
+[INFO] Database cleanup: /usr/include/internal
+terminate called after throwing an instance of 'odb::pgsql::database_exception'
+  what():  23503: ERROR:  update or delete on table "File" violates foreign key constraint "parent_fk" on table "File"
+DETAIL:  Key (id)=(-2560891822207574491) is still referenced from table "File".
+Aborted (core dumped)
+```
 
 ### Try the Docker image:
 https://github.com/Ericsson/CodeCompass/tree/master/docker
