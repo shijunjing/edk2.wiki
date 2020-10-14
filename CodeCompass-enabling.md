@@ -1,3 +1,4 @@
+<!---
 ### Enable the CodeCompass (https://github.com/Ericsson/CodeCompass) for edk2
 CodeCompass **Metrics**:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
@@ -7,7 +8,7 @@ CodeCompass InfoTree to show the function basic info:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
 CodeCompass Function call diagram:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
-
+-->
 
 ### Host machine directly build
 Build ODB with g++-5 :
@@ -108,7 +109,6 @@ The cppfunction-odb.sql indexing crash during codebase parsing (https://github.c
 ```
 jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16 -f
 ...
-[INFO] Recursive directory iteration: visited 45681 files in 3922 directories so far.
 [INFO] Indexed 22,577 file(s)
 [INFO] Modified 0 file(s)
 [INFO] Indexer finished!
@@ -119,8 +119,6 @@ jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:ho
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpprecord-odb.sql
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/filecontent-odb.sql
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/statistics-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpptype-odb.sql
-[WARNING] Exception when running SQL command: 42P07: ERROR:  relation "CppMemberType_memberAstNode_i" already exists
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/file-odb.sql
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/position-odb.sql
 [INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppmacroexpansion-odb.sql
