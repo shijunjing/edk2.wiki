@@ -67,6 +67,7 @@ jshi19@ub2-uefi-b01:~/CodeCompass/CodeCompass/Build (master)$ make install
 ```
 Create compilation command database via build instrumentation:
 ```
+jshi19@ub2-uefi-b01:~/wksp_efi$ sudo apt-get install build-essential git uuid-dev iasl nasm
 jshi19@ub2-uefi-b01:~/wksp_efi$ git clone https://github.com/tianocore/edk2.git edk2-2
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2$ export CLANG_BIN=~/llvm/clang+llvm-10.0.0-x86_64-linux-gnu-ubuntu-18.04/bin/
 jshi19@ub2-uefi-b01:~/wksp_efi/edk2-2$ source edksetup.sh
