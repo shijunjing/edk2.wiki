@@ -23,7 +23,7 @@ jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home
 Use the Build2 tool-chain to build the ODB compiler and libraries with g++-5 :
 ```
 jshi19@ub2-uefi-b01:~/CodeCompass$ export PATH=/home/jshi19/CodeCompass/build2_install/bin:$PATH
-jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ mkdir odb_build
+jshi19@ub2-uefi-b01:~/CodeCompass$ mkdir odb_build
 jshi19@ub2-uefi-b01:~/CodeCompass$ cd odb_build/
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ sudo apt install  gcc-5-plugin-dev
 jshi19@ub2-uefi-b01:~/CodeCompass/odb_build$ bpkg create --quiet --jobs $(nproc) cc   config.cxx=g++-5   config.cc.coptions=-O3   config.bin.rpath=/home/jshi19/CodeCompass/odb_install/lib   config.install.root=/home/jshi19/CodeCompass/odb_install
