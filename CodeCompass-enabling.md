@@ -1,5 +1,5 @@
 <!---
-### Enable the CodeCompass (https://github.com/Ericsson/CodeCompass) for edk2
+### Enable the CodeCompass (https://github.com/Ericsson/CodeCompass, https://codecompass.net/) for edk2
 CodeCompass **Metrics**:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
 CodeCompass Codebites to see the callees and references:
