@@ -1,4 +1,3 @@
-<!---
 ### Enable the CodeCompass (https://github.com/Ericsson/CodeCompass, https://codecompass.net/) for edk2
 CodeCompass **Metrics**:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/Metrics.jpg)
@@ -8,7 +7,6 @@ CodeCompass InfoTree to show the function basic info:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/InfoTree.jpg)
 CodeCompass Function call diagram:
 ![](https://github.com/shijunjing/WikiDoc/blob/master/CodeCompass/CallDiagram.jpg)
--->
 
 ### Host machine directly build
 
