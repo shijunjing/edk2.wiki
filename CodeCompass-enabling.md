@@ -237,3 +237,6 @@ Test project /CodeCompass/build
 Total Test time (real) =   6.51 sec
 make: Leaving directory '/CodeCompass/build'
 ```
+
+### CodeCompass links
+CodeCompass (https://github.com/Ericsson/CodeCompass, https://codecompass.net/) 
