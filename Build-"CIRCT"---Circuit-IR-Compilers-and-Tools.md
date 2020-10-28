@@ -36,8 +36,9 @@ Submodule path 'llvm': checked out 'c89e46e767e25c426628f6365c577a3248634f1f'
 
 Build and test LLVM/MLIR:
 ```
-jshi19@ub2-uefi-b01:~/llvm/circt (master)$ mkdir llvm/build/
-jshi19@ub2-uefi-b01:~/llvm/circt (master)$ cd llvm/build/
+jshi19@ub2-uefi-b01:~/llvm/circt$ sudo apt-get install valgrind
+jshi19@ub2-uefi-b01:~/llvm/circt$ mkdir llvm/build/
+jshi19@ub2-uefi-b01:~/llvm/circt$ cd llvm/build/
 jshi19@ub2-uefi-b01:~/llvm/circt/llvm/build ((HEAD detached at c89e46e767e))$ cmake -G Ninja ../llvm -DLLVM_ENABLE_PROJECTS="mlir" -DLLVM_TARGETS_TO_BUILD="X86;RISCV"  -DLLVM_ENABLE_ASSERTIONS=ON -DCMAKE_BUILD_TYPE=DEBUG
 jshi19@ub2-uefi-b01:~/llvm/circt/llvm/build ((HEAD detached at c89e46e767e))$ ninja
 jshi19@ub2-uefi-b01:~/llvm/circt/llvm/build ((HEAD detached at c89e46e767e))$ ninja check-mlir
