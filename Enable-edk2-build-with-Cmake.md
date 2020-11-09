@@ -5,8 +5,7 @@
 * [Youtube: How to CMake Good](https://www.youtube.com/watch?v=_yFPO1ofyF0&list=PLK6MXr8gasrGmIiSuVQXpfFuE1uPT615s)
 * [Youtube: CppCon 2019: Craig Scott "Deep CMake for Library Authors"](https://www.youtube.com/watch?v=m0DwB4OvDXk). [Slides Link](https://github.com/CppCon/CppCon2019/blob/master/Presentations/deep_cmake_for_library_authors/deep_cmake_for_library_authors__craig_scott__cppcon_2019.pdf).
 * [Youtube: CppCon 2017: Mathieu Ropert “Using Modern CMake Patterns to Enforce a Good Modular Design”](https://www.youtube.com/watch?v=eC9-iRN2b04). [Slides Link](https://github.com/CppCon/CppCon2017/blob/master/Tutorials/Using%20Modern%20CMake%20Patterns%20to%20Enforce%20a%20Good%20Modular%20Design/Using%20Modern%20CMake%20Patterns%20to%20Enforce%20a%20Good%20Modular%20Design%20-%20Mathieu%20Ropert%20-%20CppCon%202017.pdf).
-
-Deep CMake For Library Authors
+* How to make CMake targeting multiple platforms in a single build: https://stackoverflow.com/questions/25365513/how-to-make-cmake-targeting-multiple-platforms-in-a-single-build 
 
 ### Enable cmake (https://cmake.org/) for edk2 build
 * Build tool to convert legacy INF/DEC/DSC to cmake CMakeLists.txt
