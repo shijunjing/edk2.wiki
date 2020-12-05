@@ -16,3 +16,10 @@ Use web browser to access http://localhost/
 ### Configure Teamcity proxy
 * https://www.jetbrains.com/help/teamcity/how-to.html#Configure+TeamCity+to+Use+Proxy+Server+for+Outgoing+Connections
 * https://www.jetbrains.com/help/teamcity/configuring-teamcity-server-startup-properties.html#TeamCity+internal+properties
+* change the Internal Properties in http://localhost/admin/admin.html?item=diagnostics&tab=properties
+```
+teamcity.http.proxyHost=xxx-xxx.intel.com
+teamcity.https.proxyPort=xxx
+teamcity.https.proxyHost=xxx-xxx.intel.com
+teamcity.http.proxyPort=xxx
+```
