@@ -23,3 +23,4 @@ teamcity.https.proxyPort=xxx
 teamcity.https.proxyHost=xxx-xxx.intel.com
 teamcity.http.proxyPort=xxx
 ```
+I found the TC needs a while to really apply above proxy properties. So, it is better to restart the TC services after set the proxy. 
