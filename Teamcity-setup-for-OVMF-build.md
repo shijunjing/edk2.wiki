@@ -6,6 +6,6 @@
 Download TeamCity-2020.2.exe from https://www.jetbrains.com/teamcity/download/
 
 ### Install in Windows:
-Install TeamCity-2020.2.exe with default all configures except below steps:
+Install TeamCity-2020.2.exe with all default configures except below steps:
 * "Select Service Account for Server": set to SYSTEM account as https://youtu.be/WCucnPB6_bc?t=372
 * "Select Service Account for Agent": set to SYSTEM account as https://youtu.be/WCucnPB6_bc?t=387
