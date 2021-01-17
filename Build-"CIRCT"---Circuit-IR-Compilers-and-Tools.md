@@ -1,4 +1,8 @@
+### Useful reference:
+LLHD at MLIR Open Design Meeting: https://www.youtube.com/watch?v=p3OTOgNfRYw
 
+
+### Build
 https://github.com/llvm/circt
 
 ```
