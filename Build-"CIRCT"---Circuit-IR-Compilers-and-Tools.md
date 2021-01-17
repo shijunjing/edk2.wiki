@@ -1,5 +1,6 @@
 ### Useful reference:
-LLHD at MLIR Open Design Meeting: https://www.youtube.com/watch?v=p3OTOgNfRYw
+* LLHD at MLIR Open Design Meeting: https://www.youtube.com/watch?v=p3OTOgNfRYw
+* LLHD: A Multi-level Intermediate Representation for Hardware Description Languages: https://www.youtube.com/watch?v=mCszHvPAdtw
 
 
 ### Build
