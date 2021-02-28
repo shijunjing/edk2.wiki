@@ -126,64 +126,30 @@ jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_webserver   -w /hom
 Use web browser to access your host machine IP:6251 port
 http://xxx.xxx.xxx.xxx:6251
 
-### Problems
-1.  The cppfunction-odb.sql indexing crash during codebase parsing (https://github.com/Ericsson/CodeCompass/issues/476):
+### Run CodeCompass_webserver application as daemons
 ```
-jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16 -f
-...
-[INFO] Indexed 22,577 file(s)
-[INFO] Modified 0 file(s)
-[INFO] Indexer finished!
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppenum-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppfriendship-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildlog-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/metrics-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpprecord-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/filecontent-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/statistics-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/file-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/position-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppmacroexpansion-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppheaderinclusion-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppnamespace-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildaction-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppvariable-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppinheritance-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpprelation-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppentity-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppdoccomment-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cpptypedef-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppedge-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppastnode-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/fileloc-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/buildsourcetarget-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppmacro-odb.sql
-[INFO] Creating indexes from file /home/jshi19/CodeCompass/install/share/codecompass/sql/cppfunction-odb.sql
-Segmentation fault (core dumped)
+jshi19@ub2-uefi-b01:~/CodeCompass$ sudo supervisorctl status
+CodeCompass_webserver            RUNNING   pid 645683, uptime 3 days, 3:45:48
 ```
-2.  If continue to do the incremental parsing, database_exception happen as below:
+Add configure file for CodeCompass_webserver as below:
 ```
-jshi19@ub2-uefi-b01:~$ ~/CodeCompass/install/bin/CodeCompass_parser -d "pgsql:host=localhost;port=5433;user=compass;password=123456;database=mydatabase" -w /home/jshi19/CodeCompass/workspace -n edk2 -i /home/jshi19/wksp_efi/edk2-2/build_commands.json -i /home/jshi19/wksp_efi/edk2-2 -j 16
-[INFO] Project already exists, incremental parsing in action.
-[INFO] [cppparser] started to mark modified files!
-[INFO] Indexer started! Mode: CREATE
-[INFO] [dummyparser] started to mark modified files!
-[INFO] [gitparser] started to mark modified files!
-[INFO] [metricsparser] started to mark modified files!
-[INFO] [searchparser] started to mark modified files!
-[INFO] [cppparser] cleanup started!
-... ...
-[INFO] [searchparser] cleanup started!
-[INFO] Database cleanup: /usr/include/modes_local.h
-[INFO] Database cleanup: /usr/include/Library/RngLib.h
-[INFO] Database cleanup: /usr/include/internal/refcount.h
-[INFO] Database cleanup: /home/jshi19/wksp_efi/edk2-2/CryptoPkg/Library/OpensslLib/openssl/crypto/x509v3/v3_lib.c
-[INFO] Database cleanup: /usr/include/internal
-terminate called after throwing an instance of 'odb::pgsql::database_exception'
-  what():  23503: ERROR:  update or delete on table "File" violates foreign key constraint "parent_fk" on table "File"
-DETAIL:  Key (id)=(-2560891822207574491) is still referenced from table "File".
-Aborted (core dumped)
+sudo apt-get install supervisor
+jshi19@ub2-uefi-b01:~/CodeCompass$ cat /etc/supervisor/conf.d/CodeCompass_webserver_edk2.conf
+[program:CodeCompass_webserver]
+command=/home/jshi19/CodeCompass/install/bin/CodeCompass_webserver -w /home/jshi19/CodeCompass/workspace/ -p 6251
+process_name=CodeCompass_webserver
+directory=/home/jshi19/CodeCompass/workspace/
+autostart=true
+autorestart=true
+stderr_logfile=/home/jshi19/CodeCompass/workspace/test_stderr.log
+stdout_logfile=/home/jshi19/CodeCompass/workspace/test_stdout.log
 ```
+Start the CodeCompass_webserver:
+```
+jshi19@ub2-uefi-b01:~/CodeCompass$ sudo supervisord -c /etc/supervisor/supervisord.conf
+jshi19@ub2-uefi-b01:~/CodeCompass$ sudo supervisorctl restart all
+```
+
 
 ### Try the Docker image:
 https://github.com/Ericsson/CodeCompass/tree/master/docker
