@@ -1,4 +1,4 @@
-
+Set default compiler as gcc-10
 ```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ sudo update-alternatives --config gcc
 There are 5 choices for the alternative gcc (providing /usr/bin/gcc).
@@ -21,6 +21,9 @@ There are 4 choices for the alternative g++ (providing /usr/bin/g++).
   2            /usr/bin/gcc-5    100       manual mode
   3            /usr/bin/gcc-7    100       manual mode
   4            /usr/bin/gcc-9    100       manual mode
+```
+Switch to branch main from master:
+```
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ git checkout main
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ git status
 On branch main
