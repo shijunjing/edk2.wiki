@@ -35,6 +35,17 @@ jshi19@ub2-uefi-b01:~/CodeCompass$ sudo vim /etc/apt/sources.list (ubuntu20.04 o
 append bionic distribution repo: deb http://archive.ubuntu.com/ubuntu/ bionic  main universe
 jshi19@ub2-uefi-b01:~/CodeCompass$ sudo apt-get update
 jshi19@ub2-uefi-b01:~/CodeCompass$ sudo apt-get install g++-5 gcc-5
+select gcc-5 as the default compiler:
+$ sudo update-alternatives --config gcc
+There are 3 choices for the alternative gcc (providing /usr/bin/gcc).
+
+  Selection    Path            Priority   Status
+------------------------------------------------------------
+* 0            /usr/bin/gcc-5   200       auto mode
+  1            /usr/bin/gcc-5   200       manual mode
+  2            /usr/bin/gcc-8   100       manual mode
+  3            /usr/bin/gcc-9   100       manual mode
+
 jshi19@ub2-uefi-b01:~/CodeCompass$ wget https://download.build2.org/0.13.0/build2-install-0.13.0.sh
 jshi19@ub2-uefi-b01:~/CodeCompass$ sh build2-install-0.13.0.sh --cxx g++-5 /home/jshi19/CodeCompass/build2_install
 ```
