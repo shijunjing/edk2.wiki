@@ -32,4 +32,6 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir _build_minsizerel/
 jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir _install_minsizerel/
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON  -DLLVM_ENABLE_PROJECTS="clang;lld" -DCMAKE_INSTALL_PREFIX=../_install_minsizerel
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ make -j $(getconf _NPROCESSORS_ONLN)
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ make install -j $(getconf _NPROCESSORS_ONLN)
+
 ```
