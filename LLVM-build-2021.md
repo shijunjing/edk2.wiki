@@ -11,16 +11,16 @@ There are 5 choices for the alternative gcc (providing /usr/bin/gcc).
   3            /usr/bin/gcc-7    100       manual mode
   4            /usr/bin/gcc-8    100       manual mode
   5            /usr/bin/gcc-9    100       manual mode
-jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ sudo update-alternatives --config g++
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ sudo update-alternatives --config g++
 There are 4 choices for the alternative g++ (providing /usr/bin/g++).
 
   Selection    Path             Priority   Status
 ------------------------------------------------------------
-  0            /usr/bin/gcc-10   100       auto mode
-* 1            /usr/bin/gcc-10   100       manual mode
-  2            /usr/bin/gcc-5    100       manual mode
-  3            /usr/bin/gcc-7    100       manual mode
-  4            /usr/bin/gcc-9    100       manual mode
+  0            /usr/bin/g++-10   100       auto mode
+* 1            /usr/bin/g++-10   100       manual mode
+  2            /usr/bin/g++-5    100       manual mode
+  3            /usr/bin/g++-7    100       manual mode
+  4            /usr/bin/g++-9    100       manual mode
 ```
 Switch to branch main from master:
 ```
