@@ -1,0 +1,32 @@
+
+```
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ sudo update-alternatives --config gcc
+There are 5 choices for the alternative gcc (providing /usr/bin/gcc).
+
+  Selection    Path             Priority   Status
+------------------------------------------------------------
+  0            /usr/bin/gcc-5    200       auto mode
+* 1            /usr/bin/gcc-10   100       manual mode
+  2            /usr/bin/gcc-5    200       manual mode
+  3            /usr/bin/gcc-7    100       manual mode
+  4            /usr/bin/gcc-8    100       manual mode
+  5            /usr/bin/gcc-9    100       manual mode
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ sudo update-alternatives --config g++
+There are 4 choices for the alternative g++ (providing /usr/bin/g++).
+
+  Selection    Path             Priority   Status
+------------------------------------------------------------
+  0            /usr/bin/gcc-10   100       auto mode
+* 1            /usr/bin/gcc-10   100       manual mode
+  2            /usr/bin/gcc-5    100       manual mode
+  3            /usr/bin/gcc-7    100       manual mode
+  4            /usr/bin/gcc-9    100       manual mode
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ git checkout main
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir _build_minsizerel/
+jshi19@ub2-uefi-b01:~/llvm/llvm-project$ mkdir _install_minsizerel/
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ cmake ../llvm -G "Unix Makefiles" -DCMAKE_BUILD_TYPE="MinSizeRel" -DLLVM_TARGETS_TO_BUILD="X86" -DCMAKE_VERBOSE_MAKEFILE=ON  -DLLVM_ENABLE_PROJECTS="clang;lld" -DCMAKE_INSTALL_PREFIX=../_install_minsizerel
+jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ make -j $(getconf _NPROCESSORS_ONLN)
+```
