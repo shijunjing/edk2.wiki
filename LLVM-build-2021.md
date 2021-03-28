@@ -42,3 +42,8 @@ jshi19@ub2-uefi-b01:~/wksp_efi/edkrepo$ wget https://dl.winehq.org/wine/wine-mon
 jshi19@ub2-uefi-b01:~/wksp_efi/edkrepo/ServerGen2/Intel$ winetricks uninstaller
 
 ```
+Install necessary python module to build ME
+```
+$ python3 -m pip install yapsy
+$ python3 -m pip install crcmod
+```
