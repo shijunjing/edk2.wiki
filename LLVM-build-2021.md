@@ -35,3 +35,10 @@ jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ make -j $(getconf _NP
 jshi19@ub2-uefi-b01:~/llvm/llvm-project/_build_minsizerel$ make install -j $(getconf _NPROCESSORS_ONLN)
 
 ```
+How to fix 'Wine Mono not installed': https://www.youtube.com/watch?v=RSM4wygz39Q
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/edkrepo/ServerGen2/Intel$ sudo apt-get install winetricks
+jshi19@ub2-uefi-b01:~/wksp_efi/edkrepo$ wget https://dl.winehq.org/wine/wine-mono/6.1.0/wine-mono-6.1.0-x86.msi
+jshi19@ub2-uefi-b01:~/wksp_efi/edkrepo/ServerGen2/Intel$ winetricks uninstaller
+
+```
