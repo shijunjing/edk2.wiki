@@ -47,3 +47,8 @@ Install necessary python module to build ME
 $ python3 -m pip install yapsy
 $ python3 -m pip install crcmod
 ```
+
+Build BaseTool with Clang:
+```
+jshi19@ub2-uefi-b01:~/wksp_efi/edk2-3$ make -C BaseTools/ CXX=llvm
+```
