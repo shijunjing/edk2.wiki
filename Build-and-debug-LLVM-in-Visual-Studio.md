@@ -1,3 +1,16 @@
+### Build LLVM9.0 Clang and LLD in Visual Studio 2019
+```
+C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
+C:\steven\LLVM>cd llvm-project
+C:\steven\LLVM\llvm-project>git checkout main
+C:\steven\LLVM\llvm-project>mkdir _build_debug
+C:\steven\LLVM\llvm-project>mkdir _install_debug
+C:\steven\LLVM\llvm-project>cd _build_debug
+C:\steven\LLVM\llvm-project\_build_debug>cmake ..\llvm -G "Visual Studio 16 2019" -A x64 -DLLVM_TARGETS_TO_BUILD="X86" -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD="CMAKE_VERBOSE_MAKEFILE"  -DCMAKE_BUILD_TYPE="Debug" -DLLVM_ENABLE_ASSERTIONS=ON -Thost=x64 -DLLVM_ENABLE_PROJECTS="clang;lld;compiler-rt;clang-tools-extra"  -DCMAKE_INSTALL_PREFIX=C:\steven\LLVM\llvm-project\_install_debug
+
+click the C:\steven\LLVM\llvm-project>_build_debug\LLVM.sln to launch the Visual Studio 2019
+```
+
 ### Build LLVM9.0 Clang and LLD in Visual Studio 2017
 ```
 C:\steven\LLVM>git clone https://github.com/llvm/llvm-project.git
